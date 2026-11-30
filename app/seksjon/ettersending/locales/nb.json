@@ -5,6 +5,8 @@
 		"ettersendHeader": " Dokumenter vi trenger"
 	},
 	"innhold": {
+		"innsendingVellykketTittel": "Dokumenter innsendt",
+		"innsendingVellykket": "{{dokumentasjonskrav}} er sendt inn.",
 		"beskrivelse": "For å få dagpenger må du sende all dokumentasjonen vi trenger for å behandle søknaden din. Her kan du se hva du må sende og frist for innsending. Hvis vi mangler dokumentasjon fra deg vil du få et mangelbrev.",
 		"ettersendingReadMoreTittel": "Bedt om å sende samme dokumentasjon flere ganger?",
 		"ettersendingReadMore": "Hvis du blir bedt om å sende samme dokument flere ganger, er det sannsynligvis fordi dokumentet du har sendt tidligere mangler informasjon vi trenger. Du bør sjekke i listen under at dokumentene du sender inneholder det som trengs. Ta kontakt med Nav hvis du lurer på noe.",

@@ -70,8 +70,14 @@ describe("innsending per dokumentasjonskrav", () => {
     const c = krav("c", { seksjonId: "barnetillegg", filer: [] });
     const { result } = renderEttersending([a, b, c]);
 
+    expect(result.current.innsendtDokumentasjonskrav).toBeNull();
     await act(() => result.current.validerOgLagre("a"));
 
+    expect(result.current.innsendtDokumentasjonskrav).toEqual({
+      ...a,
+      svar: dokumentkravEttersendt,
+      bundle,
+    });
     expect(bundleFiler).toHaveBeenCalledExactlyOnceWith(a, "soknad-123");
     expect(lagreEttersending).toHaveBeenLastCalledWith("soknad-123", "arbeidsforhold", [
       expect.objectContaining({ id: "a", svar: dokumentkravEttersendt }),
@@ -81,6 +87,11 @@ describe("innsending per dokumentasjonskrav", () => {
 
     await act(() => result.current.validerOgLagre("b"));
 
+    expect(result.current.innsendtDokumentasjonskrav).toEqual({
+      ...b,
+      svar: dokumentkravEttersendt,
+      bundle,
+    });
     expect(lagreEttersending).toHaveBeenLastCalledWith("soknad-123", "arbeidsforhold", [
       expect.objectContaining({ id: "a", svar: dokumentkravEttersendt }),
       expect.objectContaining({ id: "b", svar: dokumentkravEttersendt }),
@@ -103,6 +114,19 @@ describe("innsending per dokumentasjonskrav", () => {
     expect(result.current.validerteKrav).toEqual(["a"]);
   });
 
+  it("fjerner forrige suksessmelding når en ny innsending feiler", async () => {
+    const { result } = renderEttersending([krav("a"), krav("b")]);
+
+    await act(() => result.current.validerOgLagre("a"));
+    expect(result.current.innsendtDokumentasjonskrav?.id).toBe("a");
+
+    vi.mocked(lagreEttersending).mockResolvedValueOnce(false);
+    await act(() => result.current.validerOgLagre("b"));
+
+    expect(result.current.innsendtDokumentasjonskrav).toBeNull();
+    expect(result.current.tekniskeFeilKrav).toEqual(["b"]);
+  });
+
   it.each([
     { filer: [] },
     { filer: [{ id: "fil", filnavn: "test.pdf", lasterOpp: true }] },
@@ -117,6 +141,7 @@ describe("innsending per dokumentasjonskrav", () => {
     expect(bundleFiler).not.toHaveBeenCalled();
     expect(lagreEttersending).not.toHaveBeenCalled();
     expect(result.current.validerteKrav).toEqual(["a"]);
+    expect(result.current.innsendtDokumentasjonskrav).toBeNull();
   });
 
   it.each(["bundling", "lagring"])(
@@ -133,12 +158,14 @@ describe("innsending per dokumentasjonskrav", () => {
       expect(result.current.dokumentasjonskravene).toEqual([a]);
       expect(result.current.ettersendingene).toEqual([a]);
       expect(result.current.lagrer).toBe(false);
+      expect(result.current.innsendtDokumentasjonskrav).toBeNull();
       if (steg === "bundling") expect(lagreEttersending).not.toHaveBeenCalled();
 
       await act(() => result.current.validerOgLagre("a"));
 
       expect(result.current.tekniskeFeilKrav).toEqual([]);
       expect(result.current.ettersendingene).toEqual([]);
+      expect(result.current.innsendtDokumentasjonskrav?.id).toBe("a");
     }
   );
 

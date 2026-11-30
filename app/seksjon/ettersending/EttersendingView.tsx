@@ -1,4 +1,4 @@
-import { Accordion, BodyLong, Heading, ReadMore, VStack } from "@navikt/ds-react";
+import { Accordion, BodyLong, Heading, LocalAlert, ReadMore, VStack } from "@navikt/ds-react";
 import { useTranslation } from "react-i18next";
 import { EttersendingFilOpplasting } from "~/components/filOpplasting/EttersendingFilOpplasting";
 import { Dokumentasjonskrav } from "../dokumentasjon/dokumentasjon.types";
@@ -16,7 +16,7 @@ export function EttersendingView() {
   const { t } = useTranslation("ettersending");
   const seksjonnavn = t("side.overskrift");
   const seksjonHeadTitle = t("side.tittel");
-  const { ettersendingene, dokumentasjonskravene } = useEttersending();
+  const { ettersendingene, dokumentasjonskravene, innsendtDokumentasjonskrav } = useEttersending();
 
   const dokumentasjonSomErSendtAvDeg: Dokumentasjonskrav[] = dokumentasjonskravene.filter(
     (krav: Dokumentasjonskrav) =>
@@ -35,6 +35,20 @@ export function EttersendingView() {
         <Heading size="large" level="2">
           {seksjonnavn}
         </Heading>
+
+        {innsendtDokumentasjonskrav && (
+          <LocalAlert status="success">
+            <LocalAlert.Header>
+              <LocalAlert.Title>{t("innhold.innsendingVellykketTittel")}</LocalAlert.Title>
+            </LocalAlert.Header>
+            <LocalAlert.Content>
+              {t("innhold.innsendingVellykket", {
+                dokumentasjonskrav:
+                  innsendtDokumentasjonskrav.tittel || t("opplasting.dokumentasjon"),
+              })}
+            </LocalAlert.Content>
+          </LocalAlert>
+        )}
 
         {ettersendingene.length > 0 && (
           <>

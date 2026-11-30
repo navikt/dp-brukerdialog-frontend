@@ -20,6 +20,7 @@ type EttersendingContextType = {
   validerOgLagre: (dokumentasjonskravId: string) => Promise<void>;
   tekniskeFeilKrav: string[];
   validerteKrav: string[];
+  innsendtDokumentasjonskrav: Dokumentasjonskrav | null;
 };
 
 type EttersendingProviderProps = {
@@ -56,6 +57,8 @@ function EttersendingProvider({
   const [lagrerKravId, setLagrerKravId] = useState<string | null>(null);
   const [validerteKrav, setValiderteKrav] = useState<string[]>([]);
   const [tekniskeFeilKrav, setTekniskeFeilKrav] = useState<string[]>([]);
+  const [innsendtDokumentasjonskrav, setInnsendtDokumentasjonskrav] =
+    useState<Dokumentasjonskrav | null>(null);
   const innsendingPågår = useRef(false);
   const lagrer = lagrerKravId !== null;
 
@@ -78,6 +81,7 @@ function EttersendingProvider({
       return;
     }
 
+    setInnsendtDokumentasjonskrav(null);
     setValiderteKrav((current) =>
       current.includes(dokumentasjonskravId) ? current : [...current, dokumentasjonskravId]
     );
@@ -130,6 +134,7 @@ function EttersendingProvider({
 
       setDokumentasjonskravene(oppdaterteDokumentasjonskravene);
       setEttersendingene((current) => current.filter((krav) => krav.id !== ettersending.id));
+      setInnsendtDokumentasjonskrav(oppdatertDokumentasjonskrav);
     } finally {
       innsendingPågår.current = false;
       setLagrerKravId(null);
@@ -147,6 +152,7 @@ function EttersendingProvider({
         ettersendingene,
         tekniskeFeilKrav,
         validerteKrav,
+        innsendtDokumentasjonskrav,
       }}
     >
       {children}
