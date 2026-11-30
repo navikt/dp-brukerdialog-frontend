@@ -1,6 +1,5 @@
 import { Accordion, BodyLong, Heading, ReadMore, VStack } from "@navikt/ds-react";
 import { useTranslation } from "react-i18next";
-import { EksterneLenke } from "~/components/EksterneLenke";
 import { EttersendingFilOpplasting } from "~/components/filOpplasting/EttersendingFilOpplasting";
 import { Dokumentasjonskrav } from "../dokumentasjon/dokumentasjon.types";
 import {
@@ -9,8 +8,8 @@ import {
   dokumentkravSvarSendNå,
   dokumentkravSvarSendtTidligere,
 } from "../dokumentasjon/v1/dokumentasjonskrav.komponenter";
-import { DokumentasjonSomIkkeSkalSendes } from "../kvittering/DokumentasjonSomIkkeSkalSendes";
 import { DokumentasjonskravSomErSendtAvDeg } from "../kvittering/DokumentasjonSomErSendtAvDeg";
+import { DokumentasjonSomIkkeSkalSendes } from "../kvittering/DokumentasjonSomIkkeSkalSendes";
 import { useEttersending } from "./ettersending.context";
 
 export function EttersendingView() {
@@ -42,19 +41,8 @@ export function EttersendingView() {
             <VStack gap="space-16">
               <BodyLong>{t("innhold.beskrivelse")}</BodyLong>
 
-              <ReadMore header={t("innhold.brevTittel")}>
-                <BodyLong>
-                  {t("innhold.brev")}{" "}
-                  <EksterneLenke
-                    href="https://www.nav.no/arbeid/dagpenger/mine-dagpenger#dokumentliste"
-                    tekst={t("innhold.dokumentlisteLenke")}
-                  />
-                  . {t("innhold.brevMellom")}{" "}
-                  <EksterneLenke
-                    href="https://www.nav.no/dagpenger/dialog/generell-innsending/"
-                    tekst={t("innhold.sendInnLenke")}
-                  />
-                </BodyLong>
+              <ReadMore header={t("innhold.ettersendingReadMoreTittel")}>
+                <BodyLong>{t("innhold.ettersendingReadMore")}</BodyLong>
               </ReadMore>
 
               {ettersendingene.length > 0 && (

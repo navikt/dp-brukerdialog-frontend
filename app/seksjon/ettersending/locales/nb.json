@@ -6,11 +6,8 @@
 	},
 	"innhold": {
 		"beskrivelse": "For å få dagpenger må du sende all dokumentasjonen vi trenger for å behandle søknaden din. Her kan du se hva du må sende og frist for innsending. Hvis vi mangler dokumentasjon fra deg vil du få et mangelbrev.",
-		"brevTittel": "Har du fått brev om manglende opplysninger?",
-		"brev": "Hvis du har fått brev om manglende opplysninger vil det stå i brevet hva som skal sendes inn og frist for å sende inn. Brev du har fått ligger i",
-		"dokumentlisteLenke": "dokumentlisten på Mine dagpenger",
-		"brevMellom": "Når du har dokumentene klare kan du",
-		"sendInnLenke": "sende dem inn her. Dette kan forlenge tiden det tar å behandle søknaden din.",
+		"ettersendingReadMoreTittel": "Bedt om å sende samme dokumentasjon flere ganger?",
+		"ettersendingReadMore": "Hvis du blir bedt om å sende samme dokument flere ganger, er det sannsynligvis fordi dokumentet du har sendt tidligere mangler informasjon vi trenger. Du bør sjekke i listen under at dokumentene du sender inneholder det som trengs. Ta kontakt med Nav hvis du lurer på noe.",
 		"andreDokumenter": "Andre dokumenter",
 		"andreDokumenterBeskrivelse": "Du kan sende inn andre dokumenter hvis du mener det er relevant i saken din. Dette er helt valgfritt.",
 		"sendAndreDokumenter": "Jeg vil sende inn andre dokumenter"
