@@ -1,6 +1,6 @@
 import { RouterContextProvider, type LoaderFunctionArgs } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { loader } from "~/routes/api.dokumentasjonskrav.vis-fil";
+import { loader } from "~/routes/api.dokumentasjonskrav.$filsti.vis-fil";
 import { hentMellomlagringOboToken } from "../auth.utils.server";
 import { getEnv } from "../env.utils";
 
@@ -9,15 +9,13 @@ vi.mock("../env.utils");
 
 describe("vis dokument", () => {
   const request = new Request(
-    `https://example.com/api/dokumentasjonskrav/vis-fil?${new URLSearchParams({
-      filsti: "lagret/dokument",
-    })}`
+    "https://example.com/api/dokumentasjonskrav/lagret%2Fdokument/vis-fil"
   );
   const args: LoaderFunctionArgs = {
     request,
     url: new URL(request.url),
-    pattern: "/api/dokumentasjonskrav/vis-fil",
-    params: {},
+    pattern: "/api/dokumentasjonskrav/:filsti/vis-fil",
+    params: { filsti: "lagret/dokument" },
     context: new RouterContextProvider(),
   };
 
@@ -27,12 +25,11 @@ describe("vis dokument", () => {
     vi.mocked(hentMellomlagringOboToken).mockResolvedValue("test-token");
   });
 
-  it("returnerer PDF-en inline med filstien fra query-parameteren uten ID-er", async () => {
-    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(
-      new Response("pdf-innhold", {
-        headers: { "Content-Disposition": "attachment" },
-      })
-    );
+  it("returnerer dokumentet med filstien fra ruteparameteren uten ID-er", async () => {
+    const dokument = new Response("pdf-innhold", {
+      headers: { "Content-Type": "application/pdf", "Content-Disposition": "inline" },
+    });
+    const fetchMock = vi.spyOn(globalThis, "fetch").mockResolvedValue(dokument);
 
     try {
       const response = await loader(args);
@@ -42,10 +39,7 @@ describe("vis dokument", () => {
         "https://mellomlagring.example.com/vedlegg/lagret/dokument",
         { headers: { Authorization: "Bearer test-token" } }
       );
-      expect(response.headers.get("Content-Type")).toBe("application/pdf");
-      expect(response.headers.get("Content-Disposition")).toBe('inline; filename="dokument.pdf"');
-      expect(response.headers.get("Cache-Control")).toBe("no-store");
-      expect(response.headers.get("X-Content-Type-Options")).toBe("nosniff");
+      expect(response).toBe(dokument);
       expect(await response.text()).toBe("pdf-innhold");
     } finally {
       fetchMock.mockRestore();
@@ -53,14 +47,7 @@ describe("vis dokument", () => {
   });
 
   it.each([undefined, ""])("avviser manglende eller tom filsti: %j", async (filsti) => {
-    const url = new URL("https://example.com/api/dokumentasjonskrav/vis-fil");
-    if (filsti !== undefined) {
-      url.searchParams.set("filsti", filsti);
-    }
-
-    await expect(loader({ ...args, request: new Request(url), url })).rejects.toMatchObject({
-      status: 400,
-    });
+    await expect(loader({ ...args, params: { filsti } })).rejects.toThrow("Filsti er påkrevd");
     expect(hentMellomlagringOboToken).not.toHaveBeenCalled();
   });
 

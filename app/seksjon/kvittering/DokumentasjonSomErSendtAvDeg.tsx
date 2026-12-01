@@ -9,28 +9,28 @@ interface IProps {
 }
 
 export function DokumentasjonskravSomErSendtAvDeg({ dokumentasjonskrav }: IProps) {
+  const { bundle, tittel } = dokumentasjonskrav;
   const { t } = useTranslation("kvittering");
+
   return (
     <LinkCard>
       <LinkCard.Title>
-        {dokumentasjonskrav.bundle?.filsti ? (
+        {bundle?.filsti ? (
           <LinkCard.Anchor
-            href={`${getEnv("BASE_PATH")}/api/dokumentasjonskrav/vis-fil?${new URLSearchParams({
-              filsti: dokumentasjonskrav.bundle.filsti,
-            })}`}
+            href={`${getEnv("BASE_PATH")}/api/dokumentasjonskrav/${encodeURIComponent(bundle.filsti)}/vis-fil`}
             target="_blank"
             rel="noopener noreferrer"
           >
-            {dokumentasjonskrav.tittel}
+            {tittel}
           </LinkCard.Anchor>
         ) : (
-          dokumentasjonskrav.tittel
+          tittel
         )}
       </LinkCard.Title>
       <LinkCard.Description>
-        {dokumentasjonskrav.bundle?.tidspunkt &&
+        {bundle?.tidspunkt &&
           t("dokumenter.sendtAvDeg", {
-            dato: formaterNorskDato(new Date(dokumentasjonskrav.bundle.tidspunkt)),
+            dato: formaterNorskDato(new Date(bundle.tidspunkt)),
           })}
       </LinkCard.Description>
     </LinkCard>
