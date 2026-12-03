@@ -1,1 +1,41 @@
-{}
+{
+	"side": {
+		"tittel": "Application for unemployment benefit: Your situation",
+		"overskrift": "Your situation"
+	},
+	"envalg": {
+		"svar": {
+			"ja": "Yes",
+			"nei": "No",
+			"vetIkke": "Do not know"
+		}
+	},
+	"dagpengerSiste52Uker": {
+		"label": "Have you received unemployment benefit from Nav within the last 52 weeks?"
+	},
+	"årsakTilAtDagpengeneBleStanset": {
+		"label": "Write the reason for why your unemployment benefit ended",
+		"description": "For example, if you have been working, sick, on holiday, forgotten to send an employment status form, getting an education or on parental leave."
+	},
+	"gjenopptakFraDato": {
+		"label": "From what date are you reapplying for unemployment benefit?",
+		"description": "If you have been working since the last time you received unemployment benefit, you must pick the date from which you were partly or fully unemployed.",
+		"lesMer": {
+			"label": "The earliest date from which you may receive unemployment benefit",
+			"description": "At the earliest, you may receive unemployment benefit from the day you reapply for unemployment benefit."
+		}
+	},
+	"dagpengerFraDato": {
+		"label": "From what date are you applying for unemployment benefit?",
+		"description": "You may receive unemployment benefit from the first day you are partly or fully unemployed or temporarily laid off, and no earlier than the day you submit your application. What date you apply, affects the calculation of your unemployment benefit.",
+		"lesMer": {
+			"label": "Date, income and calculation of unemployment benefit",
+			"description": {
+				"beregning": "Based on what your income has been the last 12 or 36 months, we calculate how much unemployment benefit you may receive. If you want to include last month’s worth of income, you must apply for unemployment benefit no earlier than the 6th of the next month. The reason is that we are informed of your income on the 5th each month from The Norwegian Tax Administration (Skatteetaten). If the 5th is on a weekend or a bank holiday, we will be informed of your income on the first following working day.",
+				"eksempelTittel": "Example:",
+				"eksempel": "If you apply for unemployment benefit between 1st and 5th March, your income for January will be the last one to be included in the calculation of your unemployment benefit. If you apply from 6th March, your income for February will be the last one to be included in the calculation.",
+				"helg": "If 5th March is on a Saturday, we will be informed of your income on Monday 7th March. In this case, you must apply for unemployment benefit from Tuesday 8th March if you want your income for February included in the calculation."
+			}
+		}
+	}
+}
