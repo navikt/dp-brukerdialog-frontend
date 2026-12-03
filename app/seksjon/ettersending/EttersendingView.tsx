@@ -1,5 +1,6 @@
 import { Accordion, BodyLong, Heading, LocalAlert, ReadMore, VStack } from "@navikt/ds-react";
 import { useTranslation } from "react-i18next";
+import { EksterneLenke } from "~/components/EksterneLenke";
 import { EttersendingFilOpplasting } from "~/components/filOpplasting/EttersendingFilOpplasting";
 import { Dokumentasjonskrav } from "../dokumentasjon/dokumentasjon.types";
 import {
@@ -11,6 +12,7 @@ import {
 import { DokumentasjonskravSomErSendtAvDeg } from "../kvittering/DokumentasjonSomErSendtAvDeg";
 import { DokumentasjonSomIkkeSkalSendes } from "../kvittering/DokumentasjonSomIkkeSkalSendes";
 import { useEttersending } from "./ettersending.context";
+import { getEnv } from "~/utils/env.utils";
 
 export function EttersendingView() {
   const { t } = useTranslation("ettersending");
@@ -100,6 +102,17 @@ export function EttersendingView() {
               ))}
             </VStack>
           )}
+        </VStack>
+
+        <VStack gap="space-16">
+          <Heading size="small">{t("innhold.andreDokumenter")}</Heading>
+          <BodyLong>{t("innhold.andreDokumenterBeskrivelse")}</BodyLong>
+          <EksterneLenke
+            href={getEnv("GENERELL_INNSENDING_URL")}
+            tekst={t("innhold.sendAndreDokumenter")}
+            asButton
+            variant="secondary"
+          />
         </VStack>
       </VStack>
     </div>
