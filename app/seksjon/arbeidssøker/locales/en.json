@@ -1,1 +1,19 @@
-{}
+{
+	"side": {
+		"overskrift": "Application for unemployment benefit"
+	},
+	"informasjon": {
+		"overskrift": "You must be registered as a genuine job seeker to be entitled to unemployment benefit",
+		"beskrivelse": "You may, at the earliest, get unemployment benefit from the day you register as a genuine job seeker and submit your application for unemployment benefit."
+	},
+	"handlinger": {
+		"registrer": "Register as a genuine job seeker",
+		"registrerUrl": "https://arbeidssokerregistrering.nav.no/",
+		"avbryt": "Cancel",
+		"avbrytUrl": "https://www.nav.no/minside"
+	},
+	"søkDagpengerLikevel": {
+		"lenketekst": "I want to apply for unemployment benefit without registering as a genuine job seeker,",
+		"beskrivelse": " even though my application will most likely be rejected."
+	}
+}
