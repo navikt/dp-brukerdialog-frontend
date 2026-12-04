@@ -1,1 +1,125 @@
-{}
+{
+	"side": {
+		"tittel": "Application for unemployment benefit: Other financial support",
+		"overskrift": "Other financial support"
+	},
+	"envalg": {
+		"svar": {
+			"ja": "Yes",
+			"nei": "No"
+		}
+	},
+	"modal": {
+		"lagreOgLukk": "Save and close"
+	},
+	"detaljer": {
+		"endreSvar": "Edit",
+		"fjern": "Delete"
+	},
+	"tidligereArbeidsgiver": {
+		"mottar": {
+			"label": "Other than your salary, are you receiving other payments or financial benefits from your previous employer?",
+			"description": "You must let us know if you are receiving salary, severance pay, termination benefits or similar financial benefits from your employer. You do not need to notify us about salary during your notice period or holiday pay.",
+			"lesMer": {
+				"label": "The reason we ask about this",
+				"description": "If you are receiving payments or financial benefits from your previous employer, it may affect your entitlement to unemployment benefit."
+			},
+			"forklarendeTekst": "<strong>Your payments and financial benefits from your previous employer</strong><br />You must add payments and financial benefits from your previous employer."
+		},
+		"leggTilKnapp": "Add payments or financial benefits",
+		"modal": {
+			"hvemMottar": {
+				"label": "Who are you receiving payments or financial benefits from?"
+			},
+			"lesMer": {
+				"label": "This is what we mean with payments and financial benefits",
+				"description": "<p><strong>Payments</strong><br/>With payments, we mean such as:</p><p><ul><li>Termination benefits</li><li>After pay</li><li>Other payments replacing your salary</li></ul></p><p>You do not need to notify us about salary during your notice period or holiday pay.</p><p><strong>Financial benefits</strong><br/>With financial benefits, we mean such as:</p><p><ul><li>Car</li><li>Subscriptions</li><li>Other high value benefits</li></ul></p><p>You only need to state financial benefits you keep after the work situation has ended.</p>"
+			},
+			"hvaFår": {
+				"label": "What do you receive or keep?"
+			}
+		}
+	},
+	"norge": {
+		"heading": "Financial support from Norway",
+		"mottar": {
+			"label": "Are you receiving financial support from others than Nav?",
+			"description": "<p><ul><li>Pension from other than Nav</li><li>Unemployment benefit for fishers or guarantee share from The Guarantee Fund for Fishers (GFF)</li></ul></p>",
+			"lesMer": {
+				"label": "The reason we ask about this",
+				"description": "If you are receiving financial benefits from others than Nav, it may affect your entitlement to unemployment benefit."
+			},
+			"forklarendeTekst": "<strong>Your financial supports from Norway</strong><br />You must add all financial support you receive that are not from Nav."
+		},
+		"leggTilKnapp": "Add your financial support from Norway",
+		"modal": {
+			"hvilken": {
+				"label": "What financial support that is not from Nav do you receive?",
+				"options": {
+					"pensjon": "Pension from others than Nav",
+					"dagpenger": "Unemployment benefit for fishers or guarantee share from The Guarantee Fund for Fishers (GFF)"
+				}
+			},
+			"informasjonskort": {
+				"label": "Information",
+				"description": "If you have applied for financial support, but your application is not yet processed, you must notify us as soon as you receive an answer."
+			},
+			"dokumentasjonskrav": {
+				"pensjon": "Documentation of pension from others than Nav",
+				"gff": "Documentation of financial support from The Guarantee Fund for Fishers"
+			},
+			"hvemUtbetaler": {
+				"label": "Who is paying the financial support?"
+			},
+			"periode": {
+				"periodeLabel": "For what period have you received the financial support?",
+				"fraDato": "From date",
+				"tilDato": "To date"
+			}
+		}
+	},
+	"eøs": {
+		"heading": "Financial support from other EEA countries",
+		"mottar": {
+			"label": "Over the last 36 months, have you received or applied for financial support from other EEA countries, Switzerland or the United Kingdom that are similar to:",
+			"description": "<p><ul><li>Sickness benefit</li><li>Parental benefit or pregnancy benefit</li><li>Unemployment benefit</li><li>Attendance allowance, care benefit or training allowance</li></ul></p>",
+			"lesMer": {
+				"label": "The reason we ask about this",
+				"description": "If you are receiving financial benefits from other countries, it may affect your entitlement to unemployment benefit."
+			},
+			"forklarendeTekst": "<strong>Your financial support from other EEA countries</strong><br/>You must add all financial support you have received over the last 36 months from other EEA countries, Switzerland or the United Kingdom."
+		},
+		"leggTilKnapp": "Add financial support from other EEA countries",
+		"modal": {
+			"hvilken": {
+				"label": "Are you receiving, or have you previously received, financial support from another EEA country?",
+				"options": {
+					"sykepenger": "Sickness benefit",
+					"foreldrepenger": "Parental benefit or pregnancy benefit",
+					"dagpenger": "Unemployment benefit",
+					"pleiepenger": "Attendance allowance, care benefit or training allowance"
+				}
+			},
+			"informasjonskort": {
+				"label": "Information"
+			},
+			"dokumentasjonskrav": {
+				"label": "Documentation of financial support from another EEA country"
+			},
+			"land": {
+				"label": "Over the last 36 months, from which country have you received or applied for financial support?"
+			},
+			"mottarFortsatt": {
+				"label": "Are you still receiving the financial support?"
+			},
+			"fraNår": {
+				"label": "From what date have you received the financial support?"
+			},
+			"periode": {
+				"periodeLabel": "For what period did you receive the financial support?",
+				"fraDato": "From date",
+				"tilDato": "To date"
+			}
+		}
+	}
+}
