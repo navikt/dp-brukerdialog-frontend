@@ -26,6 +26,20 @@
 		"kontonummer": "Account number",
 		"manglerKontonummer": "We have not registered your account number, and we recommend that you add it on My page."
 	},
+	"registeropplysninger": {
+		"fornavn": "First name",
+		"mellomnavn": "Middle name",
+		"etternavn": "Last name",
+		"fødselsnummer": "National identity number",
+		"adresselinje1": "Address line 1",
+		"adresselinje2": "Address line 2",
+		"adresselinje3": "Address line 3",
+		"postnummer": "Postcode",
+		"poststed": "Post town",
+		"landkode": "Country code",
+		"land": "Country",
+		"kontonummer": "Account number"
+	},
 	"folkeregistrertAdresseErNorgeStemmerDet": {
 		"label": "According to the National Population Register, you reside in Norway. Is Norway your country of residence?",
 		"description": "The term \"country of residence\" means your normal place of residence, which is where you own or rent a dwelling and spend most of your time, also when you are not working.",
