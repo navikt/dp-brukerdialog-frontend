@@ -14,5 +14,8 @@
 	"navigasjon": {
 		"forrigeSteg": "Previous step",
 		"sendSøknad": "Submit application"
+	},
+	"feil": {
+		"kunneIkkeHenteSeksjoner": "Because of a technical issue, you cannot submit your application. We recommend you close the application completely and try again in a few minutes. If this does not help, call Nav on tel. 5555 3333."
 	}
 }

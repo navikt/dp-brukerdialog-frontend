@@ -4,6 +4,7 @@
 		"overskrift": "Application received"
 	},
 	"innhold": {
+		"manglerDokumentasjon": "We have received your application, but there are documents missing. We need those documents to process your application. When you have sent all the necessary documents, we will process your application and notify when we are done. Take a look at the current",
 		"søknadMottatt": "We have received your application. We will let you know when your application has been processed. Take a look at the current",
 		"saksbehandlingstid": "for unemployment benefit. We will let you know if we need any more documents from you. The processing time may be longer than what is stated.",
 		"saksbehandlingstidLenke": "processing time"
@@ -17,6 +18,9 @@
 			"tittel": "You are not registered as a job seeker",
 			"beskrivelse": "You are not registered as a job seeker, and you risk having your application rejected. You must be registered as a job seeker to be entitled to unemployment benefit.",
 			"lenke": "Register as a job seeker"
+		},
+		"feil": {
+			"beskrivelse": "To be entitled to unemployment benefit, you must be registered as a genuine job seeker. We tried checking automatically if you are registered, but unfortunately, we could not do it."
 		}
 	},
 	"dokumentasjon": {
