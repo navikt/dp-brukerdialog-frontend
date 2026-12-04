@@ -30,6 +30,7 @@ import { logger } from "./utils/logger.utils";
 import akselStyles from "@navikt/ds-css/dist/index.css?url";
 import i18n from "./i18n";
 import indexStyles from "./index.css?url";
+import { unleash } from "./unleash";
 
 export const links: LinksFunction = () => [
   { rel: "stylesheet", href: akselStyles },
@@ -48,6 +49,12 @@ export async function loader({ request }: LoaderFunctionArgs) {
   if (!dekoratorLanguage) {
     logger.error("Kunne ikke hente dekoratør språk");
   }
+
+  const preutfylleArbeidsforhold = unleash.isEnabled(
+    "dp-brukerdialog-frontend.preutfylle-arbeidsforhold"
+  );
+
+  console.log(preutfylleArbeidsforhold);
 
   return data({
     decoratorFragments,

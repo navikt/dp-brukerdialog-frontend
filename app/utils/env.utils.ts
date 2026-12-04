@@ -21,6 +21,8 @@ export type IEnv = {
   ARBEIDSSOKERREGISTRERING_URL: string;
   GENERELL_INNSENDING_URL: string;
   FARO_URL: string;
+  UNLEASH_SERVER_API_URL: string;
+  UNLEASH_SERVER_API_TOKEN: string;
 };
 
 export function getEnv(value: keyof IEnv) {
