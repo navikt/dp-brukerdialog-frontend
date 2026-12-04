@@ -1,1 +1,72 @@
-{}
+{
+	"side": {
+		"tittel": "Application for unemployment benefit: Child supplement",
+		"overskrift": "Child supplement"
+	},
+	"forklarendeTekst": {
+		"avsnitt1": "If you financially support children under the age of 18, or have to pay child support, you can receive child supplement even if the child does not live with you.",
+		"avsnitt2": "The child must be resident in Norway, another EEA country, Switzerland or Great Britain. You will not receive child supplement if the child stays outside these countries for more than 90 days in a 12-month period.",
+		"avsnitt3": "If we have information about you being a parent to any children, they will be displayed underneath."
+	},
+	"forsørgerDuBarnSomIkkeVisesHer": {
+		"label": "Are you financially supporting children that are not displayed here?",
+		"description": "If you financially support children under the age of 18 that are not displayed here, you can add them."
+	},
+	"barnFraPdl": {
+		"fornavnOgMellomnavn": {
+			"label": "First and middle name"
+		},
+		"etternavn": {
+			"label": "Last name"
+		},
+		"fødselsdato": {
+			"label": "Date of birth"
+		},
+		"bostedsland": {
+			"label": "Country of residence"
+		},
+		"forsørgerDuBarnet": {
+			"label": "Are you financially supporting this child?"
+		}
+	},
+	"leggTilBarnManuelt": {
+		"fornavnOgMellomnavn": {
+			"label": "First and middle name"
+		},
+		"etternavn": {
+			"label": "Last name"
+		},
+		"fødselsdato": {
+			"label": "Date of birth"
+		},
+		"bostedsland": {
+			"label": "Which country does the child live in?"
+		},
+		"lesMer": {
+			"label": "Read more about the child’s country of residence",
+			"description": "The country of residence must be the country where the child usually stays."
+		},
+		"dokumentasjonskravindikator": {
+			"label": "Birth certificate / documentation of residency"
+		}
+	},
+	"leggTilBarn": {
+		"knapp": "Add children you financially support"
+	},
+	"barnLagtManuelt": {
+		"endreSvar": "Edit",
+		"fjern": "Delete"
+	},
+	"modal": {
+		"lagreOgLukk": "Save and close"
+	},
+	"dokumentasjonskrav": {
+		"leggTilBarn": "Birth certificate / documentation of residency for {{navn}}"
+	},
+	"envalg": {
+		"svar": {
+			"ja": "Yes",
+			"nei": "No"
+		}
+	}
+}
