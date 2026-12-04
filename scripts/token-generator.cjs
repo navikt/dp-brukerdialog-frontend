@@ -1,5 +1,5 @@
-const { rawlist, input } = require("@inquirer/prompts");
-const { execSync } = require("child_process");
+const { rawlist } = require("@inquirer/prompts");
+const { chromium } = require("@playwright/test");
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -61,7 +61,7 @@ async function init() {
     for (const { env, aud, issuer } of TOKEN_LIST) {
       const token =
         issuer === ISSUER.tokenXIdPorten
-          ? await getIdPortenToken(env, aud)
+          ? await getIdPortenToken(ident, aud)
           : await getToken(ident, aud);
 
       if (!token) {
@@ -72,14 +72,12 @@ async function init() {
     }
   } catch (err) {
     console.error("❌ Feil:", err.message);
+    process.exitCode = 1;
   }
 }
 
 async function getToken(ident, aud) {
-  const formData = new FormData();
-
-  formData.append("pid", ident);
-  formData.append("aud", aud);
+  const formData = new URLSearchParams({ pid: ident, aud });
 
   try {
     const response = await fetch(TOKENX_BASE_URL, {
@@ -96,41 +94,47 @@ async function getToken(ident, aud) {
   }
 }
 
-async function getIdPortenToken(env, aud) {
-  const url = `${TOKENX_IDPORTEN_URL}?aud=${aud}`;
+// Token basert på ekte ID-porten-innlogging krever nettleserflyten via TestID.
+// Playwright automatiserer innloggingen og henter tokenet; headless-endepunktet bruker ikke ID-porten.
+// https://docs.nais.io/auth/tokenx/how-to/generate/#generate-a-token-interactively
+async function getIdPortenToken(ident, aud) {
+  const url = new URL(TOKENX_IDPORTEN_URL);
+  url.searchParams.set("aud", aud);
 
-  console.info(`\n🔐 ${env} krever ekte ID-porten (idp: https://test.idporten.no).`);
-  console.info("   Logg inn med en ID-porten testbruker i nettleseren som åpnes.");
-  console.info(`   Hvis den ikke åpner automatisk, gå til:\n   ${url}\n`);
-
-  openBrowser(url);
-
-  const answer = await input({
-    message: "📋 Lim inn access_token (eller hele JSON-svaret):",
-  });
-
-  return parseAccessToken(answer);
-}
-
-function parseAccessToken(answer) {
-  const value = answer.trim();
+  // Sett headless til false for å vise nettleseren ved feilsøking.
+  const browser = await chromium.launch({ headless: true });
 
   try {
-    const parsed = JSON.parse(value);
-    return parsed.access_token || null;
-  } catch {
-    return value || null;
-  }
-}
+    const page = await browser.newPage();
+    const [response] = await Promise.all([
+      page.waitForResponse(
+        (response) => {
+          const responseUrl = new URL(response.url());
+          return (
+            responseUrl.origin === url.origin &&
+            responseUrl.pathname === url.pathname &&
+            responseUrl.searchParams.get("aud") === aud &&
+            response.status() === 200
+          );
+        },
+        { timeout: 120_000 }
+      ),
+      (async () => {
+        await page.goto(url.href, { timeout: 120_000 });
+        await page.locator("#testid2 a").click();
+        await page.locator("#pid").fill(ident);
+        await page.locator("#submit").click();
+      })(),
+    ]);
+    const json = await response.json();
 
-function openBrowser(url) {
-  const cmd =
-    process.platform === "darwin" ? "open" : process.platform === "win32" ? "start" : "xdg-open";
+    if (typeof json?.access_token !== "string" || !json.access_token.trim()) {
+      throw new Error("Fant ikke access_token i svaret fra ID-porten-generatoren.");
+    }
 
-  try {
-    execSync(`${cmd} "${url}"`);
-  } catch {
-    // Ignorer – bruker kan åpne URL manuelt.
+    return json.access_token;
+  } finally {
+    await browser.close();
   }
 }
 

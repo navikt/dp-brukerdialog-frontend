@@ -20,6 +20,11 @@ For å starte utviklingsserveren, kjør `pnpm run dev`
 2. Kjør `pnpm run token` for å generere en token
 3. Kjør `pnpm run dev` for å starte appen
 
+Token-scriptet bruker Playwright for token med ID-porten som issuer. Installer Chromium med
+`pnpm exec playwright install chromium` første gang. Scriptet velger «TestID på nivå høyt»,
+fyller inn valgt ident og autentiserer automatisk uten synlig nettleservindu. Tokenet lagres i `.env`.
+Andre token hentes som før uten nettleser.
+
 ## IntelliJ Prettier and Eslint configuration
 
 1. Set Prettier as the default formatter:
