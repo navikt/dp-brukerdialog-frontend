@@ -51,7 +51,8 @@
 	"bostedsland": {
 		"heading": "Country of residence",
 		"spørsmål": {
-			"label": "Which country do you live in?"
+			"label": "Which country do you live in?",
+			"description": "When we ask about your country of residence, we mean the country you normally stay, which is where you own or rent housing and spend most of your time. As a main rule, you need to stay in Norway to be entitled to unemployment benefit from Norway."
 		},
 		"lesMer": {
 			"label": "If you have commuted between EEA countries and Switzerland",
