@@ -1,1 +1,112 @@
-{}
+{
+	"side": {
+		"tittel": "Application for unemployment benefit: Self-employment",
+		"overskrift": "Self-employment"
+	},
+	"envalg": {
+		"svar": {
+			"ja": "Yes",
+			"nei": "No"
+		}
+	},
+	"modal": {
+		"lagreOgLukk": "Save and close"
+	},
+	"detaljer": {
+		"endreSvar": "Edit",
+		"fjern": "Delete"
+	},
+	"næringsvirksomhet": {
+		"driverDuEgenNæringsvirksomhet": {
+			"label": "Do you run your own business?"
+		},
+		"lesMer": {
+			"label": "For you who run your own limited company",
+			"description": "If you are employed in your own limited company, you must add the work situation in the previous step. For this question you must only add your own business as a self-employed business."
+		},
+		"informasjonskort": {
+			"label": "Information",
+			"description": "<p>Even if you run your own business, you must still be willing to take on other work.</p>"
+		},
+		"leggTilKnapp": "Add self-employment",
+		"modal": {
+			"leggTilTittel": "Add self-employment"
+		},
+		"felt": {
+			"virksomhetensNavn": {
+				"label": "Name of business"
+			},
+			"organisasjonsnummer": {
+				"label": "Organisation number"
+			},
+			"nårBleArbeidstidenRedusert": {
+				"label": "When were your work hours reduced?"
+			},
+			"timerFørReduksjon": {
+				"label": "How many hours per week did you work in your own business before your working hours were reduced?"
+			},
+			"timerNå": {
+				"label": "How many hours per week are you working in your own business now?",
+				"description": "<p>To determine if you are entitled to unemployment benefit, we need to know your weekly working hours. If you are working more than 50 percent of your total working hours before they were reduced, you are not entitled to unemployment benefit.</p><p>If your working hours in your own business are not reduced, you can write the same number of working hours as in the previous question.</p>"
+			}
+		}
+	},
+	"gårdsbruk": {
+		"driverDuEgetGårdsbruk": {
+			"label": "Do you run your own farm?"
+		},
+		"informasjonskort": {
+			"label": "Information",
+			"description": "<p>Even if you run your own farm, you must still be willing to take on other work.</p><p>If you are working more than 50 percent of your total working hours before they were reduced, you are not entitled to unemployment benefit.</p><p>When you run your own farm, Nav considers the size of your farm, the scope of work, degree of mechanization and location.</p>"
+		},
+		"leggTilKnapp": "Add farm",
+		"modal": {
+			"leggTilTittel": "Add farm"
+		},
+		"felt": {
+			"gårdsbruketsNavn": {
+				"label": "Name of farm"
+			},
+			"organisasjonsnummer": {
+				"label": "Organisation number of the farm"
+			},
+			"hvilkeTypeGårdsbruk": {
+				"label": "What kind of farm do you run?",
+				"description": "You can tick off more than one",
+				"options": {
+					"dyr": "Animals",
+					"jord": "Soil",
+					"skog": "Forest",
+					"annet": "Other"
+				}
+			},
+			"hvemEier": {
+				"label": "Who owns the farm?",
+				"description": "You can tick off more than one",
+				"options": {
+					"jeg": "I do",
+					"samboerEktefelle": "Cohabitant/spouse",
+					"andre": "Someone else"
+				}
+			},
+			"prosentTilDeg": {
+				"label": "What percentage of the income goes to you?"
+			},
+			"prosentTilSamboerEktefelle": {
+				"label": "What percentage of the income goes to your cohabitant/spouse?"
+			},
+			"prosentTilAndre": {
+				"label": "What percentage of the income goes to someone else?"
+			},
+			"arbeidstimerValgtÅr": {
+				"label": "In total, how many working hours are being put into the farm annually? Choose which year to add working hours for first."
+			},
+			"arbeidstimerAntallTimer": {
+				"label": "State how many working hours were put in"
+			},
+			"hvordanBeregnet": {
+				"label": "Write a short explanation on how you calculated the total number of working hours"
+			}
+		}
+	}
+}
