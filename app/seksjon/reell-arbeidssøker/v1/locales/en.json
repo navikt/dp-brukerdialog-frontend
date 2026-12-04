@@ -1,1 +1,127 @@
-{}
+{
+	"side": {
+		"tittel": "Application for unemployment benefit: Genuine job seeker",
+		"overskrift": "Genuine job seeker"
+	},
+	"envalg": {
+		"svar": {
+			"ja": "Yes",
+			"nei": "No"
+		}
+	},
+	"reellArbeidssøkerForklarendeTekst": {
+		"description": "<p>To receive unemployment benefit, you must be a genuine job seeker. This means that you must be<ul><li>registered as a jobseeker</li><li>healthy enough to work at least a 50 percent job</li><li>participate in labour market schemes</li><li>willing to accept all kinds of paid work your health permits, with a salary based on tariffs and custom</li></ul></p><p>As a main rule, you also have to be willing to<ul><li>accept work anywhere in Norway</li><li>accept full-time or part-time work</li></ul></p><p>In this part of the application, you have to answer questions about where and how much you can work. There are a few exceptions to the main rules, which you can read more about if you answer “no” on the questions below.</p>"
+	},
+	"kanDuTaAlleTyperArbeid": {
+		"label": "Can you accept all kinds of work?",
+		"description": "If you have health issues and are unable to accept all kinds of work, we can take this into account."
+	},
+	"kanDuTaAlleTyperArbeidLesMer": {
+		"label": "This is considered as health issues",
+		"description": "What we mean by health issues, is for example handicap, illness, allergies or something else that makes you unable to accept all kinds of work. You must be able to document what kind of work you are unable to accept because of your health."
+	},
+	"kanDuTaAlleTyperArbeidInformasjonskort": {
+		"label": "Your application may be rejected",
+		"description": "<p>To be entitled to unemployment benefit, you must be willing to accept all kinds of work that you are physically and mentally capable of. You must be able to document any health issues you may have.</p><p>If you do not attach documentation of your health issues, your application for unemployment benefit will most likely be rejected.</p>"
+	},
+	"kanDuTaAlleTyperArbeidHvilkeTyperArbeidKanDuIkkeTa": {
+		"label": "What kind of work are you unable to accept?"
+	},
+	"kanDuTaAlleTyperArbeidHvilkeTyperArbeidKanDuIkkeTaDokumentasjonskravindikator": {
+		"label": "Confirmation from a doctor or other practitioner that you are unable to accept all kinds of work"
+	},
+	"erDuVilligTilÅBytteYrkeEllerGåNedILønn": {
+		"label": "Are you willing to change profession or get paid less?",
+		"description": "To be entitled to unemployment benefit, you must be willing to accept all kinds of work you are able to perform. This also goes for work you do not have any training or experience in. Meaning you must be willing to get paid less if the work is paid by tariffs or custom."
+	},
+	"erDuVilligTilÅBytteYrkeEllerGåNedILønnInformasjonskort": {
+		"label": "Your application may be rejected",
+		"description": "<p>To be entitled to unemployment benefit, you must be willing to change profession or get paid less. If you answer “No” to this question, your application will most likely be rejected.</p>"
+	},
+	"kanDuJobbeBådeHeltidOgDeltid": {
+		"label": "Can you work both full-time and part-time?",
+		"description": "As a main rule, you must be able to accept both full-time and part-time work to be entitled to unemployment benefit. There are a few exceptions to this rule. If you answer “No” to this question, you need to state the reason why and how much you are able to work."
+	},
+	"kanIkkeJobbeHeltidOgDeltidSituasjonenSomGjelderDeg": {
+		"label": "Choose the reason that applies to you",
+		"description": "You can choose all the alternatives that apply to you. Unless Nav already has the information, you must document the reason.",
+		"svar": {
+			"redusertHelse": "Reduced health, physically or mentally",
+			"omsorgForBarnUnderEttÅr": "Caring for children under the age of 1",
+			"omsorgForPleietrengendeINærFamilie": "Caring for dependent family member, such as your child, parent or spouse",
+			"eneansvarEllerDeltAnsvarForBarnTilOgMed7Klasse": "Singular or shared responsibility with a parent you do not live with for a child in 7th grade or below",
+			"eneansvarEllerDeltAnsvarForBarnUnder18ÅrMedSpesielleBehov": "Singular or shared responsibility with a parent you do not live with for a child under the age of 18 with special needs",
+			"denAndreForeldrenJobberSkiftEllerLignende": "Your co-parent works shifts, on rota or far away, and you share responsibility of a child in 7th grade or below, or a child under the age of 18 with special needs",
+			"jegErPermittert": "I am temporarily laid off",
+			"harFylt60": "I am at least 60 years old",
+			"annenSituasjon": "Other reason"
+		}
+	},
+	"kanIkkeJobbeHeltidOgDeltidJegErPermittertInformasjonskort": {
+		"label": "Information",
+		"description": "<p>When you are temporarily laid off, you may be less available to accept other full-time or part-time work. The degree and duration of your lay-off may affect how much you can work.</p><p>Write a short description of your situation and explain why you are unable to accept other full-time or part-time work. You must accept work that can be combined with your temporary lay-off.</p><p>If your situation changes, you need to let us know so we can do a re-evaluation.</p>"
+	},
+	"kanIkkeJobbeHeltidOgDeltidHarFylt60Informasjonskort": {
+		"label": "Information",
+		"description": "<p>Because you are over the age of 60, you can apply for unemployment benefit even if you only want to work part-time. You do not need to explain your choice, but you do need to state how many hours per week you want to work. This number of hours will then be considered a full work week for you, and we will base our calculation of your unemployment benefit on this.</p>"
+	},
+	"kanIkkeJobbeHeltidOgDeltidAnnenSituasjonInformasjonskort": {
+		"label": "Your application may be rejected",
+		"description": "<p>If you choose “Other reason”, and you cannot document a very good reason for you to be unable to work full-time, your application will most likely get rejected.</p>"
+	},
+	"kanIkkeJobbeHeltidOgDeltidDokumentasjonskravindikator": {
+		"label": "Confirmation from relevant personnel that you can only work part-time"
+	},
+	"kanIkkeJobbeHeltidOgDeltidKortOmSituasjonen": {
+		"label": "Write a short description of your situation"
+	},
+	"kanIkkeJobbeBådeHeltidOgDeltidAntallTimer": {
+		"label": "State how many hours per week you can work",
+		"description": "To be entitled to unemployment benefit, you usually need to be able to work at least 18.75 hours per week."
+	},
+	"kanIkkeJobbeBådeHeltidOgDeltidAntallTimerLesMer": {
+		"label": "If you have disability benefit",
+		"description": "If you have disability benefit, you need to be able to work at least 11.25 hours per week."
+	},
+	"kanDuJobbeIHeleNorge": {
+		"label": "Can you work anywhere in Norway?",
+		"description": "As a main rule, you must be willing to accept work anywhere in Norway to be entitled to unemployment benefit. There are a few exceptions to this rule. If you answer “No” to this question, you need to state the reason why."
+	},
+	"kanIkkeJobbeIHeleNorgeSituasjonenSomGjelderDeg": {
+		"label": "Choose the reason that applies to you",
+		"description": "You can choose all the alternatives that apply to you. Unless Nav already has the information, you must document the reason.",
+		"svar": {
+			"redusertHelse": "Reduced health, physically or mentally",
+			"omsorgForBarnUnderEttÅr": "Caring for children under the age of 1",
+			"omsorgForPleietrengendeINærFamilie": "Caring for dependent family member, such as your child, parent or spouse",
+			"eneansvarEllerDeltAnsvarForBarnTilOgMed7Klasse": "Singular or shared responsibility with a parent you do not live with for a child in 7th grade or below",
+			"eneansvarEllerDeltAnsvarForBarnUnder18ÅrMedSpesielleBehov": "Singular or shared responsibility with a parent you do not live with for a child under the age of 18 with special needs",
+			"denAndreForeldrenJobberSkiftEllerLignende": "Your co-parent works shifts, on rota or far away, and you share responsibility of a child in 7th grade or below, or a child under the age of 18 with special needs",
+			"jegErPermittert": "I am temporarily laid off",
+			"harFylt60": "I am at least 60 years old",
+			"annenSituasjon": "Other reason"
+		}
+	},
+	"kanIkkeJobbeIHeleNorgeSitasjonenSomGjelderDegLesMer": {
+		"label": "If none of the reasons apply to you",
+		"description": "If you have answered “No”, and none of the reasons apply to you, your application may be rejected. You can still choose “Other reason” and have your application processed."
+	},
+	"kanIkkeJobbeIHeleNorgeJegErPermittertInformasjonskort": {
+		"label": "Information",
+		"description": "<p>When you are temporarily laid off, you may be less available to work anywhere in Norway. The degree and duration of your lay-off may affect where you can work.</p><p>Write a short description of your situation and explain why you are unable to work anywhere in Norway. You cannot limit your job search more than what is necessary due to your temporary layoff.</p><p>If your situation changes, you need to let us know so we can do a re-evaluation.</p>"
+	},
+	"kanIkkeJobbeIHeleNorgeHarFylt60Informasjonskort": {
+		"label": "Information",
+		"description": "<p>Because you are over the age of 60, you may be entitled to unemployment benefit even if you do not wish to work anywhere in Norway. You also do not need to be willing to work full-time. You do not need to explain your answer.</p>"
+	},
+	"kanIkkeJobbeIHeleNorgeAnnenSituasjonInformasjonskort": {
+		"label": "Your application may be rejected",
+		"description": "<p>If you choose “Other reason”, and you cannot document a very good reason for you to be unable to work anywhere in Norway, your application will most likely get rejected.</p>"
+	},
+	"kanIkkeJobbeIHeleNorgeDokumentasjonskravindikator": {
+		"label": "Confirmation from relevant personnel that you cannot work anywhere in Norway"
+	},
+	"kanIkkeJobbeIHeleNorgeKortOmSituasjonen": {
+		"label": "Write a short description of your situation"
+	}
+}
