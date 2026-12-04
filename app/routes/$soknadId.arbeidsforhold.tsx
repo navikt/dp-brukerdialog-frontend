@@ -14,6 +14,7 @@ import { ArbeidsforholdProviderV3 } from "~/seksjon/arbeidsforhold/v3/arbeidsfor
 import { ArbeidsforholdViewV3 } from "~/seksjon/arbeidsforhold/v3/ArbeidsforholdViewV3";
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
+import { unleash } from "~/unleash";
 import { navigerEtterLagring, normaliserFormData } from "~/utils/action.utils.server";
 import { seksjonshandlingSchema } from "~/utils/Seksjonshandling";
 
@@ -40,6 +41,12 @@ export async function loader({
   invariant(params.soknadId, "Søknad ID er påkrevd");
 
   const response = await hentSeksjon(request, params.soknadId, seksjonId);
+
+  const preutfylleArbeidsforhold = unleash.isEnabled(
+    "dp-brukerdialog-frontend.preutfylle-arbeidsforhold"
+  );
+
+  console.log(preutfylleArbeidsforhold);
 
   if (!response.ok) {
     return {
