@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import { render, screen } from "@testing-library/react";
+import { matchRoutes } from "react-router";
 import { describe, expect, it, vi } from "vitest";
 import { Dokumentasjonskrav, DokumentasjonskravType } from "../dokumentasjon/dokumentasjon.types";
 import { DokumentasjonskravSomErSendtAvDeg } from "./DokumentasjonSomErSendtAvDeg";
@@ -38,8 +39,14 @@ describe("DokumentasjonskravSomErSendtAvDeg", () => {
     const lenke = screen.getByRole("link", { name: "Arbeidsavtale" });
     const url = new URL(lenke.getAttribute("href")!, "https://example.com");
 
-    expect(url.pathname).toBe("/soknad/api/dokumentasjonskrav/vis-fil");
-    expect(url.searchParams.get("filsti")).toBe("dokumenter/avtale med & tegn.pdf");
+    const matches = matchRoutes(
+      [{ path: "/api/dokumentasjonskrav/:filsti/vis-fil" }],
+      url.pathname,
+      "/soknad"
+    );
+
+    expect(matches?.[0].params.filsti).toBe(dokumentasjonskrav.bundle?.filsti);
+    expect(url.search).toBe("");
     expect(lenke).toHaveAttribute("target", "_blank");
     expect(lenke).toHaveAttribute("rel", "noopener noreferrer");
     expect(screen.getByText("Sendt av deg 26. november 2026")).toBeInTheDocument();

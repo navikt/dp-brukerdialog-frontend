@@ -1,19 +1,7 @@
-import {
-  BodyLong,
-  BodyShort,
-  Box,
-  Button,
-  ErrorMessage,
-  Heading,
-  HStack,
-  ReadMore,
-  VStack,
-} from "@navikt/ds-react";
+import { Accordion, BodyLong, Heading, LocalAlert, ReadMore, VStack } from "@navikt/ds-react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate, useParams } from "react-router";
 import { EksterneLenke } from "~/components/EksterneLenke";
 import { EttersendingFilOpplasting } from "~/components/filOpplasting/EttersendingFilOpplasting";
-import { getEnv } from "~/utils/env.utils";
 import { Dokumentasjonskrav } from "../dokumentasjon/dokumentasjon.types";
 import {
   dokumentkravEttersendt,
@@ -21,25 +9,16 @@ import {
   dokumentkravSvarSendNå,
   dokumentkravSvarSendtTidligere,
 } from "../dokumentasjon/v1/dokumentasjonskrav.komponenter";
-import { DokumentasjonSomIkkeSkalSendes } from "../kvittering/DokumentasjonSomIkkeSkalSendes";
 import { DokumentasjonskravSomErSendtAvDeg } from "../kvittering/DokumentasjonSomErSendtAvDeg";
+import { DokumentasjonSomIkkeSkalSendes } from "../kvittering/DokumentasjonSomIkkeSkalSendes";
 import { useEttersending } from "./ettersending.context";
-import { ArrowLeftIcon } from "@navikt/aksel-icons";
+import { getEnv } from "~/utils/env.utils";
 
 export function EttersendingView() {
   const { t } = useTranslation("ettersending");
-  const { soknadId } = useParams();
   const seksjonnavn = t("side.overskrift");
   const seksjonHeadTitle = t("side.tittel");
-  const navigate = useNavigate();
-  const {
-    ettersendingene,
-    lagrer,
-    validerOgLagre,
-    harTekniskFeil,
-    dokumentasjonskravene,
-    valideringStartet,
-  } = useEttersending();
+  const { ettersendingene, dokumentasjonskravene, innsendtDokumentasjonskrav } = useEttersending();
 
   const dokumentasjonSomErSendtAvDeg: Dokumentasjonskrav[] = dokumentasjonskravene.filter(
     (krav: Dokumentasjonskrav) =>
@@ -51,68 +30,57 @@ export function EttersendingView() {
       krav.svar === dokumentkravSvarSenderIkke || krav.svar === dokumentkravSvarSendtTidligere
   );
 
-  const harLastetOppFil = ettersendingene.some(
-    (krav: Dokumentasjonskrav) => krav.filer && krav.filer.length > 0
-  );
-
   return (
     <div className="innhold">
       <title>{seksjonHeadTitle}</title>
       <VStack gap="space-32">
-        <Heading size="medium" level="2">
+        <Heading size="large" level="2">
           {seksjonnavn}
         </Heading>
+
+        {innsendtDokumentasjonskrav && (
+          <LocalAlert status="success">
+            <LocalAlert.Header>
+              <LocalAlert.Title>{t("innhold.innsendingVellykketTittel")}</LocalAlert.Title>
+            </LocalAlert.Header>
+            <LocalAlert.Content>
+              {t("innhold.innsendingVellykket", {
+                dokumentasjonskrav:
+                  innsendtDokumentasjonskrav.tittel || t("opplasting.dokumentasjon"),
+              })}
+            </LocalAlert.Content>
+          </LocalAlert>
+        )}
 
         {ettersendingene.length > 0 && (
           <>
             <VStack gap="space-16">
-              <BodyShort weight="semibold">{t("innhold.frist")}</BodyShort>
               <BodyLong>{t("innhold.beskrivelse")}</BodyLong>
 
-              <ReadMore header={t("innhold.brevTittel")}>
-                <BodyLong>
-                  {t("innhold.brev")}{" "}
-                  <EksterneLenke
-                    href="https://www.nav.no/arbeid/dagpenger/mine-dagpenger#dokumentliste"
-                    tekst={t("innhold.dokumentlisteLenke")}
-                  />
-                  . {t("innhold.brevMellom")}{" "}
-                  <EksterneLenke
-                    href="https://www.nav.no/dagpenger/dialog/generell-innsending/"
-                    tekst={t("innhold.sendInnLenke")}
-                  />
-                </BodyLong>
+              <ReadMore header={t("innhold.ettersendingReadMoreTittel")}>
+                <BodyLong>{t("innhold.ettersendingReadMore")}</BodyLong>
               </ReadMore>
 
-              {ettersendingene.map((ettersending: Dokumentasjonskrav) => (
-                <Box key={ettersending.id} padding="space-16" background="sunken" borderRadius="12">
-                  <EttersendingFilOpplasting ettersending={ettersending} />
-                </Box>
-              ))}
-
-              {!lagrer && harTekniskFeil && <ErrorMessage>{t("feil.teknisk")}</ErrorMessage>}
-
-              {valideringStartet && !harLastetOppFil && (
-                <ErrorMessage>{t("feil.manglerFil")}</ErrorMessage>
+              {ettersendingene.length > 0 && (
+                <VStack gap="space-16" className="mt-32">
+                  <Heading size="medium" level="3">
+                    {t("side.ettersendHeader")}
+                  </Heading>
+                  <Accordion>
+                    {ettersendingene.map((ettersending: Dokumentasjonskrav, index: number) => (
+                      <Accordion.Item key={index} defaultOpen={index === 0}>
+                        <Accordion.Header>
+                          {ettersending.tittel || t("opplasting.dokumentasjon")}
+                        </Accordion.Header>
+                        <Accordion.Content>
+                          <EttersendingFilOpplasting ettersending={ettersending} />
+                        </Accordion.Content>
+                      </Accordion.Item>
+                    ))}
+                  </Accordion>
+                </VStack>
               )}
             </VStack>
-
-            <HStack gap="space-16">
-              <Button type="button" loading={lagrer} onClick={() => validerOgLagre()}>
-                {t("navigasjon.sendInnDokumenter")}
-              </Button>
-              <Button
-                variant="secondary"
-                type="button"
-                iconPosition="right"
-                disabled={lagrer}
-                onClick={() => {
-                  navigate(`../kvittering`);
-                }}
-              >
-                {t("navigasjon.avbryt")}
-              </Button>
-            </HStack>
           </>
         )}
 
@@ -137,31 +105,15 @@ export function EttersendingView() {
         </VStack>
 
         <VStack gap="space-16">
-          <Heading size="small" level="3">
-            {t("innhold.andreDokumenter")}
-          </Heading>
+          <Heading size="small">{t("innhold.andreDokumenter")}</Heading>
           <BodyLong>{t("innhold.andreDokumenterBeskrivelse")}</BodyLong>
           <EksterneLenke
             href={getEnv("GENERELL_INNSENDING_URL")}
             tekst={t("innhold.sendAndreDokumenter")}
+            asButton
+            variant="secondary"
           />
         </VStack>
-
-        <HStack className="mt-32" gap="space-8">
-          <Link to={`/${soknadId}/kvittering`}>
-            <Button variant="secondary" icon={<ArrowLeftIcon aria-hidden />}>
-              {t("navigasjon.kvittering")}
-            </Button>
-          </Link>
-
-          <Button
-            onClick={() => {
-              window.location.href = getEnv("DP_MINE_DAGPENGER_URL");
-            }}
-          >
-            {t("navigasjon.gåTilMineDagpenger")}
-          </Button>
-        </HStack>
       </VStack>
     </div>
   );
