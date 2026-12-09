@@ -7,7 +7,6 @@ import { hentSøknadFremgangInfo } from "~/models/hent-søknad-fremgrang-info.se
 import { hentSøknadSistOppdatert } from "~/models/hent-søknad-sist-oppdatert";
 import { hentSøknader } from "~/models/hent-søknader";
 import { Søknad } from "~/models/hent-søknader-for-ident";
-import { SoknadProvider } from "~/seksjon/soknad.context";
 import { validerSøknadId } from "~/utils/seksjon.utils";
 
 type Steg = {
@@ -69,12 +68,13 @@ const SIDER_TILGJENGELIG_ETTER_INNSENDING = ["kvittering", "ettersending"];
 
 export async function loader({
   request,
+  url,
   params,
 }: LoaderFunctionArgs): Promise<SoknadIdRoute | Response> {
   invariant(params.soknadId, "Søknad ID er påkrevd");
   validerSøknadId(params.soknadId);
 
-  const seksjonId = new URL(request.url).pathname.split("/").at(-1)!;
+  const seksjonId = url.pathname.split("/").at(-1)!;
 
   const [progressResponse, sistOppdatertResponse, søknaderResponse] = await Promise.all([
     hentSøknadFremgangInfo(request, params.soknadId),
@@ -126,41 +126,39 @@ export async function loader({
 
   return {
     søknadProgress: søknadSeksjoner,
-    aktivSteg: finnAktivSteg(søknadSeksjoner, request.url) + 1,
+    aktivSteg: finnAktivSteg(søknadSeksjoner, url.href) + 1,
     sistOppdatert: sistOppdatert,
     søknadId: params.soknadId,
   };
 }
 
 export default function SoknadIdLayoutSide() {
-  const { t } = useTranslation("common");
+  const { t } = useTranslation("felles");
   const loaderData = useLoaderData<typeof loader>();
   const progressData = loaderData?.søknadProgress;
   const location = useLocation();
   const erEttersending = location.pathname.includes("/ettersending");
 
   return (
-    <SoknadProvider>
-      <main id="maincontent" tabIndex={-1}>
-        <div className="søknad-header">
-          <SøknadIkon />
-          <Heading size="large" level="1">
-            {t("søknadTittel")}
-          </Heading>
+    <main id="maincontent" tabIndex={-1}>
+      <div className="søknad-header">
+        <SøknadIkon />
+        <Heading size="large" level="1">
+          {t("søknadTittel")}
+        </Heading>
+      </div>
+      {!erEttersending && (
+        <div className="progressbar">
+          <FormProgress totalSteps={stegISøknaden.length} activeStep={loaderData?.aktivSteg || 1}>
+            {progressData.map((steg) => (
+              <FormProgress.Step href={steg.path} completed={steg.fullført} interactive={false}>
+                {steg.tittel}
+              </FormProgress.Step>
+            ))}
+          </FormProgress>
         </div>
-        {!erEttersending && (
-          <div className="progressbar">
-            <FormProgress totalSteps={stegISøknaden.length} activeStep={loaderData?.aktivSteg || 1}>
-              {progressData.map((steg) => (
-                <FormProgress.Step href={steg.path} completed={steg.fullført} interactive={false}>
-                  {steg.tittel}
-                </FormProgress.Step>
-              ))}
-            </FormProgress>
-          </div>
-        )}
-        <Outlet />
-      </main>
-    </SoknadProvider>
+      )}
+      <Outlet />
+    </main>
   );
 }

@@ -1,16 +1,15 @@
 {
 	"side": {
 		"tittel": "Søknad om dagpenger: Ettersending",
-		"overskrift": "Ettersending"
+		"overskrift": "Ettersending",
+		"ettersendHeader": " Dokumenter vi trenger"
 	},
 	"innhold": {
-		"frist": "Frist for innsendinger er 14 dager etter at du sendte søknaden.",
-		"beskrivelse": "Vi trenger dokumentasjonen for å vurdere om du har rett til dagpenger. Du er ansvarlig for at dokumentasjonen sendes til oss. Hvis du ikke sender alle dokumentene innen fristen kan du få avslag på søknaden, fordi Nav mangler viktige opplysninger i saken din. Ta kontakt hvis du ikke rekker å ettersende alle dokumentene.",
-		"brevTittel": "Har du fått brev om manglende opplysninger?",
-		"brev": "Hvis du har fått brev om manglende opplysninger vil det stå i brevet hva som skal sendes inn og frist for å sende inn. Brev du har fått ligger i",
-		"dokumentlisteLenke": "dokumentlisten på Mine dagpenger",
-		"brevMellom": "Når du har dokumentene klare kan du",
-		"sendInnLenke": "sende dem inn her. Dette kan forlenge tiden det tar å behandle søknaden din.",
+		"innsendingVellykketTittel": "Dokumenter innsendt",
+		"innsendingVellykket": "{{dokumentasjonskrav}} er sendt inn.",
+		"beskrivelse": "For å få dagpenger må du sende all dokumentasjonen vi trenger for å behandle søknaden din. Her kan du se hva du må sende og frist for innsending. Hvis vi mangler dokumentasjon fra deg vil du få et mangelbrev.",
+		"ettersendingReadMoreTittel": "Bedt om å sende samme dokumentasjon flere ganger?",
+		"ettersendingReadMore": "Hvis du blir bedt om å sende samme dokument flere ganger, er det sannsynligvis fordi dokumentet du har sendt tidligere mangler informasjon vi trenger. Du bør sjekke i listen under at dokumentene du sender inneholder det som trengs. Ta kontakt med Nav hvis du lurer på noe.",
 		"andreDokumenter": "Andre dokumenter",
 		"andreDokumenterBeskrivelse": "Du kan sende inn andre dokumenter hvis du mener det er relevant i saken din. Dette er helt valgfritt.",
 		"sendAndreDokumenter": "Jeg vil sende inn andre dokumenter"
@@ -22,7 +21,8 @@
 		"filerMedFeilFlertall": "Du må rette feilene over før dokumentasjon kan sendes inn."
 	},
 	"dokumenter": {
-		"sendt": "Dokumenter du har sendt inn",
+		"dokumentasjonViHarMottattFraDeg": "Dokumentasjon vi har mottatt fra deg",
+		"sendtAvDeg": "Sendt av deg {{dato}}",
 		"skalIkkeSendes": "Dokumenter du ikke skal sende inn"
 	},
 	"opplasting": {
@@ -33,7 +33,7 @@
 		"lasterOpp": "Laster opp..."
 	},
 	"navigasjon": {
-		"sendInnDokumenter": "Send inn dokumenter",
+		"sendDokument": "Send dokument",
 		"avbryt": "Avbryt",
 		"kvittering": "Kvittering",
 		"gåTilMineDagpenger": "Gå til mine dagpenger"

@@ -1,1 +1,22 @@
-{}
+{
+	"side": {
+		"tittel": "Application for unemployment benefit: Military service",
+		"overskrift": "Military service"
+	},
+	"envalg": {
+		"svar": {
+			"ja": "Yes",
+			"nei": "No"
+		}
+	},
+	"avtjentVerneplikt": {
+		"label": "Have you served compulsory military service for at least 3 of the last 12 months?",
+		"description": "You may be entitled to unemployment benefit if you have served the military or mandatory civil defence service in at least 3 of the last 12 months."
+	},
+	"avtjentVernepliktDokumentasjonskravindikator": {
+		"label": "Certificate of military service"
+	},
+	"dokumentasjonskrav": {
+		"tjenestebevis": "Certificate of military service"
+	}
+}

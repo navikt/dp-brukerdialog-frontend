@@ -1,11 +1,11 @@
 import { BodyLong, Button, Heading, HStack, VStack } from "@navikt/ds-react";
-import { Form, Link, useActionData, useNavigation } from "react-router";
 import { useTranslation } from "react-i18next";
+import { Form, Link, useActionData, useNavigation } from "react-router";
 import { SeksjonTekniskFeil } from "~/components/SeksjonTekniskFeil";
 import { SøknadIkon } from "~/components/SøknadIkon";
 import { useTypedRouteLoaderData } from "~/hooks/useTypedRouteLoaderData";
 import { mapInnsendteSøknader } from "~/models/hent-søknader-for-ident";
-import { action } from "~/routes/_index";
+import { action } from "~/routes/api.slett-pabegynt-soknad";
 import { formaterNorskDato } from "~/utils/formatering.utils";
 
 export function SøknadOversikt() {
@@ -13,11 +13,7 @@ export function SøknadOversikt() {
   const actionData = useActionData<typeof action>();
   const navigation = useNavigation();
   const { søknader, påbegyntSøknad } = useTypedRouteLoaderData("routes/_index");
-
-  const sletterSøknad =
-    (navigation.state === "submitting" || navigation.state === "loading") &&
-    navigation.formData != null;
-
+  const { arbeidssøkerStatus } = useTypedRouteLoaderData("root");
   const innsendteSøknader = mapInnsendteSøknader(søknader);
 
   return (
@@ -31,7 +27,7 @@ export function SøknadOversikt() {
       </div>
       <div className="innhold">
         <VStack gap="space-32">
-          {søknader.length > 0 && (
+          {innsendteSøknader.length > 0 && (
             <VStack gap="space-16">
               <BodyLong>{t("innsendtSoknad.beskrivelse")}</BodyLong>
               <VStack gap="space-8">
@@ -59,9 +55,13 @@ export function SøknadOversikt() {
                   <Button>{t("pabegyntSoknad.fortsettKnapp")}</Button>
                 </Link>
                 <HStack gap="space-16">
-                  <Form method="post">
+                  <Form method="DELETE" action="/api/slett-pabegynt-soknad">
                     <input type="hidden" name="soknadUuid" value={påbegyntSøknad.soknadUuid} />
-                    <Button type="submit" variant="secondary" loading={sletterSøknad}>
+                    <Button
+                      type="submit"
+                      variant="secondary"
+                      loading={navigation.state === "submitting"}
+                    >
                       {t("pabegyntSoknad.slettOgStartPaNyttKnapp")}
                     </Button>
                   </Form>
@@ -72,7 +72,7 @@ export function SøknadOversikt() {
 
           <VStack>
             {!påbegyntSøknad && (
-              <Link to="/arbeidssoker">
+              <Link to={arbeidssøkerStatus === "REGISTRERT" ? "/opprett-soknad" : "/arbeidssoker"}>
                 <Button variant="primary">{t("nySoknad.startNySoknadKnapp")}</Button>
               </Link>
             )}

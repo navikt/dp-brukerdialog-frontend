@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 export type KomponentType =
   | EnvalgSpørsmål
   | FlervalgSpørsmål
@@ -12,15 +14,9 @@ export type KomponentType =
   | LesMer
   | Dokumentasjonskravindikator
   | Registeropplysning
-  | ForklarendeTekst
-  | HeadingTekst;
+  | ForklarendeTekst;
 
-type InfoType =
-  | "informasjonskort"
-  | "lesMer"
-  | "dokumentasjonskravindikator"
-  | "forklarendeTekst"
-  | "headingTekst";
+type InfoType = "informasjonskort" | "lesMer" | "dokumentasjonskravindikator" | "forklarendeTekst";
 
 export type SpørsmålType =
   | "envalg"
@@ -40,13 +36,12 @@ export const INFO_KOMPONENTER: InfoType[] = [
   "lesMer",
   "dokumentasjonskravindikator",
   "forklarendeTekst",
-  "headingTekst",
 ];
 
 export type KomponentBase = {
   id: string;
   label?: string;
-  description?: string;
+  description?: ReactNode;
   type: SpørsmålType | InfoType;
   visHvis?: (svar: Record<string, any>) => boolean;
 };
@@ -123,10 +118,4 @@ export type Dokumentasjonskravindikator = KomponentBase & {
 
 export type ForklarendeTekst = KomponentBase & {
   type: "forklarendeTekst";
-};
-
-export type HeadingTekst = KomponentBase & {
-  type: "headingTekst";
-  størrelse: "small" | "medium" | "large";
-  nivå: "1" | "2" | "3";
 };

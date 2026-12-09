@@ -19,14 +19,16 @@ import { Route } from "./+types/root";
 import { IkkeFunnetFeil } from "./components/errorBoundary/IkkeFunnetFeil";
 import { TekniskFeil } from "./components/errorBoundary/TekniskFeil";
 import { UkjentFeil } from "./components/errorBoundary/UkjentFeil";
-import { OversettingNøklerKnapp } from "./components/OversettingNøklerKnapp";
+import { OversettingNøklerKnapp } from "./components/oversetting-nøkler-knapp/OversettingNøklerKnapp";
 import { useInjectDecoratorScript } from "./hooks/useInjectDecoratorScript";
 import { getDekoratorHTML, getDekoratorLanguage } from "./models/dekorator.server";
+import { hentArbeidssøkerStatus } from "./models/hent-arbeidssøkerStatus.server";
+import { SoknadProvider } from "./seksjon/soknad.context";
 import { getEnv } from "./utils/env.utils";
 import { logger } from "./utils/logger.utils";
-import i18n from "./i18n";
 
 import akselStyles from "@navikt/ds-css/dist/index.css?url";
+import i18n from "./i18n";
 import indexStyles from "./index.css?url";
 
 export const links: LinksFunction = () => [
@@ -36,8 +38,8 @@ export const links: LinksFunction = () => [
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const dekoratorLanguage = await getDekoratorLanguage(request);
-
   const decoratorFragments = await getDekoratorHTML(dekoratorLanguage);
+  const arbeidssøkerStatus = await hentArbeidssøkerStatus(request);
 
   if (!decoratorFragments) {
     logger.error("Kunne ikke hente dekoratør");
@@ -60,6 +62,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
       ARBEIDSSOKERREGISTRERING_URL: getEnv("ARBEIDSSOKERREGISTRERING_URL"),
       FARO_URL: getEnv("FARO_URL"),
     },
+    arbeidssøkerStatus,
   });
 }
 
@@ -72,6 +75,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
   useInjectDecoratorScript(DECORATOR_SCRIPTS);
 
   useEffect(() => {
+    if (!language) return;
+
     void i18n.changeLanguage(language);
 
     onLanguageSelect(({ locale }) => {
@@ -81,7 +86,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   }, [language, navigate]);
 
   return (
-    <html lang={language}>
+    <html lang={language ?? "nb"}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -93,17 +98,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body>
-        {getEnv("APP_ENV") === "dev" && <OversettingNøklerKnapp />}
-        <div dangerouslySetInnerHTML={{ __html: DECORATOR_HEADER }} />
-        {children}
-        <ScrollRestoration />
-        <div dangerouslySetInnerHTML={{ __html: DECORATOR_FOOTER }} />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `window.env = ${JSON.stringify(env)}`,
-          }}
-        />
-        <Scripts />
+        <SoknadProvider>
+          {getEnv("APP_ENV") === "dev" && <OversettingNøklerKnapp />}
+          <div dangerouslySetInnerHTML={{ __html: DECORATOR_HEADER }} />
+          {children}
+          <ScrollRestoration />
+          <div dangerouslySetInnerHTML={{ __html: DECORATOR_FOOTER }} />
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.env = ${JSON.stringify(env)}`,
+            }}
+          />
+          <Scripts />
+        </SoknadProvider>
       </body>
     </html>
   );
