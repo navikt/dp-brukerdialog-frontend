@@ -1,1 +1,154 @@
-{}
+{
+	"side": {
+		"tittel": "Application for unemployment benefit: Documentation",
+		"overskrift": "Documentation"
+	},
+	"navigasjon": {
+		"forrigeSteg": "Previous step"
+	},
+	"info": {
+		"forklarendeTekst": "<p>You have to attach the documentation that confirms the information in your application. You will get a quicker answer if we have all the necessary documents when we start processing. You can use PDF, JPG and PNG as file formats.</p><p>This is how you use pictures as documentation in your application:</p><ol><li>Take a picture of the document with a smartphone or tablet</li><li>Make sure the document is easy to read</li><li>Attach your pictures below</li></ol>",
+		"manglerDokumenterTittel": "Are you missing some documents?",
+		"manglerDokumenter": "<p>You can send the documents you have available now, and send the rest within 14 days. If you do not send all the documents within the deadline, your application may be rejected due to Nav lacking important information about your case. Contact Nav if you are not able to send all the documents.</p>",
+		"sendtTidligereTittel": "Have you previously sent the documents to Nav?",
+		"sendtTidligere": "<p>If you have sent the documents attached to a previous application for unemployment benefit, you do not need to send them again.</p>",
+		"dokumenterDuSkalSendeInn": "Documents you need to attach"
+	},
+	"skjema": {
+		"velgHvaDuVilGjøre": {
+			"label": "What will you do?"
+		},
+		"svar": {
+			"sendNå": "I will send it now",
+			"senderSenere": "I will send it later",
+			"sendtTidligere": "I have already sent it in a previous application for unemployment benefit",
+			"senderIkke": "I will not send it"
+		},
+		"hvaErGrunnenTilAtDuSenderDokumentetSenere": {
+			"label": "What is the reason you will send the document later?",
+			"description": "You have 14 days to send your documents after submitting your application."
+		},
+		"nårSendteDuDokumentet": {
+			"label": "When did you send the document?",
+			"description": "If you are unsure whether or not you sent the document in a previous application for unemployment benefit, you should resend it."
+		},
+		"jegSenderIkkeInformasjonskort": {
+			"label": "Your application may be rejected",
+			"description": "Your application will most likely be rejected if you do not send the documents necessary to process your case. Contact Nav if you are unable to get hold of your documents."
+		},
+		"hvaErGrunnenTilAtDuIkkeSenderDokumentet": {
+			"label": "Why will you not send the document?"
+		}
+	},
+	"opplasting": {
+		"lastOpp": "Attach document",
+		"beskrivelse": "Maximum file size is {{maks}} MB, and you can use {{typer}} as file formats."
+	},
+	"oppsummering": {
+		"overskrift": "Documentation"
+	},
+	"krav": {
+		"pengestøtteListe": {
+			"innledning": "You must attach documentation that includes",
+			"hvilken": "what financial support this is",
+			"hvem": "who is paying the financial support",
+			"hvorMye": "how much you get",
+			"periode": "for what period you get the financial support"
+		},
+		"barn": {
+			"beskrivelse": "You must document that you have a child under the age of 18. You can do this by attaching their birth certificate or proof of residence."
+		},
+		"arbeidsavtale": {
+			"beskrivelse": "You have added a work situation, and you need to document this by attaching your work contract.",
+			"innledning": "The employment contract must include",
+			"punkt1": "what date you started your job",
+			"punkt2": "your employment percentage or your agreed working hours",
+			"punkt3": "agreed end date",
+			"punkt4": "what date the employment ends, if you have a temporary employment contract"
+		},
+		"sagtOpp": {
+			"beskrivelse": "You have said that you were terminated.",
+			"innledning": "You must attach documentation that includes",
+			"punkt1": "what date you were terminated",
+			"punkt2": "why you were terminated",
+			"utdypningFør": "To document this, you can attach the termination your employer gave you. If the termination does not include the information we need, you can use the following form:",
+			"lenke": " Confirmation of reason for termination or reduced working hours (04-08.03)",
+			"utdypningEtter": ". Your employer needs to fill in and sign this form. You can also ask your employer to document the information in another way."
+		},
+		"sagtOppSelv": {
+			"beskrivelse": "You have said that you resigned.",
+			"innledning": "You must attach documentation that includes",
+			"punkt1": "what date you resigned",
+			"punkt2": "why you resigned",
+			"utdypningFør": "To document this, you can attach the resignation you gave your employer. If the resignation does not include the information we need, you can use the following form:",
+			"lenke": " Confirmation of reason for termination or reduced working hours (04-08.03)",
+			"utdypningEtter": ". Your employer needs to fill in and sign this form. You can also ask your employer to document the information in another way."
+		},
+		"avskjedigelse": {
+			"beskrivelse": "You have said that you have been dismissed.",
+			"innledning": "You must attach documentation that includes",
+			"punkt1": "what date you were dismissed",
+			"punkt2": "why you were dismissed",
+			"utdypningFør": "To document this, you can attach the dismissal your employer gave you. If the dismissal does not include the information we need, you can use the following form:",
+			"lenke": " Confirmation of reason for termination or reduced working hours (04-08.03)",
+			"utdypningEtter": ". Your employer needs to fill in and sign this form. You can also ask your employer to document the information in another way."
+		},
+		"redusertArbeidstid": {
+			"beskrivelse": "You have said that your work hours have been reduced.",
+			"innledning": "You must attach documentation that includes",
+			"punkt1": "what date your work hours were reduced",
+			"punkt2": "why your work hours were reduced",
+			"punkt3": "by how much your work hours have been reduced",
+			"utdypningFør": "You need to ask your employer for this documentation. If the documents do not include the information we need, you can use the following form:",
+			"lenke": " Confirmation of reason for termination or reduced working hours (04-08.03)",
+			"utdypningEtter": ". Your employer needs to fill in and sign this form."
+		},
+		"konkurs": {
+			"beskrivelse": "You have said that your employer is bankrupt. You must attach the letter you got from the administrator of the bankruptcy estate.",
+			"innledning": "You must attach documentation that includes",
+			"punkt1": "that your employer is bankrupt",
+			"punkt2": "what date your employer went bankrupt",
+			"punkt3": "that the estate is not part of your employment contract",
+			"utdypning": "The letter must be signed by the administrator of the bankruptcy estate."
+		},
+		"permittering": {
+			"beskrivelse": "You have said that you are temporarily laid off. You must attach the lay-off notice your employer gave you.",
+			"innledning": "The lay-off notice must include",
+			"punkt1": "why you were temporarily laid off (reason for lay-off)",
+			"punkt2": "how many percent you are laid off (degree of lay-off)",
+			"punkt3": "start date and possibly end date for the temporary lay-off",
+			"punkt4": "what date you were given the lay-off notice",
+			"punkt5": "if the parties at your workplace agree on the temporary lay-off (YES/NO)",
+			"gjelderDeg": "It has to be made clear that the lay-off notice belongs to you.",
+			"utdypningFør": "If the lay-off notice does not include the information we need, you can use the following form:",
+			"utdypningEtter": ". Your employer needs to fill in and sign this form."
+		},
+		"rotasjon": {
+			"beskrivelse": "You have said you worked a job rotation system. You must document what rotation system you have had. The last rotation must be documented with a list of your working hours or similar, showing when you were working and when you had time off."
+		},
+		"tjenestebevis": {
+			"beskrivelse": "You have said that you have served compulsory military service for at least 3 of the last 12 months. You must attach your certificate of service from the military. The certificate has to include the start and end date of your service period."
+		},
+		"utdanning": {
+			"beskrivelse": "You have said that you have finished education or training within the last 6 months. You must document the end date for when you finished the education or training. You can for example send us your diploma or certificate from your place of education."
+		},
+		"kanIkkeJobbeHeltidOgDeltid": {
+			"beskrivelse": "You have said that you can only work part-time. You must document this with a confirmation from relevant personnel, for example from a doctor. If the reason is that your co-parent works shifts, on rota or far away, you need to document this."
+		},
+		"kanIkkeJobbeHeleNorge": {
+			"beskrivelse": "You have said that you cannot work anywhere in Norway. You must document this with a confirmation from relevant personnel, for example from a doctor. If the reason is that your co-parent works shifts, on rota or far away, you need to document this."
+		},
+		"kanIkkeTaAlleTyperArbeid": {
+			"beskrivelse": "You have said that you are unable to accept all kinds of work. You must document this with a confirmation from a doctor or other practitioner."
+		},
+		"andreUtbetalinger": {
+			"beskrivelse": "You have said that you get termination benefit, pay after termination or other financial benefits from your employer."
+		},
+		"pensjonFraAndre": {
+			"beskrivelse": "You have said that you receive or have applied for pension from someone other than Nav."
+		},
+		"pengestøtteGff": {
+			"beskrivelse": "You have said that you receive or have applied for financial support from the Guarantee Fund for Fishermen (GFF)."
+		}
+	}
+}

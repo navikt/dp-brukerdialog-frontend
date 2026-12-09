@@ -1,1 +1,89 @@
-{}
+{
+	"side": {
+		"tittel": "Application for unemployment benefit: Personalia",
+		"overskrift": "Personalia"
+	},
+	"intro": {
+		"forLenke": "If the information we have about you is not correct, you need to change them with the National Population Register. You can add or change your account number on",
+		"minSideLenke": "My page"
+	},
+	"opplysninger": {
+		"navn": "Name",
+		"fødselsnummer": "National identity number",
+		"alder": "Age",
+		"folkeregistrertAdresse": "Address registered in the National Population Register",
+		"kontonummer": "Account number",
+		"manglerKontonummer": {
+			"forLenke": "We have not registered your account number, and we recommend that you add it on",
+			"minSideLenke": "My page"
+		}
+	},
+	"oppsummering": {
+		"navn": "Name",
+		"fødselsnummer": "National identity number",
+		"alder": "Age",
+		"folkeregistrertAdresse": "Address registered in the National Population Register",
+		"kontonummer": "Account number",
+		"manglerKontonummer": "We have not registered your account number, and we recommend that you add it on My page."
+	},
+	"registeropplysninger": {
+		"fornavn": "First name",
+		"mellomnavn": "Middle name",
+		"etternavn": "Last name",
+		"fødselsnummer": "National identity number",
+		"adresselinje1": "Address line 1",
+		"adresselinje2": "Address line 2",
+		"adresselinje3": "Address line 3",
+		"postnummer": "Postcode",
+		"poststed": "Post town",
+		"landkode": "Country code",
+		"land": "Country",
+		"kontonummer": "Account number"
+	},
+	"folkeregistrertAdresseErNorgeStemmerDet": {
+		"label": "According to the National Population Register, you reside in Norway. Is Norway your country of residence?",
+		"description": "The term \"country of residence\" means your normal place of residence, which is where you own or rent a dwelling and spend most of your time, also when you are not working.",
+		"options": {
+			"ja": "Yes, Norway is my country of residence",
+			"nei": "No, Norway is not my country of residence"
+		}
+	},
+	"bostedsland": {
+		"heading": "Country of residence",
+		"spørsmål": {
+			"label": "Which country do you live in?",
+			"description": "When we ask about your country of residence, we mean the country you normally stay, which is where you own or rent housing and spend most of your time. As a main rule, you need to stay in Norway to be entitled to unemployment benefit from Norway."
+		},
+		"lesMer": {
+			"label": "If you have commuted between EEA countries and Switzerland",
+			"description": "If you live in an EEA country and work in another, you are an EEA commuter. If you are unemployed or temporarily laid off and have ties to several EEA countries, there are special rules about where you need to apply for unemployment benefit.<br/><br/>From which country you apply to for unemployment benefit depends on<ul><li>which country you last worked in</li><li>which country you live in</li><li>if you are temporarily laid off or partly unemployed, or fully unemployed</li></ul>If you are unsure of what to answer, you can read <a href=\"https://nav.no/dagpenger#eos\" target=\"_blank\" rel=\"noopener noreferrer\">more about from which country to apply for unemployment benefit</a>."
+		}
+	},
+	"reistTilbakeTilBostedslandet": {
+		"label": "Have you returned to your country of residence after becoming unemployed or temporarily laid off?"
+	},
+	"avreiseDato": {
+		"periodeLabel": "Departure date"
+	},
+	"hvorforReistDuFraNorge": {
+		"label": "Why did you leave Norway?"
+	},
+	"reisteDuHjemTilLandetDuBorI": {
+		"label": "Did you visit your country of residence once a week or more while working in Norway?"
+	},
+	"reisteDuITaktMedRotasjon": {
+		"label": "Did you travel in sync with your job rotation system?"
+	},
+	"envalg": {
+		"svar": {
+			"ja": "Yes",
+			"nei": "No"
+		}
+	},
+	"felles": {
+		"dato": {
+			"fraDato": "From date",
+			"tilDato": "To date"
+		}
+	}
+}

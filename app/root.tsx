@@ -19,7 +19,7 @@ import { Route } from "./+types/root";
 import { IkkeFunnetFeil } from "./components/errorBoundary/IkkeFunnetFeil";
 import { TekniskFeil } from "./components/errorBoundary/TekniskFeil";
 import { UkjentFeil } from "./components/errorBoundary/UkjentFeil";
-import { OversettingNøklerKnapp } from "./components/OversettingNøklerKnapp";
+import { OversettingNøklerKnapp } from "./components/oversetting-nøkler-knapp/OversettingNøklerKnapp";
 import { useInjectDecoratorScript } from "./hooks/useInjectDecoratorScript";
 import { getDekoratorHTML, getDekoratorLanguage } from "./models/dekorator.server";
 import { hentArbeidssøkerStatus } from "./models/hent-arbeidssøkerStatus.server";

@@ -1,1 +1,73 @@
-{}
+{
+	"side": {
+		"tittel": "Application for unemployment benefit",
+		"overskrift": "Application for unemployment benefit"
+	},
+	"personalia": {
+		"hilsen": "Hi, {{navn}}!",
+		"tekst": "Unemployment benefit is financial support on your way back to work when you are unemployed or temporarily laid off. To be entitled to unemployment benefit, you must meet some requirements.",
+		"lenkeTekst": "Read more about unemployment benefit to see what you are entitled to.",
+		"lenkeUrl": "https://www.nav.no/dagpenger"
+	},
+	"krav": {
+		"overskrift": "You should know",
+		"liste": {
+			"dagpengerFraSøknadsdato": "At the earliest, you may get unemployment benefit from the day you submit your application and register as a job seeker",
+			"meldekort": "You must send your employment status form (meldekort) every 14 days, also while waiting for an answer to your application",
+			"søkeFørLønnOpphører": "You should apply 14 days before the last day you are entitled to salary from your employer",
+			"oppholdINorge": "The main rule is that you must stay in Norway to qualify for unemployment benefit",
+			"dokumentasjon": "You need to document some of the information you give in your application. When you fill out your application, you will be told what documentation you need to attach",
+			"tidsbruk": "Filling out the application will take about 20-30 minutes",
+			"saksbehandlingstid": "Processing your application will take about 6 weeks, if we have received all necessary documentation from you"
+		}
+	},
+	"lesMer": {
+		"lagreUnderveis": {
+			"tittel": "We save your answers",
+			"tekst": "If you are disturbed while filling out your application, you can continue later. We save your answers for 7 days."
+		},
+		"informasjonenViHenterOgDelerOmDeg": {
+			"tittel": "Information about you that we gather and share",
+			"tekst": "To find out if you are entitled to unemployment benefit according to the National Insurance Act chapter 4, we need to gather some information about you.",
+			"henterFraOverskrift": "We gather information from these sources",
+			"henterFra": {
+				"folkeregisteret": "The National Population Register about residency and family relations",
+				"skatteetaten": "The Norwegian Tax Administration about income and tax card",
+				"arbeidsforhold": "The State Register of Employers and Employees about work situations. We can also gather information about work situations and social security periods from other EEA countries",
+				"egenNæring": "The Brønnøysund Register Centre about your sole proprietorship"
+			},
+			"viKanOgsåHenteOpplysninger": "We can also gather information you have given us at a previous time, or information you give us in other contexts, if it is relevant and necessary."
+		},
+		"slikBehandlerViPersonopplysningeneDine": {
+			"tittel": "How we store your personal information",
+			"delerMed": "We share information about unemployment benefit with",
+			"deler": {
+				"skatteetaten": "The Norwegian Tax Administration",
+				"ssb": "Statistics Norway",
+				"lånekassen": "Norwegian State Educational Loan Fund (Lånekassen)",
+				"pensjonskasser": "Norwegian Public Service Pension Fund"
+			},
+			"annenBruk": "We can also use your information in other contexts in Nav if it is relevant and necessary.",
+			"personvernLenkeTekst": "Read more about how we store personal information.",
+			"personvernLenkeUrl": "https://www.nav.no/personvernerklaering"
+		},
+		"automatiskSaksbehandling": {
+			"tittel": "Automatic processing",
+			"tekst": "Some applications are automatically considered. This means that you will get an answer without a case manager looking at it. If you disagree with the answer to your application, you can send a complaint.",
+			"rettigheterLenkeTekst": "Read more about automatic processing and your rights.",
+			"rettigheterLenkeUrl": "https://www.nav.no/personvernerklaering#dine-rettigheter"
+		}
+	},
+	"riktigeOpplysninger": {
+		"overskrift": "We need the correct information to consider if you are entitled to unemployment benefit",
+		"tekst": "It is important that you give us the correct information so that we can process your application.",
+		"lenkeUrl": "https://www.nav.no/endringer",
+		"lenkeTekst": "Read more about the importance of providing correct information."
+	},
+	"vilkår": {
+		"bekreftelse": "I confirm that I will answer as accurately as I can.",
+		"ja": "Yes",
+		"nei": "No"
+	},
+	"startSøknadKnapp": "Start application"
+}
