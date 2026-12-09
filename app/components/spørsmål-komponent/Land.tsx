@@ -1,8 +1,14 @@
 import { Select } from "@navikt/ds-react";
 import { FormScope, useField } from "@rvf/react-router";
 import { Ref } from "react";
+import { useTranslation } from "react-i18next";
 import { DescriptionRender } from "~/components/DescriptionRender";
-import { EØS_LAND, FLERE_LAND, OFTE_VALGTE_LAND } from "~/utils/land.utils";
+import {
+  EØS_LANDKODER,
+  finnLandnavnMedLocale,
+  FLERE_LANDKODER,
+  OFTE_VALGTE_LANDKODER,
+} from "~/utils/land.utils";
 import { LandSpørsmål } from "../Komponent.types";
 
 interface IProps {
@@ -13,6 +19,12 @@ interface IProps {
 
 export function Land({ props, formScope, ref }: IProps) {
   const field = useField(formScope);
+  const { t, i18n } = useTranslation("felles");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
+  const flereLand = FLERE_LANDKODER.map((landkode) => ({
+    value: landkode,
+    label: finnLandnavnMedLocale(landkode, språk),
+  })).sort((a, b) => a.label.localeCompare(b.label, språk, { sensitivity: "base" }));
 
   return (
     <Select
@@ -25,12 +37,12 @@ export function Land({ props, formScope, ref }: IProps) {
       key={props.id}
       autoComplete="off"
     >
-      <option value="">Velg et land</option>
+      <option value="">{t("landVelger.velgLand")}</option>
       {props.erEøsLand && (
         <>
-          {EØS_LAND.map((land) => (
-            <option key={land.value} value={land.value}>
-              {land.label}
+          {EØS_LANDKODER.map((landkode) => (
+            <option key={landkode} value={landkode}>
+              {finnLandnavnMedLocale(landkode, språk)}
             </option>
           ))}
         </>
@@ -38,15 +50,15 @@ export function Land({ props, formScope, ref }: IProps) {
 
       {!props.erEøsLand && (
         <>
-          <optgroup label="Ofte valgte land">
-            {OFTE_VALGTE_LAND.map((land) => (
-              <option key={land.value} value={land.value}>
-                {land.label}
+          <optgroup label={t("landVelger.ofteValgteLand")}>
+            {OFTE_VALGTE_LANDKODER.map((landkode) => (
+              <option key={landkode} value={landkode}>
+                {finnLandnavnMedLocale(landkode, språk)}
               </option>
             ))}
           </optgroup>
-          <optgroup label="Flere land">
-            {FLERE_LAND.map((land) => (
+          <optgroup label={t("landVelger.flereLand")}>
+            {flereLand.map((land) => (
               <option key={land.value} value={land.value}>
                 {land.label}
               </option>

@@ -2,6 +2,18 @@
 	"lagre": "Lagre",
 	"avbryt": "Avbryt",
 	"tilbake": "Tilbake",
+	"datoVelger": {
+		"plassholder": "DD.MM.ÅÅÅÅ",
+		"valgfriLabel": "{{label}} (valfritt)",
+		"ugyldig": "Ugyldig dato",
+		"etterSiste": "Vald dato er etter siste gyldige dato ({{dato}})",
+		"førFørste": "Vald dato er før første gyldige dato ({{dato}})"
+	},
+	"landVelger": {
+		"velgLand": "Vel eit land",
+		"ofteValgteLand": "Ofte valde land",
+		"flereLand": "Fleire land"
+	},
 	"søknadTittel": "Søknad om dagpengar",
 	"sistOppdatert": "Sist lagra: {{dato}}",
 	"navigasjon": {

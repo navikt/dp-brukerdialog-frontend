@@ -2,6 +2,7 @@ import { DatePicker, useDatepicker } from "@navikt/ds-react";
 import { FormScope, useField } from "@rvf/react-router";
 import { formatISO } from "date-fns";
 import { Ref, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { formaterNorskDatoMedTall } from "~/utils/formatering.utils";
 import { DatoSpørsmål } from "../Komponent.types";
 
@@ -13,7 +14,8 @@ interface IProps {
 
 export function Dato({ props, formScope, ref }: IProps) {
   const field = useField(formScope);
-  const [error, setError] = useState<string | undefined>(undefined);
+  const { t } = useTranslation("felles");
+  const [error, setError] = useState<{ nøkkel: string; dato?: string }>();
 
   const { datepickerProps, inputProps } = useDatepicker({
     defaultSelected: field.value() ? new Date(field.value() as string) : undefined,
@@ -24,15 +26,17 @@ export function Dato({ props, formScope, ref }: IProps) {
     },
     onValidate(val) {
       if (!val.isEmpty && val.isInvalid) {
-        setError("Ugyldig dato");
+        setError({ nøkkel: "datoVelger.ugyldig" });
       } else if (!val.isEmpty && val.isAfter) {
-        setError(
-          `Valgt dato er etter siste gyldige dato (${formaterNorskDatoMedTall(props.tilOgMed!)})`
-        );
+        setError({
+          nøkkel: "datoVelger.etterSiste",
+          dato: formaterNorskDatoMedTall(props.tilOgMed!),
+        });
       } else if (!val.isEmpty && val.isBefore) {
-        setError(
-          `Valgt dato er før første gyldige dato (${formaterNorskDatoMedTall(props.fraOgMed!)})`
-        );
+        setError({
+          nøkkel: "datoVelger.førFørste",
+          dato: formaterNorskDatoMedTall(props.fraOgMed!),
+        });
       } else {
         field.clearError();
         setError(undefined);
@@ -45,9 +49,11 @@ export function Dato({ props, formScope, ref }: IProps) {
       <DatePicker.Input
         {...inputProps}
         ref={ref}
-        placeholder="DD.MM.ÅÅÅÅ"
-        error={error || field.error()}
-        label={props.optional ? `${props.label} (valgfritt)` : `${props.label}`}
+        placeholder={t("datoVelger.plassholder")}
+        error={error ? t(error.nøkkel, { dato: error.dato }) : field.error()}
+        label={
+          props.optional ? t("datoVelger.valgfriLabel", { label: props.label }) : `${props.label}`
+        }
         description={props.description}
         autoComplete="off"
       />

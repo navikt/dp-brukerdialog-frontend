@@ -1,7 +1,9 @@
-import { Theme } from "@navikt/ds-react";
+import { Provider, Theme } from "@navikt/ds-react";
+import { en, nb, nn } from "@navikt/ds-react/locales";
 import { onLanguageSelect } from "@navikt/nav-dekoratoren-moduler";
 import parse from "html-react-parser";
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import {
   data,
   isRouteErrorResponse,
@@ -117,10 +119,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  const { i18n } = useTranslation("felles");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
+  const locale = språk === "nn" ? nn : språk === "en" ? en : nb;
+
   return (
-    <Theme>
-      <Outlet />
-    </Theme>
+    <Provider locale={locale}>
+      <Theme>
+        <Outlet />
+      </Theme>
+    </Provider>
   );
 }
 

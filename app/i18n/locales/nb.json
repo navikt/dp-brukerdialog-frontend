@@ -2,6 +2,18 @@
 	"lagre": "Lagre",
 	"avbryt": "Avbryt",
 	"tilbake": "Tilbake",
+	"datoVelger": {
+		"plassholder": "DD.MM.ÅÅÅÅ",
+		"valgfriLabel": "{{label}} (valgfritt)",
+		"ugyldig": "Ugyldig dato",
+		"etterSiste": "Valgt dato er etter siste gyldige dato ({{dato}})",
+		"førFørste": "Valgt dato er før første gyldige dato ({{dato}})"
+	},
+	"landVelger": {
+		"velgLand": "Velg et land",
+		"ofteValgteLand": "Ofte valgte land",
+		"flereLand": "Flere land"
+	},
 	"søknadTittel": "Søknad om dagpenger",
 	"sistOppdatert": "Sist lagret: {{dato}}",
 	"navigasjon": {
