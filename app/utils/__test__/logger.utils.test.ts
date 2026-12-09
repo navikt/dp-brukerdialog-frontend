@@ -54,7 +54,7 @@ describe("logger.utils", () => {
 
       expect(mocks.pino).toHaveBeenCalledWith({
         transport: {
-          target: "pino-pretty",
+          target: import.meta.resolve("pino-pretty"),
           options: {
             colorize: true,
           },
