@@ -3,6 +3,7 @@ import { FormScope, useField } from "@rvf/react-router";
 import classNames from "classnames";
 import { formatISO } from "date-fns";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { PeriodeSpørsmål } from "../Komponent.types";
 
 import styles from "./Periode.module.css";
@@ -17,7 +18,8 @@ interface IProps {
 
 export function Periode({ props, formScope, formValues, ref }: IProps) {
   const field = useField(formScope);
-  const [error, setError] = useState<string | undefined>(undefined);
+  const { t } = useTranslation("felles");
+  const [error, setError] = useState<{ nøkkel: string; dato?: string }>();
   const { referanseId, type } = props;
 
   const referanseVerdi = referanseId && formValues ? formValues[referanseId] : undefined;
@@ -35,11 +37,17 @@ export function Periode({ props, formScope, formValues, ref }: IProps) {
     },
     onValidate(val) {
       if (!val.isEmpty && val.isInvalid) {
-        setError("Ugyldig dato");
+        setError({ nøkkel: "datoVelger.ugyldig" });
       } else if (!val.isEmpty && val.isAfter) {
-        setError(`Valgt dato er etter siste gyldige dato (${formaterNorskDatoMedTall(tilOgMed!)})`);
+        setError({
+          nøkkel: "datoVelger.etterSiste",
+          dato: formaterNorskDatoMedTall(tilOgMed!),
+        });
       } else if (!val.isEmpty && val.isBefore) {
-        setError(`Valgt dato er før første gyldige dato (${formaterNorskDatoMedTall(fraOgMed!)})`);
+        setError({
+          nøkkel: "datoVelger.førFørste",
+          dato: formaterNorskDatoMedTall(fraOgMed!),
+        });
       } else {
         field.clearError();
         setError(undefined);
@@ -63,10 +71,12 @@ export function Periode({ props, formScope, formValues, ref }: IProps) {
           <DatePicker.Input
             {...inputProps}
             key={props.id}
-            placeholder="DD.MM.ÅÅÅÅ"
-            error={error || field.error()}
+            placeholder={t("datoVelger.placeholder")}
+            error={error ? t(error.nøkkel, { dato: error.dato }) : field.error()}
             label={
-              periodeTilSpørsmal && props.optional ? `${props.label} (valgfritt)` : props.label
+              periodeTilSpørsmal && props.optional
+                ? t("datoVelger.valgfriLabel", { label: props.label })
+                : props.label
             }
             description={props.description}
             autoComplete="off"

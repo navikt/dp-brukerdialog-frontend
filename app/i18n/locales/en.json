@@ -1,4 +1,16 @@
 {
+	"datoVelger": {
+		"placeholder": "DD.MM.YYYY",
+		"valgfriLabel": "{{label}} (optional)",
+		"ugyldig": "Invalid date",
+		"etterSiste": "Selected date is after the last valid date ({{dato}})",
+		"førFørste": "Selected date is before the first valid date ({{dato}})"
+	},
+	"landVelger": {
+		"velgLand": "Select a country",
+		"ofteValgteLand": "Frequently selected countries",
+		"flereLand": "More countries"
+	},
 	"avbryt": "Cancel",
 	"søknadTittel": "Application for unemployment benefit",
 	"sistOppdatert": "Last saved: {{dato}}",
