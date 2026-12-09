@@ -1,6 +1,6 @@
 {
 	"datoVelger": {
-		"plassholder": "DD.MM.YYYY",
+		"placeholder": "DD.MM.YYYY",
 		"valgfriLabel": "{{label}} (optional)",
 		"ugyldig": "Invalid date",
 		"etterSiste": "Selected date is after the last valid date ({{dato}})",

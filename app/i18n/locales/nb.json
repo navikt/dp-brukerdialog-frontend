@@ -3,7 +3,7 @@
 	"avbryt": "Avbryt",
 	"tilbake": "Tilbake",
 	"datoVelger": {
-		"plassholder": "DD.MM.ÅÅÅÅ",
+		"placeholder": "DD.MM.ÅÅÅÅ",
 		"valgfriLabel": "{{label}} (valgfritt)",
 		"ugyldig": "Ugyldig dato",
 		"etterSiste": "Valgt dato er etter siste gyldige dato ({{dato}})",

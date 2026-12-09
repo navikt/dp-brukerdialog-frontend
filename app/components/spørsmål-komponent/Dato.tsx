@@ -49,7 +49,7 @@ export function Dato({ props, formScope, ref }: IProps) {
       <DatePicker.Input
         {...inputProps}
         ref={ref}
-        placeholder={t("datoVelger.plassholder")}
+        placeholder={t("datoVelger.placeholder")}
         error={error ? t(error.nøkkel, { dato: error.dato }) : field.error()}
         label={
           props.optional ? t("datoVelger.valgfriLabel", { label: props.label }) : `${props.label}`

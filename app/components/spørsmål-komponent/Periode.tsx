@@ -71,7 +71,7 @@ export function Periode({ props, formScope, formValues, ref }: IProps) {
           <DatePicker.Input
             {...inputProps}
             key={props.id}
-            placeholder={t("datoVelger.plassholder")}
+            placeholder={t("datoVelger.placeholder")}
             error={error ? t(error.nøkkel, { dato: error.dato }) : field.error()}
             label={
               periodeTilSpørsmal && props.optional
