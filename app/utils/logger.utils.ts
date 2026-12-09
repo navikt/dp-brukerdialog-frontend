@@ -6,7 +6,7 @@ import { getEnv } from "~/utils/env.utils";
 
 const devConfig: LoggerOptions = {
   transport: {
-    target: "pino-pretty",
+    target: import.meta.env.SSR ? import.meta.resolve("pino-pretty") : "pino-pretty",
     options: {
       colorize: true,
     },
