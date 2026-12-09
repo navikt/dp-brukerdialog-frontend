@@ -1,1 +1,36 @@
-{}
+{
+	"side": {
+		"tittel": "Application for unemployment benefit: Education/Training",
+		"overskrift": "Education/Training"
+	},
+	"envalg": {
+		"svar": {
+			"ja": "Yes",
+			"nei": "No"
+		}
+	},
+	"tarUtdanningEllerOpplæring": {
+		"label": "Are you in education or undergoing training?",
+		"description": "The main rule is that you do not have the right to unemployment benefit when you are in education or training."
+	},
+	"avsluttetUtdanningSiste6Måneder": {
+		"label": "Did you finish an education or training in the last 6 months?"
+	},
+	"avsluttetUtdanningSiste6MånederInformasjonskort": {
+		"label": "Information",
+		"description": "You need to document the end date. You can attach a confirmation of when you finished your last exam or activity. If you cancelled your education, you can attach a confirmation of this from the school."
+	},
+	"avsluttetUtdanningSiste6MånederDokumentkravindikator": {
+		"label": "Documentation of end date for education"
+	},
+	"planleggerÅStarteEllerFullføreStudierSamtidig": {
+		"label": "Are you planning to start or finish an education or training while receiving unemployment benefit?"
+	},
+	"måSendeInnSøknadNav040605Informasjonskort": {
+		"label": "Your application may be rejected",
+		"description": "<p>To receive unemployment benefit while you are in education or training, you must submit <a href=\"https://www.nav.no/fyllut/nav040605\" target=\"_blank\" rel=\"noopener noreferrer\">Application to retain unemployment benefit whilst you are in education or undergoing training - Nav 04-06.05</a>, in addition to this application for unemployment benefit.</p><p>If you do not submit the application to keep your unemployment benefit while you are in education or training, we may reject your application for unemployment benefit.</p>"
+	},
+	"dokumentasjonskrav": {
+		"sluttdatoUtdanning": "Documentation of end date for education"
+	}
+}

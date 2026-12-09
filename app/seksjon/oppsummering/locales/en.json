@@ -1,1 +1,21 @@
-{}
+{
+	"side": {
+		"tittel": "Application for unemployment benefit: Look through before submitting your application",
+		"overskrift": "Look through before submitting your application"
+	},
+	"varsel": {
+		"tittel": "Your application is not submitted yet",
+		"beskrivelse": "Remember to press “Submit application” at the bottom of the page before closing this window."
+	},
+	"innhold": {
+		"beskrivelse1": "Before submitting your application, you can look through to be sure everything is correct. You can make changes if you need to.",
+		"beskrivelse2": "When you have submitted your application, you will come to a page with the receipt for your application and some information about what to do next. You can also send missing documentation."
+	},
+	"navigasjon": {
+		"forrigeSteg": "Previous step",
+		"sendSøknad": "Submit application"
+	},
+	"feil": {
+		"kunneIkkeHenteSeksjoner": "Because of a technical issue, you cannot submit your application. We recommend you close the application completely and try again in a few minutes. If this does not help, call Nav on tel. 5555 3333."
+	}
+}
