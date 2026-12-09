@@ -1,1 +1,13 @@
-{}
+{
+	"avbryt": "Cancel",
+	"søknadTittel": "Application for unemployment benefit",
+	"sistOppdatert": "Last saved: {{dato}}",
+	"navigasjon": {
+		"forrigeSteg": "Previous step",
+		"nesteSteg": "Next step"
+	},
+	"footer": {
+		"fortsettSenereKnapp": "Continue later",
+		"slettSøknadKnapp": "Delete application"
+	}
+}
