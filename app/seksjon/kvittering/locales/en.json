@@ -1,5 +1,45 @@
 {
+	"side": {
+		"tittel": "Application for unemployment benefit: Application received",
+		"overskrift": "Application received"
+	},
+	"innhold": {
+		"manglerDokumentasjon": "We have received your application, but there are documents missing. We need those documents to process your application. When you have sent all the necessary documents, we will process your application and notify when we are done. Take a look at the current",
+		"søknadMottatt": "We have received your application. We will let you know when your application has been processed. Take a look at the current",
+		"saksbehandlingstid": "for unemployment benefit. We will let you know if we need any more documents from you. The processing time may be longer than what is stated.",
+		"saksbehandlingstidLenke": "processing time"
+	},
+	"arbeidssøker": {
+		"registrert": {
+			"tittel": "You are registered as a job seeker",
+			"beskrivelse": "To be entitled to unemployment benefit, you must be registered as a job seeker. You are already registered as a job seeker."
+		},
+		"ikkeRegistrert": {
+			"tittel": "You are not registered as a job seeker",
+			"beskrivelse": "You are not registered as a job seeker, and you risk having your application rejected. You must be registered as a job seeker to be entitled to unemployment benefit.",
+			"lenke": "Register as a job seeker"
+		},
+		"feil": {
+			"beskrivelse": "To be entitled to unemployment benefit, you must be registered as a genuine job seeker. We tried checking automatically if you are registered, but unfortunately, we could not do it."
+		}
+	},
+	"dokumentasjon": {
+		"overskrift": "Documentation",
+		"infoTittel": "Send documentation",
+		"frist": "The deadline to send your documentation is within 14 days after submitting your application for unemployment benefit.",
+		"beskrivelse": "We need the documentation to determine if you are entitled to unemployment benefit or not. You are the one responsible for sending your documentation to us. If you do not send your documentation, you risk having your application rejected because Nav does not have all the necessary information about you. Get in touch with Nav if you are unable to send all your documentation in time.",
+		"brevTittel": "Have you received a letter about missing information?",
+		"brev": "If you have received a letter about missing information, it will include what is missing and the deadline to send it. All your letters are in the",
+		"dokumentlisteLenke": "list of documents at Mine dagpenger",
+		"brevEtterDokumentliste": ". When you have your documents ready, you can ",
+		"sendInnLenke": "send them here",
+		"brevEtterInnsending": "."
+	},
 	"dokumenter": {
-		"sendtAvDeg": "Sent by you {{dato}}"
+		"sendtAvDeg": "Sent by you {{dato}}",
+		"skalSendes": "Documents you need to attach"
+	},
+	"navigasjon": {
+		"sendInnDokumenter": "Send documentation here"
 	}
 }

@@ -1,1 +1,18 @@
-{}
+{
+	"side": {
+		"tittel": "Application for unemployment benefit: Additional information",
+		"overskrift": "Additional information"
+	},
+	"envalg": {
+		"svar": {
+			"ja": "Yes",
+			"nei": "No"
+		}
+	},
+	"harTilleggsopplysninger": {
+		"label": "Do you have any other information that you think is relevant to your application?"
+	},
+	"tilleggsopplysninger": {
+		"label": "Write your additional information here"
+	}
+}
