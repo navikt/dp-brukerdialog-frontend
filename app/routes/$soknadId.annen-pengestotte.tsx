@@ -8,10 +8,12 @@ import { AnnenPengestøtteViewV1 } from "~/seksjon/annen-pengestøtte/v1/AnnenPe
 import { PengestøtteFraAndreEøsLand } from "~/seksjon/annen-pengestøtte/v1/komponenter/PengestøtteFraAndreEøsLandModal";
 import { PengestøtteFraNorge } from "~/seksjon/annen-pengestøtte/v1/komponenter/PengestøtteFraNorgeModal";
 import { PengestøtteFraTidligereArbeidsgiver } from "~/seksjon/annen-pengestøtte/v1/komponenter/PengestøtteFraTidligereArbeidsgiverModal";
+import { AnnenPengestøtteProviderV2 } from "~/seksjon/annen-pengestøtte/v2/annen-pengestøtte.context";
+import { AnnenPengestøtteViewV2 } from "~/seksjon/annen-pengestøtte/v2/AnnenPengestøtteViewV2";
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
+import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 import { navigerEtterLagring, normaliserFormData } from "~/utils/action.utils.server";
 import { seksjonshandlingSchema } from "~/utils/Seksjonshandling";
-import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 
 const { seksjonId, nyesteVersjon, nesteSeksjonId, forrigeSeksjonId } =
   hentSeksjonKonfig("annen-pengestotte");
@@ -105,12 +107,9 @@ export default function AnnenPengestøtteSeksjon() {
           <AnnenPengestøtteViewV1 />
         </AnnenPengestøtteProvider>
       );
-    default:
-      console.error(
-        `Ukjent versjonsnummer: ${seksjon?.versjon} for søknadId: ${soknadId} i seksjonId: ${seksjon?.seksjonId}`
-      );
+    case 2:
       return (
-        <AnnenPengestøtteProvider
+        <AnnenPengestøtteProviderV2
           pengestøtteFraTidligereArbeidsgiver={
             seksjon?.seksjonsvar?.pengestøtteFraTidligereArbeidsgiver ?? []
           }
@@ -118,8 +117,24 @@ export default function AnnenPengestøtteSeksjon() {
           pengestøtteFraNorge={seksjon?.seksjonsvar?.pengestøtteFraNorge ?? []}
           dokumentasjonskrav={loaderData.dokumentasjonskrav ?? []}
         >
-          <AnnenPengestøtteViewV1 />
-        </AnnenPengestøtteProvider>
+          <AnnenPengestøtteViewV2 />
+        </AnnenPengestøtteProviderV2>
+      );
+    default:
+      console.error(
+        `Ukjent versjonsnummer: ${seksjon?.versjon} for søknadId: ${soknadId} i seksjonId: ${seksjon?.seksjonId}`
+      );
+      return (
+        <AnnenPengestøtteProviderV2
+          pengestøtteFraTidligereArbeidsgiver={
+            seksjon?.seksjonsvar?.pengestøtteFraTidligereArbeidsgiver ?? []
+          }
+          pengestøtteFraAndreEøsLand={seksjon?.seksjonsvar?.pengestøtteFraAndreEøsLand ?? []}
+          pengestøtteFraNorge={seksjon?.seksjonsvar?.pengestøtteFraNorge ?? []}
+          dokumentasjonskrav={loaderData.dokumentasjonskrav ?? []}
+        >
+          <AnnenPengestøtteViewV2 />
+        </AnnenPengestøtteProviderV2>
       );
   }
 }
