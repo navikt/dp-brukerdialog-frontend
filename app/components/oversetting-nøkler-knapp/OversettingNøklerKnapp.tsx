@@ -1,6 +1,7 @@
 import { Button } from "@navikt/ds-react";
 import { useEffect, useState } from "react";
-import { TKEY_REGEX, erVisTNøklerAktivert, settVisTNøkler } from "../i18n/index.utils";
+import { TKEY_REGEX, erVisTNøklerAktivert, settVisTNøkler } from "~/i18n/index.utils";
+import styles from "./OversettingNøklerKnapp.module.css";
 
 export function OversettingNøklerKnapp() {
   const [aktiv, setAktiv] = useState(false);
@@ -29,7 +30,7 @@ export function OversettingNøklerKnapp() {
   }, [aktiv]);
 
   function fjernNøkkelmerker() {
-    document.querySelectorAll(".vis-nokkel-merke").forEach((merke) => merke.remove());
+    document.querySelectorAll(`.${styles.visNokkelMerke}`).forEach((merke) => merke.remove());
   }
 
   function merkTekstnoderMedNøkkel(rot: Node) {
@@ -54,7 +55,7 @@ export function OversettingNøklerKnapp() {
       tekstNode.data = tekst.slice(0, match.index) + tekst.slice(match.index + fullTreff.length);
 
       const merke = document.createElement("span");
-      merke.className = "vis-nokkel-merke";
+      merke.className = styles.visNokkelMerke;
       merke.textContent = "T";
       merke.dataset.tooltip = nøkkel;
       merke.addEventListener("click", () => {
@@ -70,7 +71,7 @@ export function OversettingNøklerKnapp() {
   }
 
   return (
-    <div className="vis-nokler-knapp">
+    <div className={styles.visNoklerKnapp}>
       <Button
         size="small"
         variant={aktiv ? "danger" : "secondary"}

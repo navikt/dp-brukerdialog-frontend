@@ -12,6 +12,8 @@ import { renderToPipeableStream, type RenderToPipeableStreamOptions } from "reac
 import type { EntryContext } from "react-router";
 import { ServerRouter } from "react-router";
 import { getEnv } from "./utils/env.utils";
+import { unleash } from "./unleash";
+import { logger } from "./utils/logger.utils";
 
 export const streamTimeout = 5_000;
 
@@ -20,6 +22,10 @@ if (getEnv("USE_MSW") === "true") {
     startMockServer();
   });
 }
+
+unleash.on("synchronized", () => {
+  logger.info("🟢 Unleash is ready");
+});
 
 export default function handleRequest(
   request: Request,
