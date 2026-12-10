@@ -60,7 +60,6 @@ function DatoSkjema({ type, påkrevd = false }: { type: Datotype; påkrevd?: boo
   );
 }
 
-async function renderDato(type: Datotype, påkrevd = false) {
 function PeriodeSkjema() {
   const form = useForm({
     defaultValues: { fraDato: "", tilDato: "" },
@@ -128,7 +127,7 @@ async function renderSkjema(element: ReactNode) {
 describe.each<Datotype>(["dato", "periodeFra", "periodeTil"])("%s", (type) => {
   it("oversetter valideringsfeilen for manglende svar ved språkbytte", async () => {
     const user = userEvent.setup();
-    const i18n = await renderDato(type, true);
+    const i18n = await renderSkjema(<DatoSkjema type={type} påkrevd />);
     await user.clear(screen.getByRole("textbox"));
     await user.click(screen.getByRole("button", { name: "Valider" }));
 
