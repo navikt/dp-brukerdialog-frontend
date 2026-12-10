@@ -49,6 +49,7 @@
 		"label": "The reason we ask about this"
 	},
 	"harIkkeJobbetDeSiste36MånedeneInformasjonskort": {
+		"label": "Your application may be rejected",
 		"description": "<p>If you have not worked, in principle you do not have the right to receive unemployment benefit. You must therefore expect your application to be rejected.</p><p>The exception is if you have served compulsory military service for a minimum of three of the last 12 months. You can provide documentation that you have served compulsory military service later in the application.</p>"
 	},
 	"dineArbeidsforhold": {
