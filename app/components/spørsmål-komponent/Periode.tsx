@@ -1,13 +1,13 @@
 import { BodyShort, DatePicker, useDatepicker, VStack } from "@navikt/ds-react";
 import { FormScope, useField } from "@rvf/react-router";
 import classNames from "classnames";
-import { formatISO } from "date-fns";
+import { addYears, endOfDay, formatISO, startOfDay } from "date-fns";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PeriodeSpørsmål } from "../Komponent.types";
 
-import styles from "./Periode.module.css";
 import { formaterNorskDatoMedTall } from "~/utils/formatering.utils";
+import styles from "./Periode.module.css";
 
 interface IProps {
   props: PeriodeSpørsmål;
@@ -68,7 +68,12 @@ export function Periode({ props, formScope, formValues, ref }: IProps) {
           [styles.periodeVenstreBordertil]: periodeTilSpørsmal,
         })}
       >
-        <DatePicker {...datepickerProps} dropdownCaption={true}>
+        <DatePicker
+          {...datepickerProps}
+          dropdownCaption={true}
+          fromDate={datepickerProps.fromDate ?? startOfDay(new Date("1900-01-01"))}
+          toDate={datepickerProps.toDate ?? endOfDay(addYears(new Date(), 100))}
+        >
           <DatePicker.Input
             {...inputProps}
             key={props.id}
