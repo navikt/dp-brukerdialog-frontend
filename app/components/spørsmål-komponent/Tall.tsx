@@ -27,7 +27,7 @@ export function Tall({ props, formScope, ref }: IProps) {
       onInput={(event) => {
         field.setValue(event.currentTarget.value?.replace(".", ","));
       }}
-      error={fieldError ? t(fieldError, { maksVerdi: props.maksVerdi }) : undefined}
+      error={fieldError && t(fieldError, { maksVerdi: props.maksVerdi })}
       autoComplete="off"
     />
   );

@@ -51,9 +51,7 @@ export function Dato({ props, formScope, ref }: IProps) {
         {...inputProps}
         ref={ref}
         placeholder={t("datoVelger.placeholder")}
-        error={
-          error ? t(error.nøkkel, { dato: error.dato }) : fieldError ? t(fieldError) : undefined
-        }
+        error={error ? t(error.nøkkel, { dato: error.dato }) : fieldError && t(fieldError)}
         label={
           props.optional ? t("datoVelger.valgfriLabel", { label: props.label }) : `${props.label}`
         }

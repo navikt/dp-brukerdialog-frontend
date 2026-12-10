@@ -73,9 +73,7 @@ export function Periode({ props, formScope, formValues, ref }: IProps) {
             {...inputProps}
             key={props.id}
             placeholder={t("datoVelger.placeholder")}
-            error={
-              error ? t(error.nøkkel, { dato: error.dato }) : fieldError ? t(fieldError) : undefined
-            }
+            error={error ? t(error.nøkkel, { dato: error.dato }) : fieldError && t(fieldError)}
             label={
               periodeTilSpørsmal && props.optional
                 ? t("datoVelger.valgfriLabel", { label: props.label })

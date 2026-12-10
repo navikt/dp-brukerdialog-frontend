@@ -23,7 +23,7 @@ export function Flervalg({ props, formScope, ref }: IProps) {
       legend={props.label}
       description={DescriptionRender(props.description)}
       key={props.id}
-      error={fieldError ? t(fieldError) : undefined}
+      error={fieldError && t(fieldError)}
       value={value}
       defaultValue={(field.value() as string[]) ?? undefined}
     >

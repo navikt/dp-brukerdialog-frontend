@@ -25,7 +25,7 @@ export function Envalg({ props, formScope, horisontal, ref }: IProps) {
       key={props.id}
       defaultValue={(field.value() as string) ?? undefined}
       description={DescriptionRender(props.description)}
-      error={fieldError ? t(fieldError) : undefined}
+      error={fieldError && t(fieldError)}
     >
       {horisontal && (
         <HStack gap="space-24">

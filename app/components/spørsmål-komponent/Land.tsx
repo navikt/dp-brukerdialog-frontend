@@ -34,7 +34,7 @@ export function Land({ props, formScope, ref }: IProps) {
       defaultValue={field.value() ?? undefined}
       label={props.label}
       description={DescriptionRender(props.description)}
-      error={fieldError ? t(fieldError) : undefined}
+      error={fieldError && t(fieldError)}
       key={props.id}
       autoComplete="off"
     >

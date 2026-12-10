@@ -25,7 +25,7 @@ export function LangTekst({ props, formScope, ref }: IProps) {
       description={DescriptionRender(props.description)}
       key={props.id}
       maxLength={props.maksLengde}
-      error={fieldError ? t(fieldError, { maksLengde: props.maksLengde }) : undefined}
+      error={fieldError && t(fieldError, { maksLengde: props.maksLengde })}
       autoComplete="off"
     />
   );

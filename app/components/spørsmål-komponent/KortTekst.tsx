@@ -23,7 +23,7 @@ export function KortTekst({ props, formScope, ref }: IProps) {
       defaultValue={(field.value() as string) ?? undefined}
       description={DescriptionRender(props.description)}
       key={props.id}
-      error={fieldError ? t(fieldError, { maksLengde: props.maksLengde }) : undefined}
+      error={fieldError && t(fieldError, { maksLengde: props.maksLengde })}
       autoComplete="off"
     />
   );

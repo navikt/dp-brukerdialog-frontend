@@ -24,7 +24,7 @@ export function Nedtrekksliste({ props, formScope, ref }: IProps) {
       label={props.label}
       key={props.id}
       description={DescriptionRender(props.description)}
-      error={fieldError ? t(fieldError) : undefined}
+      error={fieldError && t(fieldError)}
       autoComplete="off"
     >
       <option key="" value=""></option>
