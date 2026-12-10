@@ -1,1 +1,75 @@
-{}
+{
+	"side": {
+		"tittel": "Søknad om dagpengar",
+		"overskrift": "Søknad om dagpengar"
+	},
+	"personalia": {
+		"hilsen": "Hei, {{navn}}!",
+		"tekst": "Dagpengar er ei pengestøtte når du er arbeidsledig eller permittert. For å ha rett til dagpengar, må du fylle nokre krav.",
+		"lenkeTekst": "Her kan du lese om du har rett til dagpengar.",
+		"lenkeUrl": "https://www.nav.no/dagpenger"
+	},
+	"krav": {
+		"overskrift": "Dette må du vite",
+		"liste": {
+			"dagpengerFraSøknadsdato": "Du kan tidlegast få dagpengar frå den dagen du sender inn søknaden om dagpengar, og du er registrert som arbeidssøkar",
+			"meldekort": "Du må sende meldekort kvar 14. dag, også medan du ventar på svar på søknaden",
+			"søkeFørLønnOpphører": "Du bør søke 14 dagar før den siste dagen du har krav på løn",
+			"oppholdINorge": "Du må som hovudregel opphalde deg i Noreg for å ha rett til dagpengar",
+			"dokumentasjon": "Nokre av opplysningane du gir i søknaden må du dokumentere. Du får beskjed undervegs i søknaden om kva dokumentasjon du må sende inn",
+			"tidsbruk": "Det tek omtrent 20-30 minutt å fylle ut søknaden",
+			"saksbehandlingstid": "Det tek omtrent 7 veker å behandle søknaden din hvis vi har mottatt all informasjonen vi treng frå deg"
+		}
+	},
+	"lesMer": {
+		"lagreUnderveis": {
+			"tittel": "Vi lagrar svar undervegs",
+			"tekst": "Viss du blir avbrutt medan du fyller ut søknaden, kan du fortsette seinare. Vi lagrar den påbegynte søknaden i 7 dagar."
+		},
+		"informasjonenViHenterOgDelerOmDeg": {
+			"tittel": "Informasjonen vi hentar og deler om deg",
+			"tekst": "For å vurdere om du har rett til dagpengar etter folketrygdlova kapittel 4, må vi hente informasjon om deg.",
+			"henterFraOverskrift": "Vi hentar informasjon frå",
+			"henterFra": {
+				"folkeregisteret": "Folkeregisteret om bustad og familieforhold",
+				"skatteetaten": "Skatteetaten om inntekt og skattekort",
+				"arbeidsforhold": "Arbeidsgiver- og arbeidstakerregisteret om arbeidsforhold. Vi kan og hente informasjon om arbeidsforhold og trygdeperiodar fra myndigheitene i andre EØS-land",
+				"egenNæring": "Brønnøysundregisterne om eiga næring"
+			},
+			"viKanOgsåHenteOpplysninger": "Vi kan og hente inn opplysningar du har gitt oss tidlegare eller opplysningar du gir oss i andre samanhengar, viss det er relevant og nødvendig."
+		},
+		"slikBehandlerViPersonopplysningeneDine": {
+			"tittel": "Slik behandlar vi personopplysningane dine",
+			"delerMed": "Vi deler informasjon om dagpengar med",
+			"deler": {
+				"skatteetaten": "Skatteetaten",
+				"ssb": "Statistisk sentralbyrå",
+				"lånekassen": "Statens lånekasse for utdanning",
+				"pensjonskasser": "Offentlege pensjonskassar"
+			},
+			"annenBruk": "Vi kan og bruke opplysningane dine i andre samanhengar i Nav viss det er relevant og nødvendig.",
+			"personvernLenkeUrl": "https://www.nav.no/personvernerklaering"
+		},
+		"automatiskSaksbehandling": {
+			"tittel": "Automatisk saksbehandling",
+			"tekst": "Nokre søknadar blir behandla automatisk. Det betyr at du får svar på søknaden utan at ein saksbehandlar ser på saken din. Viss du er ueinig i svaret du får på søknaden, kan du klage.",
+			"rettigheterLenkeTekst": "Les meir om automatisk behandling og dine rettigheiter.",
+			"rettigheterLenkeUrl": "https://www.nav.no/personvernerklaering#dine-rettigheter"
+		}
+	},
+	"riktigeOpplysninger": {
+		"overskrift": "Vi treng riktige opplysningar for å vurdere om du har rett til dagpengar",
+		"tekst": "Det er viktig at du gir oss riktige opplysningar slik at vi kan behandle saken din.",
+		"lenkeUrl": "https://www.nav.no/endringer",
+		"lenkeTekst": "Les meir om viktigheita av å gi riktige opplysningar."
+	},
+	"vilkår": {
+		"bekreftelse": "Eg vil svare så godt eg kan på spørsmåla i søknaden.",
+		"ja": "Ja",
+		"nei": "Nei"
+	},
+	"startSøknadKnapp": "Start søknad",
+	"tekniskFeil": {
+		"melding": "Det har oppstått ein teknisk feil"
+	}
+}
