@@ -218,7 +218,7 @@ export function EttersendingFilOpplasting({ ettersending }: IProps) {
             label={t("opplasting.lastOpp")}
             description={t("opplasting.beskrivelse", {
               maks: hentMaksFilStørrelseMB(),
-              typer: hentTillatteFiltyperTekst(),
+              typer: hentTillatteFiltyperTekst(t("opplasting.eller")),
             })}
             fileLimit={{ max: MAX_ANTALL_FILER, current: ettersendingFiler.length }}
             accept={hentTillatteFiltyperString()}

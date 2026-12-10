@@ -1,1 +1,12 @@
-{}
+{
+	"innhold": {
+		"andreDokumenter": "Other documents",
+		"andreDokumenterBeskrivelse": "You can submit other documents if you consider them relevant to your case. This is entirely optional.",
+		"sendAndreDokumenter": "I want to submit other documents"
+	},
+	"opplasting": {
+		"lastOpp": "Upload document",
+		"beskrivelse": "The maximum file size is {{maks}} MB, and the allowed file types are {{typer}}.",
+		"eller": "or"
+	}
+}

@@ -1,1 +1,12 @@
-{}
+{
+	"innhold": {
+		"andreDokumenter": "Andre dokument",
+		"andreDokumenterBeskrivelse": "Du kan sende inn andre dokument viss du meiner dei er relevante for saka di. Dette er heilt valfritt.",
+		"sendAndreDokumenter": "Eg vil sende inn andre dokument"
+	},
+	"opplasting": {
+		"lastOpp": "Last opp dokument",
+		"beskrivelse": "Maks filstorleik er {{maks}} MB, og tillatne filtypar er {{typer}}.",
+		"eller": "eller"
+	}
+}

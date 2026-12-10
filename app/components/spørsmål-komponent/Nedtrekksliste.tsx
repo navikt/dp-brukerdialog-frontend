@@ -1,5 +1,6 @@
 import { Select } from "@navikt/ds-react";
 import { FormScope, useField } from "@rvf/react-router";
+import { useTranslation } from "react-i18next";
 import { DescriptionRender } from "~/components/DescriptionRender";
 import { NedtrekkslisteSpørsmål } from "../Komponent.types";
 
@@ -12,6 +13,8 @@ interface IProps {
 
 export function Nedtrekksliste({ props, formScope, ref }: IProps) {
   const field = useField(formScope);
+  const { t } = useTranslation("felles");
+  const fieldError = field.error();
 
   return (
     <Select
@@ -21,7 +24,7 @@ export function Nedtrekksliste({ props, formScope, ref }: IProps) {
       label={props.label}
       key={props.id}
       description={DescriptionRender(props.description)}
-      error={field.error()}
+      error={fieldError ? t(fieldError) : undefined}
       autoComplete="off"
     >
       <option key="" value=""></option>

@@ -9,12 +9,34 @@
 		"etterSiste": "Valgt dato er etter siste gyldige dato ({{dato}})",
 		"førFørste": "Valgt dato er før første gyldige dato ({{dato}})"
 	},
+	"validering": {
+		"påkrevd": "Du må svare på dette spørsmålet",
+		"maksLengde": "Svaret kan ikke være lengre enn {{maksLengde}} tegn",
+		"ugyldigTall": "Svaret må være et tall",
+		"negativtTall": "Svaret kan ikke være et negativt tall",
+		"maksVerdi": "Svaret kan ikke være høyere enn {{maksVerdi}}"
+	},
 	"landVelger": {
 		"velgLand": "Velg et land",
 		"ofteValgteLand": "Ofte valgte land",
 		"flereLand": "Flere land"
 	},
 	"søknadTittel": "Søknad om dagpenger",
+	"stegISøknaden": {
+		"personalia": "Personalia",
+		"din-situasjon": "Din situasjon",
+		"arbeidsforhold": "Arbeidsforhold",
+		"annen-pengestotte": "Annen pengestøtte",
+		"egen-naring": "Egen næring",
+		"verneplikt": "Verneplikt",
+		"utdanning": "Utdanning",
+		"barnetillegg": "Barnetillegg",
+		"reell-arbeidssoker": "Reell arbeidssøker",
+		"tilleggsopplysninger": "Tilleggsopplysninger",
+		"dokumentasjon": "Dokumentasjon",
+		"oppsummering": "Oppsummering",
+		"kvittering": "Kvittering"
+	},
 	"sistOppdatert": "Sist lagret: {{dato}}",
 	"navigasjon": {
 		"forrigeSteg": "Forrige steg",
@@ -22,7 +44,8 @@
 	},
 	"footer": {
 		"fortsettSenereKnapp": "Fortsett senere",
-		"lagretMelding": "Vi har lagret søknaden din. Du kan lukke siden og fortsette senere. Søknaden blir automatisk slettet hvis du ikke gjør noe innen 7 dager.",
+		"lagretTittel": "Vi har lagret søknaden din",
+		"lagretMelding": "Du kan lukke siden og fortsette senere. Søknaden blir automatisk slettet hvis du ikke gjør noe innen 7 dager.",
 		"slettSøknadKnapp": "Slett søknaden"
 	},
 	"slettSøknadModal": {

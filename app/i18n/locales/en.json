@@ -6,6 +6,13 @@
 		"etterSiste": "Selected date is after the last valid date ({{dato}})",
 		"førFørste": "Selected date is before the first valid date ({{dato}})"
 	},
+	"validering": {
+		"påkrevd": "You must answer this question",
+		"maksLengde": "Your answer cannot be longer than {{maksLengde}} characters",
+		"ugyldigTall": "Your answer must be a number",
+		"negativtTall": "Your answer cannot be a negative number",
+		"maksVerdi": "Your answer cannot be higher than {{maksVerdi}}"
+	},
 	"landVelger": {
 		"velgLand": "Select a country",
 		"ofteValgteLand": "Frequently selected countries",
@@ -13,6 +20,21 @@
 	},
 	"avbryt": "Cancel",
 	"søknadTittel": "Application for unemployment benefit",
+	"stegISøknaden": {
+		"personalia": "Personal details",
+		"din-situasjon": "Your situation",
+		"arbeidsforhold": "Employment",
+		"annen-pengestotte": "Other financial support",
+		"egen-naring": "Self-employment",
+		"verneplikt": "Military service",
+		"utdanning": "Education/Training",
+		"barnetillegg": "Child supplement",
+		"reell-arbeidssoker": "Genuine job seeker",
+		"tilleggsopplysninger": "Additional information",
+		"dokumentasjon": "Documentation",
+		"oppsummering": "Summary",
+		"kvittering": "Receipt"
+	},
 	"sistOppdatert": "Last saved: {{dato}}",
 	"navigasjon": {
 		"forrigeSteg": "Previous step",
@@ -20,6 +42,19 @@
 	},
 	"footer": {
 		"fortsettSenereKnapp": "Continue later",
+		"lagretTittel": "We have saved your application",
+		"lagretMelding": "You can close this page and continue later. Your application will be automatically deleted if you do not do anything within 7 days.",
 		"slettSøknadKnapp": "Delete application"
+	},
+	"slettSøknadModal": {
+		"feil": "Error deleting the application",
+		"bekreftelseTittel": "Are you sure you want to delete the application?",
+		"bekreftelseBeskrivelse": "All your answers will be deleted, and you will have to start again if you want to apply for unemployment benefit.",
+		"slettKnapp": "Delete application",
+		"avbrytKnapp": "No, do not delete the application",
+		"slettetTittel": "Your application has been deleted",
+		"slettetBeskrivelse": "Your application and all your answers have been deleted.",
+		"lukkKnapp": "Close",
+		"startNySøknadKnapp": "Start a new application"
 	}
 }

@@ -12,6 +12,7 @@ import en from "~/i18n/locales/en.json";
 import nb from "~/i18n/locales/nb.json";
 import nn from "~/i18n/locales/nn.json";
 import App from "~/root";
+import { valider } from "~/utils/validering.utils";
 import { Dato } from "./Dato";
 import { Periode } from "./Periode";
 
@@ -22,10 +23,15 @@ vi.mock("~/models/hent-arbeidssøkerStatus.server", () => ({}));
 
 type Datotype = "dato" | "periodeFra" | "periodeTil";
 
-function DatoSkjema({ type }: { type: Datotype }) {
+function DatoSkjema({ type, påkrevd = false }: { type: Datotype; påkrevd?: boolean }) {
   const form = useForm({
+    submitSource: "state",
     defaultValues: { dato: "2026-03-15" },
-    schema: z.object({ dato: z.string().optional() }),
+    schema: z.object({ dato: z.string().optional() }).superRefine((data, context) => {
+      if (påkrevd) {
+        valider({ id: "dato", type }, data.dato, true, context);
+      }
+    }),
   });
   const field = useField(form.scope("dato"));
   const props = {
@@ -44,11 +50,16 @@ function DatoSkjema({ type }: { type: Datotype }) {
         <Periode props={{ ...props, type }} formScope={form.scope("dato")} ref={null} />
       )}
       <output aria-label="Lagret dato">{field.value()}</output>
+      {påkrevd && (
+        <button type="button" onClick={() => form.validate()}>
+          Valider
+        </button>
+      )}
     </>
   );
 }
 
-async function renderDato(type: Datotype) {
+async function renderDato(type: Datotype, påkrevd = false) {
   const i18n = createInstance();
   await i18n.use(initReactI18next).init({
     lng: "nb",
@@ -64,7 +75,7 @@ async function renderDato(type: Datotype) {
     {
       path: "/",
       element: <App />,
-      children: [{ index: true, element: <DatoSkjema type={type} /> }],
+      children: [{ index: true, element: <DatoSkjema type={type} påkrevd={påkrevd} /> }],
     },
   ]);
   render(
@@ -76,6 +87,19 @@ async function renderDato(type: Datotype) {
 }
 
 describe.each<Datotype>(["dato", "periodeFra", "periodeTil"])("%s", (type) => {
+  it("oversetter valideringsfeilen for manglende svar ved språkbytte", async () => {
+    const user = userEvent.setup();
+    const i18n = await renderDato(type, true);
+    await user.clear(screen.getByRole("textbox"));
+    await user.click(screen.getByRole("button", { name: "Valider" }));
+
+    expect(await screen.findByText("Du må svare på dette spørsmålet")).toBeInTheDocument();
+    await act(() => i18n.changeLanguage("nn"));
+    expect(screen.getByText("Du må svare på dette spørsmålet")).toBeInTheDocument();
+    await act(() => i18n.changeLanguage("en"));
+    expect(screen.getByText("You must answer this question")).toBeInTheDocument();
+  });
+
   it("følger valgt språk i kalenderen og beholder lagret ISO-dato", async () => {
     const user = userEvent.setup();
     const i18n = await renderDato(type);

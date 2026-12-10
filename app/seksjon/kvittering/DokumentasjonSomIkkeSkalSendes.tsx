@@ -29,7 +29,7 @@ export function DokumentasjonSomIkkeSkalSendes({ dokummentasjonskrav }: IProps) 
           </BodyShort>
         </VStack>
 
-        <ReadMore header={t("dokumentkort.innhold")}>
+        <ReadMore header={t("dokumentkort.lesMerTittel")}>
           <DokumentasjonskravInnhold type={dokummentasjonskrav.type} />
         </ReadMore>
       </VStack>

@@ -10,6 +10,8 @@
 		}
 	},
 	"modal": {
+		"leggTil": "Add",
+		"rediger": "Edit",
 		"lagreOgLukk": "Save and close"
 	},
 	"detaljer": {
@@ -28,6 +30,7 @@
 		},
 		"leggTilKnapp": "Add payments or financial benefits",
 		"modal": {
+			"heading": "payments or financial benefits from your previous employer",
 			"hvemMottar": {
 				"label": "Who are you receiving payments or financial benefits from?"
 			},
@@ -91,6 +94,7 @@
 		},
 		"leggTilKnapp": "Add financial support from other EEA countries",
 		"modal": {
+			"heading": "financial support from other EEA countries",
 			"hvilken": {
 				"label": "Are you receiving, or have you previously received, financial support from another EEA country?",
 				"options": {

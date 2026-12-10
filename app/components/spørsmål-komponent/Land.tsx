@@ -20,6 +20,7 @@ interface IProps {
 export function Land({ props, formScope, ref }: IProps) {
   const field = useField(formScope);
   const { t, i18n } = useTranslation("felles");
+  const fieldError = field.error();
   const språk = i18n.resolvedLanguage ?? i18n.language;
   const flereLand = FLERE_LANDKODER.map((landkode) => ({
     value: landkode,
@@ -33,7 +34,7 @@ export function Land({ props, formScope, ref }: IProps) {
       defaultValue={field.value() ?? undefined}
       label={props.label}
       description={DescriptionRender(props.description)}
-      error={field.error()}
+      error={fieldError ? t(fieldError) : undefined}
       key={props.id}
       autoComplete="off"
     >

@@ -49,6 +49,10 @@ describe("dokument.utils", () => {
 
       expect(tillatteFiltyper).toBe("PDF, JPG, JPEG eller PNG");
     });
+
+    it("skal bruke oversatt bindeord i filtypelisten", () => {
+      expect(hentTillatteFiltyperTekst("or")).toBe("PDF, JPG, JPEG or PNG");
+    });
   });
 
   describe("lastnedDokument", () => {

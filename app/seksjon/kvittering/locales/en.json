@@ -39,7 +39,15 @@
 		"sendtAvDeg": "Sent by you {{dato}}",
 		"skalSendes": "Documents you need to attach"
 	},
+	"dokumentkort": {
+		"tag": "Missing",
+		"lesMerTittel": "What the documentation must include"
+	},
+	"oppsummering": {
+		"overskrift": "Your answers"
+	},
 	"navigasjon": {
-		"sendInnDokumenter": "Send documentation here"
+		"sendInnDokumenter": "Send documentation here",
+		"gåTilMineDagpenger": "Go to My unemployment benefits"
 	}
 }

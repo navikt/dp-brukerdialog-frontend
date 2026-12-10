@@ -1,5 +1,6 @@
 import { TextField } from "@navikt/ds-react";
 import { FormScope, useField } from "@rvf/react-router";
+import { useTranslation } from "react-i18next";
 import { TallSpørsmål } from "~/components/Komponent.types";
 import { DescriptionRender } from "~/components/DescriptionRender";
 
@@ -11,6 +12,8 @@ interface IProps {
 
 export function Tall({ props, formScope, ref }: IProps) {
   const field = useField(formScope);
+  const { t } = useTranslation("felles");
+  const fieldError = field.error();
 
   return (
     <TextField
@@ -24,7 +27,7 @@ export function Tall({ props, formScope, ref }: IProps) {
       onInput={(event) => {
         field.setValue(event.currentTarget.value?.replace(".", ","));
       }}
-      error={field.error()}
+      error={fieldError ? t(fieldError, { maksVerdi: props.maksVerdi }) : undefined}
       autoComplete="off"
     />
   );

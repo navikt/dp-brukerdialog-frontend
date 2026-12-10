@@ -58,6 +58,9 @@
 		"fjern": "Delete"
 	},
 	"modal": {
+		"leggTil": "Add",
+		"rediger": "Edit",
+		"tittel": "{{operasjon}} a child you financially support",
 		"lagreOgLukk": "Save and close"
 	},
 	"dokumentasjonskrav": {

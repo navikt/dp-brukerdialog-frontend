@@ -17,11 +17,11 @@ export function DokumentasjonSomSkalSendesAvDeg({ dokumentasjonskrav }: IProps) 
             {dokumentasjonskrav.tittel}
           </Heading>
           <Tag variant="warning" size="xsmall">
-            {t("dokumentkort.mangler")}
+            {t("dokumentkort.tag")}
           </Tag>
         </HStack>
 
-        <ReadMore header={t("dokumentkort.innhold")}>
+        <ReadMore header={t("dokumentkort.lesMerTittel")}>
           <DokumentasjonskravInnhold type={dokumentasjonskrav.type} />
         </ReadMore>
       </VStack>

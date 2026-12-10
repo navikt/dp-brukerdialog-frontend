@@ -9,12 +9,34 @@
 		"etterSiste": "Vald dato er etter siste gyldige dato ({{dato}})",
 		"førFørste": "Vald dato er før første gyldige dato ({{dato}})"
 	},
+	"validering": {
+		"påkrevd": "Du må svare på dette spørsmålet",
+		"maksLengde": "Svaret kan ikkje vere lengre enn {{maksLengde}} teikn",
+		"ugyldigTall": "Svaret må vere eit tal",
+		"negativtTall": "Svaret kan ikkje vere eit negativt tal",
+		"maksVerdi": "Svaret kan ikkje vere høgare enn {{maksVerdi}}"
+	},
 	"landVelger": {
 		"velgLand": "Vel eit land",
 		"ofteValgteLand": "Ofte valde land",
 		"flereLand": "Fleire land"
 	},
 	"søknadTittel": "Søknad om dagpengar",
+	"stegISøknaden": {
+		"personalia": "Personalia",
+		"din-situasjon": "Din situasjon",
+		"arbeidsforhold": "Arbeidsforhold",
+		"annen-pengestotte": "Anna pengestøtte",
+		"egen-naring": "Eiga næring",
+		"verneplikt": "Verneplikt",
+		"utdanning": "Utdanning",
+		"barnetillegg": "Barnetillegg",
+		"reell-arbeidssoker": "Reell arbeidssøkar",
+		"tilleggsopplysninger": "Tilleggsopplysningar",
+		"dokumentasjon": "Dokumentasjon",
+		"oppsummering": "Oppsummering",
+		"kvittering": "Kvittering"
+	},
 	"sistOppdatert": "Sist lagra: {{dato}}",
 	"navigasjon": {
 		"forrigeSteg": "Førre steg",
@@ -22,13 +44,14 @@
 	},
 	"footer": {
 		"fortsettSenereKnapp": "Fortsett seinare",
-		"lagretMelding": "Vi har lagra søknaden din. Du kan lukke sida og halde fram seinare. Søknaden blir automatisk sletta dersom du ikkje gjer noko innan 7 dagar.",
+		"lagretTittel": "Vi har lagra søknaden din",
+		"lagretMelding": "Du kan lukke sida og halde fram seinare. Søknaden blir automatisk sletta dersom du ikkje gjer noko innan 7 dagar.",
 		"slettSøknadKnapp": "Slett søknaden"
 	},
 	"slettSøknadModal": {
 		"feil": "Feil ved sletting av søknad",
 		"bekreftelseTittel": "Er du sikker på at du vil slette søknaden?",
-		"bekreftelseBeskrivelse": "Alle svara dine blir sletta og du må begynne på nytt viss du skal søke om dagpengar.",
+		"bekreftelseBeskrivelse": "Alle svara dine blir sletta og du må byrje på nytt viss du skal søkje om dagpengar.",
 		"slettKnapp": "Slett søknaden",
 		"avbrytKnapp": "Nei, ikkje slett søknaden",
 		"slettetTittel": "Søknaden din er sletta",

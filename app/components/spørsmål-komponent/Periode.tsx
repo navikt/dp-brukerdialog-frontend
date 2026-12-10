@@ -19,6 +19,7 @@ interface IProps {
 export function Periode({ props, formScope, formValues, ref }: IProps) {
   const field = useField(formScope);
   const { t } = useTranslation("felles");
+  const fieldError = field.error();
   const [error, setError] = useState<{ nøkkel: string; dato?: string }>();
   const { referanseId, type } = props;
 
@@ -72,7 +73,9 @@ export function Periode({ props, formScope, formValues, ref }: IProps) {
             {...inputProps}
             key={props.id}
             placeholder={t("datoVelger.placeholder")}
-            error={error ? t(error.nøkkel, { dato: error.dato }) : field.error()}
+            error={
+              error ? t(error.nøkkel, { dato: error.dato }) : fieldError ? t(fieldError) : undefined
+            }
             label={
               periodeTilSpørsmal && props.optional
                 ? t("datoVelger.valgfriLabel", { label: props.label })
