@@ -47,7 +47,7 @@ export function lagArbeidssøkerKomponenter(t: TFunction): KomponentType[] {
           </HStack>
 
           <BodyLong>
-            <Link href={`${getEnv("BASE_PATH")}/opprett-soknad`}>
+            <Link href={`${getEnv("BASE_PATH")}/opprett-soknad`} inlineText>
               {t("søkDagpengerLikevel.lenketekst")}
             </Link>
             {t("søkDagpengerLikevel.beskrivelse")}

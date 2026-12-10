@@ -30,6 +30,7 @@
 		"mangler": "Mangler",
 		"lastOpp": "Last opp dokument",
 		"beskrivelse": "Maks filstørrelse er {{maks}} MB, og tillatte filtyper er {{typer}}.",
+		"eller": "eller",
 		"lasterOpp": "Laster opp..."
 	},
 	"navigasjon": {

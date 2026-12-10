@@ -49,10 +49,10 @@
 	},
 	"dokumentkort": {
 		"mottatt": "Mottatt",
-		"mangler": "Manglar",
+		"tag": "Manglar",
 		"skalSendesAvDeg": "Skal sendast av deg",
 		"lastNed": "Last ned opplasta dokument",
-		"innhold": "Dette må dokumentasjonen innehalde",
+		"lesMerTittel": "Dette må dokumentasjonen innehalde",
 		"sendtTidligere": "Du har opplyst at du har sendt dette tidlegare:",
 		"senderIkke": "Du har opplyst at du ikkje sender dette:"
 	},
@@ -61,6 +61,6 @@
 	},
 	"navigasjon": {
 		"sendInnDokumenter": "Send inn dokument",
-		"gåTilMineDagpenger": "Gå til Mine dagpenger"
+		"gåTilMineDagpenger": "Gå til Mine dagpengar"
 	}
 }

@@ -29,6 +29,7 @@
 			"description": "<p>Even if you run your own business, you must still be willing to take on other work.</p>"
 		},
 		"leggTilKnapp": "Add self-employment",
+		"manglerFeilmelding": "You must add a business",
 		"modal": {
 			"leggTilTittel": "Add self-employment"
 		},
@@ -60,6 +61,7 @@
 			"description": "<p>Even if you run your own farm, you must still be willing to take on other work.</p><p>If you are working more than 50 percent of your total working hours before they were reduced, you are not entitled to unemployment benefit.</p><p>When you run your own farm, Nav considers the size of your farm, the scope of work, degree of mechanization and location.</p>"
 		},
 		"leggTilKnapp": "Add farm",
+		"manglerFeilmelding": "You must add a farm",
 		"modal": {
 			"leggTilTittel": "Add farm"
 		},

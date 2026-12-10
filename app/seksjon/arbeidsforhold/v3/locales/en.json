@@ -11,6 +11,9 @@
 			"harIkkeSvart": "Have not answered"
 		}
 	},
+	"varsel": {
+		"manglerArbeidsforhold": "You must add a work situation"
+	},
 	"arbeidsforhold": {
 		"leggTilArbeidsforholdKnapp": "Add work situation",
 		"endreSvar": "Edit",
@@ -46,9 +49,11 @@
 		"description": "<p>If you have only worked in Norway, you answer <b>No</b> to this question.</p><p>Other countries in the EEA: Austria, Belgium, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden.</p>"
 	},
 	"harDuJobbetIEøsLesMer": {
-		"label": "The reason we ask about this"
+		"label": "The reason we ask about this",
+		"description": "If you have worked in another EEA country, Switzerland or the United Kingdom, you may be entitled to have the income you earned there taken into account when assessing your entitlement to unemployment benefit in Norway."
 	},
 	"harIkkeJobbetDeSiste36MånedeneInformasjonskort": {
+		"label": "Your application may be rejected",
 		"description": "<p>If you have not worked, in principle you do not have the right to receive unemployment benefit. You must therefore expect your application to be rejected.</p><p>The exception is if you have served compulsory military service for a minimum of three of the last 12 months. You can provide documentation that you have served compulsory military service later in the application.</p>"
 	},
 	"dineArbeidsforhold": {

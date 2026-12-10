@@ -49,10 +49,10 @@
 	},
 	"dokumentkort": {
 		"mottatt": "Mottatt",
-		"mangler": "Mangler",
+		"tag": "Mangler",
 		"skalSendesAvDeg": "Skal sendes av deg",
 		"lastNed": "Last ned opplastet dokument",
-		"innhold": "Dette må dokumentasjonen inneholde",
+		"lesMerTittel": "Dette må dokumentasjonen inneholde",
 		"sendtTidligere": "Du har opplyst at du har sendt dette tidligere:",
 		"senderIkke": "Du har opplyst at du ikke sender dette:"
 	},

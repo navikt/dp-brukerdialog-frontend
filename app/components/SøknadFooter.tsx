@@ -1,5 +1,5 @@
 import { FloppydiskIcon } from "@navikt/aksel-icons";
-import { Alert, Button, HStack } from "@navikt/ds-react";
+import { Button, HStack, LocalAlert } from "@navikt/ds-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { SlettSøknadModal } from "~/components/SlettSøknadModal";
@@ -38,9 +38,12 @@ export function SøknadFooter({ onFortsettSenere }: SøknadFooterProps) {
           <SlettSøknadModal søknadId={søknadId} />
         </HStack>
         {visMelding && (
-          <Alert variant="success" className="mt-32">
-            {t("footer.lagretMelding")}
-          </Alert>
+          <LocalAlert status="success" className="mt-32">
+            <LocalAlert.Header>
+              <LocalAlert.Title>{t("footer.lagretTittel")}</LocalAlert.Title>
+            </LocalAlert.Header>
+            <LocalAlert.Content>{t("footer.lagretMelding")}</LocalAlert.Content>
+          </LocalAlert>
         )}
       </div>
     </div>

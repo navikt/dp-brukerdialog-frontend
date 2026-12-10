@@ -23,19 +23,19 @@ type StegResponse = {
 };
 
 export const stegISøknaden: Steg[] = [
-  { tittel: "Personalia", path: "personalia" },
-  { tittel: "Din situasjon", path: "din-situasjon" },
-  { tittel: "Arbeidsforhold", path: "arbeidsforhold" },
-  { tittel: "Annen pengestøtte", path: "annen-pengestotte" },
-  { tittel: "Egen næring", path: "egen-naring" },
-  { tittel: "Verneplikt", path: "verneplikt" },
-  { tittel: "Utdanning", path: "utdanning" },
-  { tittel: "Barnetillegg", path: "barnetillegg" },
-  { tittel: "Reell arbeidssøker", path: "reell-arbeidssoker" },
-  { tittel: "Tilleggsopplysninger", path: "tilleggsopplysninger" },
-  { tittel: "Dokumentasjon", path: "dokumentasjon" },
-  { tittel: "Oppsummering", path: "oppsummering" },
-  { tittel: "Kvittering", path: "kvittering" },
+  { tittel: "stegISøknaden.personalia", path: "personalia" },
+  { tittel: "stegISøknaden.din-situasjon", path: "din-situasjon" },
+  { tittel: "stegISøknaden.arbeidsforhold", path: "arbeidsforhold" },
+  { tittel: "stegISøknaden.annen-pengestotte", path: "annen-pengestotte" },
+  { tittel: "stegISøknaden.egen-naring", path: "egen-naring" },
+  { tittel: "stegISøknaden.verneplikt", path: "verneplikt" },
+  { tittel: "stegISøknaden.utdanning", path: "utdanning" },
+  { tittel: "stegISøknaden.barnetillegg", path: "barnetillegg" },
+  { tittel: "stegISøknaden.reell-arbeidssoker", path: "reell-arbeidssoker" },
+  { tittel: "stegISøknaden.tilleggsopplysninger", path: "tilleggsopplysninger" },
+  { tittel: "stegISøknaden.dokumentasjon", path: "dokumentasjon" },
+  { tittel: "stegISøknaden.oppsummering", path: "oppsummering" },
+  { tittel: "stegISøknaden.kvittering", path: "kvittering" },
 ];
 
 function fyllTommeSteger(): FremgangSteg[] {
@@ -152,7 +152,7 @@ export default function SoknadIdLayoutSide() {
           <FormProgress totalSteps={stegISøknaden.length} activeStep={loaderData?.aktivSteg || 1}>
             {progressData.map((steg) => (
               <FormProgress.Step href={steg.path} completed={steg.fullført} interactive={false}>
-                {steg.tittel}
+                {t(steg.tittel)}
               </FormProgress.Step>
             ))}
           </FormProgress>

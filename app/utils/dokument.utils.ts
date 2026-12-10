@@ -14,10 +14,10 @@ export function hentTillatteFiltyperString() {
   return TILLATTE_FILFORMAT.join(",");
 }
 
-export function hentTillatteFiltyperTekst() {
+export function hentTillatteFiltyperTekst(eller = "eller") {
   const typer = TILLATTE_FILFORMAT.map((ext) => ext.replace(".", "").toUpperCase());
   if (typer.length > 1) {
-    return `${typer.slice(0, -1).join(", ")} eller ${typer[typer.length - 1]}`;
+    return `${typer.slice(0, -1).join(", ")} ${eller} ${typer[typer.length - 1]}`;
   }
   return typer[0];
 }

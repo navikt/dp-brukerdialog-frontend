@@ -15,6 +15,7 @@ interface IProps {
 export function Dato({ props, formScope, ref }: IProps) {
   const field = useField(formScope);
   const { t } = useTranslation("felles");
+  const fieldError = field.error();
   const [error, setError] = useState<{ nøkkel: string; dato?: string }>();
 
   const { datepickerProps, inputProps } = useDatepicker({
@@ -50,7 +51,7 @@ export function Dato({ props, formScope, ref }: IProps) {
         {...inputProps}
         ref={ref}
         placeholder={t("datoVelger.placeholder")}
-        error={error ? t(error.nøkkel, { dato: error.dato }) : field.error()}
+        error={error ? t(error.nøkkel, { dato: error.dato }) : fieldError && t(fieldError)}
         label={
           props.optional ? t("datoVelger.valgfriLabel", { label: props.label }) : `${props.label}`
         }

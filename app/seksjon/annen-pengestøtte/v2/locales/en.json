@@ -10,6 +10,8 @@
 		}
 	},
 	"modal": {
+		"leggTil": "Add",
+		"rediger": "Edit",
 		"lagreOgLukk": "Save and close"
 	},
 	"detaljer": {
@@ -27,7 +29,9 @@
 			"forklarendeTekst": "<strong>Your payments and financial benefits from your previous employer</strong><br />You must add payments and financial benefits from your previous employer."
 		},
 		"leggTilKnapp": "Add payments or financial benefits",
+		"manglerFeilmelding": "You must add payments or financial benefits",
 		"modal": {
+			"heading": "payments or financial benefits from your previous employer",
 			"hvemMottar": {
 				"label": "Who are you receiving payments or financial benefits from?"
 			},
@@ -52,6 +56,7 @@
 			"forklarendeTekst": "<strong>Your financial supports from Norway</strong><br />You must add all financial support you receive that are not from Nav."
 		},
 		"leggTilKnapp": "Add your financial support from Norway",
+		"manglerFeilmelding": "You must add financial support from Norway",
 		"modal": {
 			"hvilken": {
 				"label": "What financial support that is not from Nav do you receive?",
@@ -90,7 +95,9 @@
 			"forklarendeTekst": "<strong>Your financial support from other EEA countries</strong><br/>You must add all financial support you have received over the last 36 months from other EEA countries, Switzerland or the United Kingdom."
 		},
 		"leggTilKnapp": "Add financial support from other EEA countries",
+		"manglerFeilmelding": "You must add financial support from other EEA countries",
 		"modal": {
+			"heading": "financial support from other EEA countries",
 			"hvilken": {
 				"label": "Are you receiving, or have you previously received, financial support from another EEA country?",
 				"options": {

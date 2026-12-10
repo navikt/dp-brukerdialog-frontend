@@ -24,7 +24,8 @@ interface IProps {
 
 export function BarnFraPdlKomponent({ barn: barnProps }: IProps) {
   const { barnFraPdl, setbarnFraPdl, validerBarnFraPdl } = useBarnetilleggContext();
-  const { t } = useTranslation("barnetillegg/v1");
+  const { t, i18n } = useTranslation("barnetillegg/v1");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
   const barnFraPdlSpørsmål = lagBarnFraPdlKomponenter(t);
 
   const form = useForm({
@@ -63,13 +64,15 @@ export function BarnFraPdlKomponent({ barn: barnProps }: IProps) {
       </Heading>
       {barnProps[fødselsdato] && (
         <BodyShort size="medium" spacing>
-          {t("barnFraPdl.født", { dato: formaterNorskDato(new Date(barnProps[fødselsdato])) })}
+          {t("barnFraPdl.født", {
+            dato: formaterNorskDato(new Date(barnProps[fødselsdato]), språk),
+          })}
         </BodyShort>
       )}
       {barnProps[bostedsland] && (
         <BodyShort size="small" spacing>
           {t("barnFraPdl.borI", {
-            land: finnLandnavnMedLocale(barnProps[bostedsland]).toUpperCase(),
+            land: finnLandnavnMedLocale(barnProps[bostedsland], språk).toUpperCase(),
           })}
         </BodyShort>
       )}
