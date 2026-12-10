@@ -1,5 +1,6 @@
 import { BodyShort, Box, Heading, HStack, ReadMore, VStack } from "@navikt/ds-react";
 import { useTranslation } from "react-i18next";
+import { hentDokumentasjonskravVisningstittel } from "../dokumentasjon/dokumentasjonskrav.utils";
 import { DokumentasjonskravInnhold } from "../dokumentasjon/v1/DokumentasjonskravInnhold";
 import { Dokumentasjonskrav } from "../dokumentasjon/dokumentasjon.types";
 import { dokumentkravSvarSendtTidligere } from "~/seksjon/dokumentasjon/v1/dokumentasjonskrav.komponenter";
@@ -9,14 +10,18 @@ interface IProps {
 }
 
 export function DokumentasjonSomIkkeSkalSendes({ dokummentasjonskrav }: IProps) {
-  const { t } = useTranslation("kvittering");
+  const { t, i18n } = useTranslation(["kvittering", "dokumentasjon"]);
   return (
     <Box padding="space-16" background="sunken" borderRadius="12">
       <VStack gap="space-8">
         <VStack gap="space-8">
           <HStack gap="space-8" justify="space-between">
             <Heading size="xsmall" level="4">
-              {dokummentasjonskrav.tittel}
+              {hentDokumentasjonskravVisningstittel(
+                dokummentasjonskrav,
+                t,
+                i18n?.resolvedLanguage ?? i18n?.language
+              )}
             </Heading>
           </HStack>
 

@@ -1,8 +1,14 @@
 // @vitest-environment jsdom
 
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
+import { createInstance } from "i18next";
+import { I18nextProvider, initReactI18next } from "react-i18next";
 import { matchRoutes } from "react-router";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import dokumentasjonEn from "../dokumentasjon/locales/en.json";
+import dokumentasjonNb from "../dokumentasjon/locales/nb.json";
+import dokumentasjonNn from "../dokumentasjon/locales/nn.json";
+import nb from "./locales/nb.json";
 import { Dokumentasjonskrav, DokumentasjonskravType } from "../dokumentasjon/dokumentasjon.types";
 import { DokumentasjonskravSomErSendtAvDeg } from "./DokumentasjonSomErSendtAvDeg";
 
@@ -10,11 +16,30 @@ vi.mock("~/utils/env.utils", () => ({
   getEnv: () => "/soknad",
 }));
 
-vi.mock("react-i18next", () => ({
-  useTranslation: () => ({
-    t: (_key: string, { dato }: { dato: string }) => `Sendt av deg ${dato}`,
-  }),
-}));
+vi.unmock("react-i18next");
+
+let i18n: ReturnType<typeof createInstance>;
+
+beforeEach(async () => {
+  i18n = createInstance();
+  await i18n.use(initReactI18next).init({
+    lng: "nb",
+    fallbackLng: "nb",
+    resources: {
+      nb: { kvittering: nb, dokumentasjon: dokumentasjonNb },
+      nn: { kvittering: nb, dokumentasjon: dokumentasjonNn },
+      en: { kvittering: nb, dokumentasjon: dokumentasjonEn },
+    },
+  });
+});
+
+function renderKrav(krav: Dokumentasjonskrav) {
+  render(
+    <I18nextProvider i18n={i18n}>
+      <DokumentasjonskravSomErSendtAvDeg dokumentasjonskrav={krav} />
+    </I18nextProvider>
+  );
+}
 
 const dokumentasjonskrav: Dokumentasjonskrav = {
   id: "krav-1",
@@ -34,7 +59,7 @@ const dokumentasjonskrav: Dokumentasjonskrav = {
 
 describe("DokumentasjonskravSomErSendtAvDeg", () => {
   it("lenker til dokumentet i en ny fane og viser innsendingsdato", () => {
-    render(<DokumentasjonskravSomErSendtAvDeg dokumentasjonskrav={dokumentasjonskrav} />);
+    renderKrav(dokumentasjonskrav);
 
     const lenke = screen.getByRole("link", { name: "Arbeidsavtale" });
     const url = new URL(lenke.getAttribute("href")!, "https://example.com");
@@ -53,14 +78,30 @@ describe("DokumentasjonskravSomErSendtAvDeg", () => {
   });
 
   it("viser tittelen uten lenke eller dato når bundle mangler", () => {
-    render(
-      <DokumentasjonskravSomErSendtAvDeg
-        dokumentasjonskrav={{ ...dokumentasjonskrav, bundle: null }}
-      />
-    );
+    renderKrav({ ...dokumentasjonskrav, bundle: null });
 
     expect(screen.getByText("Arbeidsavtale")).toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
     expect(screen.queryByText(/Sendt av deg/)).not.toBeInTheDocument();
+  });
+
+  it("oppdaterer visningstittelen ved språkbytte uten å endre lagret dokumentasjonskrav", async () => {
+    const krav = Object.freeze({
+      ...dokumentasjonskrav,
+      type: DokumentasjonskravType.Tjenestebevis,
+      tittel: "Certificate of military service",
+    });
+    renderKrav(krav);
+
+    const lenke = screen.getByRole("link", { name: "Tjenestebevis" });
+    const href = lenke.getAttribute("href");
+    await act(() => i18n.changeLanguage("nn"));
+    expect(screen.getByRole("link", { name: "Tenestebevis" })).toHaveAttribute("href", href);
+    await act(() => i18n.changeLanguage("en"));
+    expect(screen.getByRole("link", { name: "Certificate of military service" })).toHaveAttribute(
+      "href",
+      href
+    );
+    expect(krav.tittel).toBe("Certificate of military service");
   });
 });

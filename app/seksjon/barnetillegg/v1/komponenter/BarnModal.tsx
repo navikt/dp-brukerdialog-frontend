@@ -109,6 +109,9 @@ export function BarnModal({ ref, spørsmålId, seksjonId }: IProps) {
         navn: `${barnProps[fornavnOgMellomnavn]} ${barnProps[etternavn]}`,
       }),
       type: DokumentasjonskravType.Barn,
+      tittelParametre: {
+        navn: `${barnProps[fornavnOgMellomnavn]} ${barnProps[etternavn]}`,
+      },
     };
 
     setDokumentasjonskrav([...dokumentasjonskrav, nyttDokumentkrav]);
@@ -129,6 +132,10 @@ export function BarnModal({ ref, spørsmålId, seksjonId }: IProps) {
             tittel: t("dokumentasjonskrav.redigerBarn", {
               navn: `${barnProps[fornavnOgMellomnavn]} ${barnProps[etternavn]}`,
             }),
+            tittelParametre: {
+              navn: `${barnProps[fornavnOgMellomnavn]} ${barnProps[etternavn]}`,
+              redigertBarn: true,
+            },
           }
         : krav
     );

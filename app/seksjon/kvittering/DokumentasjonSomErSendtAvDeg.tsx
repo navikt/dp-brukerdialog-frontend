@@ -1,5 +1,6 @@
 import { LinkCard } from "@navikt/ds-react";
 import { useTranslation } from "react-i18next";
+import { hentDokumentasjonskravVisningstittel } from "../dokumentasjon/dokumentasjonskrav.utils";
 import { getEnv } from "~/utils/env.utils";
 import { formaterNorskDato } from "~/utils/formatering.utils";
 import { Dokumentasjonskrav } from "../dokumentasjon/dokumentasjon.types";
@@ -9,8 +10,13 @@ interface IProps {
 }
 
 export function DokumentasjonskravSomErSendtAvDeg({ dokumentasjonskrav }: IProps) {
-  const { bundle, tittel } = dokumentasjonskrav;
-  const { t } = useTranslation("kvittering");
+  const { bundle } = dokumentasjonskrav;
+  const { t, i18n } = useTranslation(["kvittering", "dokumentasjon"]);
+  const tittel = hentDokumentasjonskravVisningstittel(
+    dokumentasjonskrav,
+    t,
+    i18n?.resolvedLanguage ?? i18n?.language
+  );
 
   return (
     <LinkCard>

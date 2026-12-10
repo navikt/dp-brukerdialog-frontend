@@ -6,10 +6,28 @@ import {
   dokumentkravSvarSendtTidligere,
 } from "./v1/dokumentasjonskrav.komponenter";
 
+export type DokumentasjonskravStøtteType =
+  | "sykepenger"
+  | "foreldrepengerEllerSvangerskapspenger"
+  | "dagpengerEllerArbeidsledighetstrygd"
+  | "pleiepengerOmsorgspengerEllerOpplæringspenger"
+  | "pensjonFraAndreEnnNav"
+  | "dagpengerUnderArbeidsledighetEllerGarantiLottForFiskere";
+
+export type DokumentasjonskravTittelParametre = {
+  navn?: string;
+  bedrift?: string;
+  landkode?: string;
+  støtteType?: DokumentasjonskravStøtteType;
+  hvem?: string;
+  redigertBarn?: boolean;
+};
+
 export type Dokumentasjonskrav = {
   id: string;
   spørsmålId: string;
   tittel?: string;
+  tittelParametre?: DokumentasjonskravTittelParametre;
   skjemakode: string;
   seksjonId: string;
   type: DokumentasjonskravType;

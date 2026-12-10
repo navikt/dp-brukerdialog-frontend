@@ -59,6 +59,34 @@
 		"overskrift": "Dokumentasjon",
 		"lastNed": "Last ned opplasta dokument"
 	},
+	"titler": {
+		"barn": "Fødselsattest/bustadbevis for {{navn}}",
+		"redigertBarn": "Dokumentasjon for {{navn}}",
+		"arbeidsavtale": "Arbeidsavtale - {{bedrift}}",
+		"oppsigelse": "Oppseiing - {{bedrift}}",
+		"avskjedigelse": "Avskil - {{bedrift}}",
+		"redusertArbeidstid": "Redusert arbeidstid - {{bedrift}}",
+		"oppsigelseFraBostyrer": "Oppseiing frå bustyrar/konkursforvaltar - {{bedrift}}",
+		"permitteringsvarsel": "Permitteringsvarsel - {{bedrift}}",
+		"rotasjonsordning": "Dokumentasjon av rotasjonsordninga - {{bedrift}}",
+		"arbeidsinntektAnnetEøsLand": "Arbeidsinntekt og arbeidstimar frå eit anna EØS-land - {{land}}",
+		"pengestøtteEøs": "Pengestøtte frå andre EØS-land - {{støtteType}} ({{land}})",
+		"pengestøtteNorge": "Pengestøtte frå Noreg - {{støtteType}}{{hvem}}",
+		"utbetalingerFraArbeidsgiver": "Dokumentasjon av sluttvederlag, etterløn eller andre økonomiske gode frå arbeidsgivar - {{navn}}",
+		"tjenestebevis": "Tenestebevis",
+		"utdanning": "Dokumentasjon av sluttdato for utdanninga",
+		"kanIkkeJobbeHeltidOgDeltid": "Bekrefting frå relevant fagpersonell fordi du berre kan jobbe deltid",
+		"kanIkkeJobbeHeleNorge": "Bekrefting frå relevant fagpersonell fordi du ikkje kan jobbe i heile Noreg",
+		"kanIkkeTaAlleTyperArbeid": "Bekrefting frå lege eller annan behandlar fordi du ikkje kan ta alle typar arbeid"
+	},
+	"støttetyper": {
+		"sykepenger": "Sjukepengar",
+		"foreldrepengerEllerSvangerskapspenger": "Foreldrepengar eller svangerskapspengar",
+		"dagpengerEllerArbeidsledighetstrygd": "Dagpengar / arbeidsløysetrygd",
+		"pleiepengerOmsorgspengerEllerOpplæringspenger": "Pleiepengar, omsorgspengar eller opplæringspengar",
+		"pensjonFraAndreEnnNav": "Pensjon frå andre enn Nav",
+		"dagpengerUnderArbeidsledighetEllerGarantiLottForFiskere": "Dagpengar under arbeidsløyse eller garanti-lott for fiskarar"
+	},
 	"krav": {
 		"innhold": "Dette må dokumentasjonen innehalde",
 		"ukjent": "Ukjent dokumentasjonskrav."

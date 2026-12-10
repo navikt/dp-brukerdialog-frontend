@@ -118,6 +118,10 @@ export function PengestøtteFraNorgeModal({ ref, spørsmålId, seksjonId }: IPro
       skjemakode: "K1",
       tittel: dokumentasjonskravTittel,
       type: DokumentasjonskravType.AnnenPengestøtteFraNorgePensjonFraAndre,
+      tittelParametre: {
+        støtteType: pengestøtteProps[hvilkenPengestøtteFraAndreEnnNavMottarDu],
+        hvem: pengestøtteProps[hvemUtbetalerPengestøtten],
+      },
     };
 
     const nyPengestøtteFraNorge: PengestøtteFraNorge = {
@@ -150,6 +154,10 @@ export function PengestøtteFraNorgeModal({ ref, spørsmålId, seksjonId }: IPro
         ? {
             ...krav,
             tittel: dokumentasjonskravTittel,
+            tittelParametre: {
+              støtteType: pengestøtteProps[hvilkenPengestøtteFraAndreEnnNavMottarDu],
+              hvem: pengestøtteProps[hvemUtbetalerPengestøtten],
+            },
           }
         : krav
     );

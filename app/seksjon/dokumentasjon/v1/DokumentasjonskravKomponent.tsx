@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Form } from "react-router";
 import { FilOpplasting } from "~/components/filOpplasting/FilOpplasting";
+import { hentDokumentasjonskravVisningstittel } from "../dokumentasjonskrav.utils";
 import { Komponent } from "~/components/Komponent";
 import { useNullstillSkjulteFelter } from "~/hooks/useNullstillSkjulteFelter";
 import { Dokumentasjonskrav, DokumentasjonskravFeilType } from "../dokumentasjon.types";
@@ -28,7 +29,7 @@ interface DokumentasjonskravProps {
 }
 
 export function DokumentasjonskravKomponent({ dokumentasjonskrav }: DokumentasjonskravProps) {
-  const { t } = useTranslation("dokumentasjon");
+  const { t, i18n } = useTranslation("dokumentasjon");
   const { oppdaterEtDokumentasjonskrav, valideringsTeller } = useDokumentasjonskravContext();
   const [tidligereBegrunnelse, setTidligereBegrunnelse] = useState<string | undefined>(
     dokumentasjonskrav.begrunnelse
@@ -135,7 +136,11 @@ export function DokumentasjonskravKomponent({ dokumentasjonskrav }: Dokumentasjo
         <Form id={formId} action={formAction}>
           <VStack gap="space-24">
             <Heading size="small" level="3">
-              {dokumentasjonskrav.tittel}
+              {hentDokumentasjonskravVisningstittel(
+                dokumentasjonskrav,
+                t,
+                i18n?.resolvedLanguage ?? i18n?.language
+              )}
             </Heading>
 
             {dokumentasjonskrav.type && (

@@ -3,6 +3,7 @@ import { Button, FormSummary } from "@navikt/ds-react";
 import { useTranslation } from "react-i18next";
 import { useTypedRouteLoaderData } from "~/hooks/useTypedRouteLoaderData";
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
+import { hentDokumentasjonskravVisningstittel } from "../dokumentasjonskrav.utils";
 import {
   lagDokumentasjonskravKomponenter,
   velgHvaDuVilGjøre,
@@ -17,7 +18,7 @@ interface IProps {
 }
 
 export function DokumentasjonOppsummering({ dokumentasjonskrav }: IProps) {
-  const { t } = useTranslation("dokumentasjon");
+  const { t, i18n } = useTranslation("dokumentasjon");
   const { søknadId } = useTypedRouteLoaderData("routes/$soknadId");
 
   const dokumentasjonskravKomponenter = lagDokumentasjonskravKomponenter(t);
@@ -37,7 +38,13 @@ export function DokumentasjonOppsummering({ dokumentasjonskrav }: IProps) {
         {alleDokumentasjonskrav.map((dokumentasjonskrav) => {
           return (
             <FormSummary.Answer key={dokumentasjonskrav.id}>
-              <FormSummary.Label>{dokumentasjonskrav.tittel}</FormSummary.Label>
+              <FormSummary.Label>
+                {hentDokumentasjonskravVisningstittel(
+                  dokumentasjonskrav,
+                  t,
+                  i18n?.resolvedLanguage ?? i18n?.language
+                )}
+              </FormSummary.Label>
               <FormSummary.Value>
                 {(dokumentasjonskrav.svar &&
                   finnOptionLabel(

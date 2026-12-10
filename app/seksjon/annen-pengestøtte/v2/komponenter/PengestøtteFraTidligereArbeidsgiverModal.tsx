@@ -101,6 +101,7 @@ export function PengestøtteFraTidligereArbeidsgiverModal({ ref, spørsmålId, s
       skjemakode: "K1",
       tittel: dokumentasjonskravTittel,
       type: DokumentasjonskravType.AndreUtbetalingerEllerGoderFraTidligereArbeidsgiver,
+      tittelParametre: { navn: pengestøtteProps[hvemMottarDuUtbetalingerEllerGoderFra] },
     };
 
     const nyPengestøtteFraAndreEøsLand: PengestøtteFraTidligereArbeidsgiver = {
@@ -139,6 +140,7 @@ export function PengestøtteFraTidligereArbeidsgiverModal({ ref, spørsmålId, s
         ? {
             ...krav,
             tittel: dokumentasjonskravTittel,
+            tittelParametre: { navn: pengestøtteProps[hvemMottarDuUtbetalingerEllerGoderFra] },
           }
         : krav
     );

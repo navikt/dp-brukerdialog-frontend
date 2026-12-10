@@ -319,7 +319,10 @@ export function ArbeidsforholdModal({ ref }: IProps) {
       });
     }
 
-    return dokumentasjonskrav;
+    return dokumentasjonskrav.map((krav) => ({
+      ...krav,
+      tittelParametre: { bedrift: bedriftNavn },
+    }));
   }
 
   const modalTittel =

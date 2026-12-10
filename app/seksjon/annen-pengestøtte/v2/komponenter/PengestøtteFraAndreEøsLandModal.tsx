@@ -108,6 +108,10 @@ export function PengestøtteFraAndreEøsLandModal({ ref, spørsmålId, seksjonId
       skjemakode: "K1",
       tittel: dokumentasjonskravTittel,
       type: DokumentasjonskravType.AnnenPengestøtteFraAndreEøsLand,
+      tittelParametre: {
+        støtteType: pengestøtteProps[hvilkenPengestøtteHarDuMottattEllerSøktOmFraAndreEøsLand],
+        landkode: pengestøtteProps[fraHvilketEøsLandHarDuMottattEllerSøktOmPengestøtte],
+      },
     };
 
     const nyPengestøtteFraAndreEøsLand: PengestøtteFraAndreEøsLand = {
@@ -142,6 +146,11 @@ export function PengestøtteFraAndreEøsLandModal({ ref, spørsmålId, seksjonId
         ? {
             ...krav,
             tittel: dokumentasjonskravTittel,
+            tittelParametre: {
+              støtteType:
+                pengestøtteProps[hvilkenPengestøtteHarDuMottattEllerSøktOmFraAndreEøsLand],
+              landkode: pengestøtteProps[fraHvilketEøsLandHarDuMottattEllerSøktOmPengestøtte],
+            },
           }
         : krav
     );

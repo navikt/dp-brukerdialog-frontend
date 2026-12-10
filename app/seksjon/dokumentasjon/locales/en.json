@@ -48,6 +48,34 @@
 	"oppsummering": {
 		"overskrift": "Documentation"
 	},
+	"titler": {
+		"barn": "Birth certificate / documentation of residency for {{navn}}",
+		"redigertBarn": "Documentation for {{navn}}",
+		"arbeidsavtale": "Employment contract - {{bedrift}}",
+		"oppsigelse": "Resignation/termination - {{bedrift}}",
+		"avskjedigelse": "Dismissal notice - {{bedrift}}",
+		"redusertArbeidstid": "Reduced working hours - {{bedrift}}",
+		"oppsigelseFraBostyrer": "Termination notice from the administrator or insolvency practitioner - {{bedrift}}",
+		"permitteringsvarsel": "Notice of temporary lay-off - {{bedrift}}",
+		"rotasjonsordning": "Documentation of the rotation arrangement - {{bedrift}}",
+		"arbeidsinntektAnnetEøsLand": "Employment income and working hours from another EEA country - {{land}}",
+		"pengestøtteEøs": "Financial support from other EEA countries - {{støtteType}} ({{land}})",
+		"pengestøtteNorge": "Financial support from Norway - {{støtteType}}{{hvem}}",
+		"utbetalingerFraArbeidsgiver": "Documentation of severance pay, continued salary or other financial benefits from your employer - {{navn}}",
+		"tjenestebevis": "Certificate of military service",
+		"utdanning": "Documentation of end date for education",
+		"kanIkkeJobbeHeltidOgDeltid": "Confirmation from relevant personnel that you can only work part-time",
+		"kanIkkeJobbeHeleNorge": "Confirmation from relevant personnel that you cannot work anywhere in Norway",
+		"kanIkkeTaAlleTyperArbeid": "Confirmation from a doctor or other practitioner that you are unable to accept all kinds of work"
+	},
+	"støttetyper": {
+		"sykepenger": "Sickness benefit",
+		"foreldrepengerEllerSvangerskapspenger": "Parental benefit or pregnancy benefit",
+		"dagpengerEllerArbeidsledighetstrygd": "Unemployment benefit",
+		"pleiepengerOmsorgspengerEllerOpplæringspenger": "Attendance allowance, care benefit or training allowance",
+		"pensjonFraAndreEnnNav": "Pension from someone other than Nav",
+		"dagpengerUnderArbeidsledighetEllerGarantiLottForFiskere": "Unemployment benefit or guaranteed minimum income for fishers"
+	},
 	"krav": {
 		"pengestøtteListe": {
 			"innledning": "You must attach documentation that includes",

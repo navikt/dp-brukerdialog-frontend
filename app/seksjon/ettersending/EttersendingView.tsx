@@ -1,5 +1,6 @@
 import { Accordion, BodyLong, Heading, LocalAlert, ReadMore, VStack } from "@navikt/ds-react";
 import { useTranslation } from "react-i18next";
+import { hentDokumentasjonskravVisningstittel } from "../dokumentasjon/dokumentasjonskrav.utils";
 import { EksterneLenke } from "~/components/EksterneLenke";
 import { EttersendingFilOpplasting } from "~/components/filOpplasting/EttersendingFilOpplasting";
 import { Dokumentasjonskrav } from "../dokumentasjon/dokumentasjon.types";
@@ -15,7 +16,7 @@ import { useEttersending } from "./ettersending.context";
 import { getEnv } from "~/utils/env.utils";
 
 export function EttersendingView() {
-  const { t } = useTranslation("ettersending");
+  const { t, i18n } = useTranslation(["ettersending", "dokumentasjon"]);
   const seksjonnavn = t("side.overskrift");
   const seksjonHeadTitle = t("side.tittel");
   const { ettersendingene, dokumentasjonskravene, innsendtDokumentasjonskrav } = useEttersending();
@@ -46,7 +47,11 @@ export function EttersendingView() {
             <LocalAlert.Content>
               {t("innhold.innsendingVellykket", {
                 dokumentasjonskrav:
-                  innsendtDokumentasjonskrav.tittel || t("opplasting.dokumentasjon"),
+                  hentDokumentasjonskravVisningstittel(
+                    innsendtDokumentasjonskrav,
+                    t,
+                    i18n?.resolvedLanguage ?? i18n?.language
+                  ) || t("opplasting.dokumentasjon"),
               })}
             </LocalAlert.Content>
           </LocalAlert>
@@ -70,7 +75,11 @@ export function EttersendingView() {
                     {ettersendingene.map((ettersending: Dokumentasjonskrav, index: number) => (
                       <Accordion.Item key={index} defaultOpen={index === 0}>
                         <Accordion.Header>
-                          {ettersending.tittel || t("opplasting.dokumentasjon")}
+                          {hentDokumentasjonskravVisningstittel(
+                            ettersending,
+                            t,
+                            i18n?.resolvedLanguage ?? i18n?.language
+                          ) || t("opplasting.dokumentasjon")}
                         </Accordion.Header>
                         <Accordion.Content>
                           <EttersendingFilOpplasting ettersending={ettersending} />

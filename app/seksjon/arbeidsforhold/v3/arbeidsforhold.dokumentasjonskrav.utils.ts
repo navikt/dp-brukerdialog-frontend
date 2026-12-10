@@ -188,5 +188,11 @@ export function lagDokumentasjonskrav(
     });
   }
 
-  return dokumentasjonskrav;
+  return dokumentasjonskrav.map((krav) => ({
+    ...krav,
+    tittelParametre:
+      krav.type === DokumentasjonskravType.ArbeidsforholdAnnetEØSLand
+        ? { landkode: landJobbetDuI }
+        : { bedrift: bedriftNavn },
+  }));
 }
