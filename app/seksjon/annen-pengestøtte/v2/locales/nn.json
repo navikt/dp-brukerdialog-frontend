@@ -4,11 +4,16 @@
 		"rediger": "Rediger"
 	},
 	"tidligereArbeidsgiver": {
+		"manglerFeilmelding": "Du må leggje til utbetalingar eller økonomiske gode",
 		"modal": {
 			"heading": "utbetalingar eller økonomiske gode frå tidlegare arbeidsgivar"
 		}
 	},
+	"norge": {
+		"manglerFeilmelding": "Du må leggje til pengestøtte frå Noreg"
+	},
 	"eøs": {
+		"manglerFeilmelding": "Du må leggje til pengestøtte frå andre EØS-land",
 		"modal": {
 			"heading": "pengestøtte frå andre EØS-land"
 		}

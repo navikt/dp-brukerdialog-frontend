@@ -27,7 +27,9 @@
 		},
 		"forsørgerDuBarnet": {
 			"label": "Are you financially supporting this child?"
-		}
+		},
+		"født": "Born {{dato}}",
+		"borI": "Lives in {{land}}"
 	},
 	"leggTilBarnManuelt": {
 		"fornavnOgMellomnavn": {
@@ -51,7 +53,8 @@
 		}
 	},
 	"leggTilBarn": {
-		"knapp": "Add children you financially support"
+		"knapp": "Add children you financially support",
+		"feil": "You must add children you financially support"
 	},
 	"barnLagtManuelt": {
 		"endreSvar": "Edit",

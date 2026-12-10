@@ -1,4 +1,11 @@
 {
+	"varsel": {
+		"manglerArbeidsforhold": "Du må leggje til eit arbeidsforhold"
+	},
+	"harDuJobbetIEøsLesMer": {
+		"label": "Grunnen til at vi spør om dette",
+		"description": "Viss du har jobba i eit anna EØS-land, Sveits eller Storbritannia, kan du ha rett til å få overført arbeidsinntekta du har hatt der. Ho vil då bli rekna med i vurderinga av retten til dagpengar i Noreg."
+	},
 	"harIkkeJobbetDeSiste36MånedeneInformasjonskort": {
 		"label": "Du kan få avslag på søknaden",
 		"description": "<p>Viss du ikkje har vore i arbeid, har du i utgangspunktet ikkje rett til dagpengar. Du må derfor rekne med å få avslag på søknaden din.</p><p>Unntaket er viss du har avtjent verneplikt i minst tre av dei siste tolv månadene. Du legg ved dokumentasjon på at du har avtjent verneplikt seinare i søknaden.</p>"

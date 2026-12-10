@@ -20,7 +20,9 @@ interface IProps {
 }
 
 export function BarnLagtManueltKomponent({ barn: barnProps }: IProps) {
-  const { t } = useTranslation("barnetillegg/v1");
+  const { t, i18n } = useTranslation("barnetillegg/v1");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
+
   const {
     barnLagtManuelt,
     setBarnLagtManuelt,
@@ -44,13 +46,15 @@ export function BarnLagtManueltKomponent({ barn: barnProps }: IProps) {
       </Heading>
       {barnProps[fødselsdato] && (
         <BodyShort size="medium" spacing>
-          {t("barnFraPdl.født", { dato: formaterNorskDato(new Date(barnProps[fødselsdato])) })}
+          {t("barnFraPdl.født", {
+            dato: formaterNorskDato(new Date(barnProps[fødselsdato]), språk),
+          })}
         </BodyShort>
       )}
       {barnProps[bostedsland] && (
         <BodyShort size="small" spacing>
           {t("barnFraPdl.borI", {
-            land: finnLandnavnMedLocale(barnProps[bostedsland]).toUpperCase(),
+            land: finnLandnavnMedLocale(barnProps[bostedsland], språk).toUpperCase(),
           })}
         </BodyShort>
       )}
