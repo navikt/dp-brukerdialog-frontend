@@ -104,4 +104,30 @@ describe("DokumentasjonskravSomErSendtAvDeg", () => {
     );
     expect(krav.tittel).toBe("Certificate of military service");
   });
+
+  it("oversetter dynamiske titler uten å oversette barnets navn", async () => {
+    const krav = {
+      ...dokumentasjonskrav,
+      type: DokumentasjonskravType.Barn,
+      tittel: "Birth certificate / documentation of residency for Test Testesen",
+      tittelParametre: { navn: "Test Testesen" },
+    };
+    renderKrav(krav);
+
+    expect(
+      screen.getByRole("link", { name: "Fødselsattest/bostedsbevis for Test Testesen" })
+    ).toBeInTheDocument();
+    await act(() => i18n.changeLanguage("nn"));
+    expect(
+      screen.getByRole("link", { name: "Fødselsattest/bustadbevis for Test Testesen" })
+    ).toBeInTheDocument();
+    await act(() => i18n.changeLanguage("en"));
+    expect(
+      screen.getByRole("link", {
+        name: "Birth certificate / documentation of residency for Test Testesen",
+      })
+    ).toBeInTheDocument();
+    expect(krav.tittelParametre.navn).toBe("Test Testesen");
+    expect(krav.tittel).toBe("Birth certificate / documentation of residency for Test Testesen");
+  });
 });
