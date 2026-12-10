@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { useField, useForm } from "@rvf/react-router";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createInstance } from "i18next";
 import { ReactNode } from "react";
@@ -182,6 +182,9 @@ describe("periode uten øvre datogrense", () => {
     expect(nesteMåned).toBeEnabled();
     await user.click(nesteMåned);
     await user.click(screen.getByRole("button", { name: "søndag 10" }));
+    await waitFor(() =>
+      expect(screen.getAllByRole("button", { name: "Åpne datovelger" })[1]).toHaveFocus()
+    );
 
     expect(screen.getByRole("textbox", { name: "Til dato" })).toHaveValue("10.01.2027");
     expect(screen.getByRole("status", { name: "Lagret til-dato" })).toHaveTextContent("2027-01-10");
@@ -189,6 +192,7 @@ describe("periode uten øvre datogrense", () => {
     const input = screen.getByRole("textbox", { name: "Til dato" });
     await user.clear(input);
     await user.type(input, "09.12.2026");
+    expect(input).toHaveValue("09.12.2026");
     await user.tab();
     expect(
       screen.getByText("Valgt dato er før første gyldige dato (10.12.2026)")
