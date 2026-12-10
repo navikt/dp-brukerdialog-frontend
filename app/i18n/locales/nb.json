@@ -16,6 +16,9 @@
 		"negativtTall": "Svaret kan ikke være et negativt tall",
 		"maksVerdi": "Svaret kan ikke være høyere enn {{maksVerdi}}"
 	},
+	"dokumentasjonskravindikator": {
+		"beskrivelse": "Du må legge ved: {{dokument}}. Dette gjør du på slutten av søknaden."
+	},
 	"landVelger": {
 		"velgLand": "Velg et land",
 		"ofteValgteLand": "Ofte valgte land",

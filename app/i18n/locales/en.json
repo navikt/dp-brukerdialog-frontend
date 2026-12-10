@@ -13,6 +13,9 @@
 		"negativtTall": "Your answer cannot be a negative number",
 		"maksVerdi": "Your answer cannot be higher than {{maksVerdi}}"
 	},
+	"dokumentasjonskravindikator": {
+		"beskrivelse": "You must attach: {{dokument}}. You can do this at the end of the application."
+	},
 	"landVelger": {
 		"velgLand": "Select a country",
 		"ofteValgteLand": "Frequently selected countries",
