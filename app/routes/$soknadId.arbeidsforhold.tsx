@@ -45,7 +45,7 @@ export async function loader({
 }: LoaderFunctionArgs): Promise<ArbeidsforholdSeksjon> {
   invariant(params.soknadId, "Søknad ID er påkrevd");
 
-  const [response, arbeidsforholdResponse] = await Promise.all([
+  const [seksjonResponse, arbeidsforholdResponse] = await Promise.all([
     hentSeksjon(request, params.soknadId, seksjonId),
     hentArbeidsforhold(request),
   ]);
@@ -63,7 +63,7 @@ export async function loader({
   const arbeidsforholdFraRegister: ArbeidsforholdFraRegister[] =
     await arbeidsforholdResponse.json();
 
-  if (!response.ok) {
+  if (!seksjonResponse.ok) {
     return {
       seksjon: {
         seksjonId,
@@ -75,8 +75,10 @@ export async function loader({
     };
   }
 
+  const seksjonsdata = await seksjonResponse.json();
+
   return {
-    ...(await response.json()),
+    ...seksjonsdata,
     arbeidsforholdFraRegister,
   };
 }
