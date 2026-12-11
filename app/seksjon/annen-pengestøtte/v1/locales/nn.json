@@ -10,8 +10,12 @@
 	},
 	"eøs": {
 		"modal": {
-			"heading": "pengestøtte frå andre EØS-land"
+			"heading": "pengestøtte frå andre EØS-land",
+			"hvilken": {
+				"label": "Mottek du, eller har du tidlegare fått pengestøtte frå eit anna EØS-land?"
+			}
 		},
+		"manglerFeilmelding": "Du må legge til pengestøtte frå andre EØS-land",
 		"dokumentasjonskravTittel": "Pengestøtte frå andre EØS-land - {{støtteType}} ({{land}})  "
 	}
 }
