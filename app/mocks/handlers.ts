@@ -2,7 +2,6 @@ import { delay, http, HttpResponse } from "msw";
 import { mockArbeidssøkerperioder } from "./mock-data/mock-arbeidssøkerperioder";
 import { mockAnnenPengestøtte } from "~/mocks/mock-data/mock-annen-pengestøtte";
 import { mockArbeidsforhold } from "~/mocks/mock-data/mock-arbeidsforhold";
-import { mockArbeidsforholdFraRegister } from "~/mocks/mock-data/mock-arbeidsforhold-fra-register";
 import { mockEgenNæring } from "~/mocks/mock-data/mock-egen-næring";
 import { mockOppsummering } from "~/mocks/mock-data/mock-oppsummering";
 import { mockProgress } from "~/mocks/mock-data/mock-progress";
@@ -35,9 +34,6 @@ export const handlers = [
   }),
   http.get(`${getEnv("DP_SOKNAD_ORKESTRATOR_URL")}/barn`, () => {
     return HttpResponse.json(mockBarnFraPdl);
-  }),
-  http.get(`${getEnv("DP_SOKNAD_ORKESTRATOR_URL")}/arbeidsforhold`, () => {
-    return HttpResponse.json(mockArbeidsforholdFraRegister);
   }),
   http.get(`${getEnv("DP_SOKNAD_ORKESTRATOR_URL")}/seksjon/:soknadId/din-situasjon`, () => {
     return HttpResponse.json({ versjon: 1, seksjon: mockDinSituasjon });
