@@ -16,7 +16,8 @@
 	},
 	"detaljer": {
 		"endreSvar": "Edit",
-		"fjern": "Delete"
+		"fjern": "Delete",
+		"fraOgMed": "from then"
 	},
 	"tidligereArbeidsgiver": {
 		"mottar": {
