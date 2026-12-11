@@ -11,6 +11,7 @@
 	"eøs": {
 		"modal": {
 			"heading": "pengestøtte frå andre EØS-land"
-		}
+		},
+		"dokumentasjonskravTittel": "Pengestøtte frå andre EØS-land - {{støtteType}} ({{land}})  "
 	}
 }
