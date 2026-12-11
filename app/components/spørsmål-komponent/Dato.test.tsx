@@ -206,6 +206,7 @@ describe("periode uten øvre datogrense", () => {
     expect(nesteMåned).toBeEnabled();
     await user.click(nesteMåned);
     await user.click(screen.getByRole("button", { name: "søndag 10" }));
+
     expect(screen.getByRole("textbox", { name: "Til dato" })).toHaveValue("10.01.2027");
     expect(screen.getByRole("status", { name: "Lagret til-dato" })).toHaveTextContent("2027-01-10");
   });
