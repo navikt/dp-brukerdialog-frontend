@@ -12,10 +12,38 @@
 		"modal": {
 			"heading": "pengestøtte frå andre EØS-land",
 			"hvilken": {
+				"options": {
+					"dagpenger": "Dagpengar / arbeidsløysetrygd ",
+					"foreldrepenger": "Foreldrepengar eller svangerskapspengar",
+					"pleiepenger": "Pleiepengar, omsorgspengar eller opplæringspengar",
+					"sykepenger": "Sjukeprangar"
+				},
 				"label": "Mottek du, eller har du tidlegare fått pengestøtte frå eit anna EØS-land?"
+			},
+			"fraNår": {
+				"label": "Frå kva dato har du motteke pengestøtta"
+			},
+			"dokumentasjonskrav": {
+				"label": "Dokumentasjon av pengestøtte frå eit anna EØS-land"
 			}
 		},
 		"manglerFeilmelding": "Du må legge til pengestøtte frå andre EØS-land",
+		"heading": "Pengestøtte frå andre EØS-land",
+		"leggTilKnapp": "Legg til pengestøtte frå andre EØS-land",
 		"dokumentasjonskravTittel": "Pengestøtte frå andre EØS-land - {{støtteType}} ({{land}})  "
+	},
+	"detaljer": {
+		"motattFraOgMed": "Motteke frå og med ",
+		"tilOgMed": "Til og med ",
+		"fraOgMed": "Frå og med",
+		"fjern": "Fjern",
+		"endreSvar": "Endre svar",
+		"mottattFraOgMed": "Motteke frå og med "
+	},
+	"envalg": {
+		"svar": {
+			"nei": "Nei",
+			"ja": "Ja"
+		}
 	}
 }
