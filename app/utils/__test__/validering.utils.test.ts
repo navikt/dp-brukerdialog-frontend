@@ -48,7 +48,7 @@ describe("validering.utils", () => {
       expect(context.addIssue).toHaveBeenCalledWith({
         path: ["navn"],
         code: "custom",
-        message: "Du må svare på dette spørsmålet",
+        message: "validering.påkrevd",
       });
     });
 
@@ -78,7 +78,7 @@ describe("validering.utils", () => {
       expect(context.addIssue).toHaveBeenCalledWith({
         path: ["beskrivelse"],
         code: "custom",
-        message: "Svaret kan ikke være lengre enn 5 tegn",
+        message: "validering.maksLengde",
       });
     });
 
@@ -94,7 +94,7 @@ describe("validering.utils", () => {
       expect(context.addIssue).toHaveBeenCalledWith({
         path: ["antall"],
         code: "custom",
-        message: "Svaret må være et tall",
+        message: "validering.ugyldigTall",
       });
     });
 
@@ -110,7 +110,7 @@ describe("validering.utils", () => {
       expect(context.addIssue).toHaveBeenCalledWith({
         path: ["antall"],
         code: "custom",
-        message: "Svaret kan ikke være et negativt tall",
+        message: "validering.negativtTall",
       });
     });
 
@@ -127,7 +127,7 @@ describe("validering.utils", () => {
       expect(context.addIssue).toHaveBeenCalledWith({
         path: ["antall"],
         code: "custom",
-        message: "Svaret kan ikke være høyere enn 10",
+        message: "validering.maksVerdi",
       });
     });
 

@@ -1,9 +1,26 @@
 import { format } from "date-fns";
-import { nb } from "date-fns/locale";
+import { enGB, nb, nn } from "date-fns/locale";
 import { SpørsmålBase } from "~/components/Komponent.types";
 
-export function formaterNorskDato(dato: Date) {
-  const formattertDato = format(dato, "d. MMMM yyyy", { locale: nb });
+export function formaterNorskDato(dato: Date, språk = "nb") {
+  let locale;
+
+  switch (språk) {
+    case "en":
+      locale = enGB;
+      break;
+    case "nn":
+      locale = nn;
+      break;
+    default:
+      locale = nb;
+      break;
+  }
+
+  const formattertDato = format(dato, språk === "en" ? "d MMMM yyyy" : "d. MMMM yyyy", {
+    locale,
+  });
+
   return formattertDato.charAt(0).toUpperCase() + formattertDato.slice(1);
 }
 

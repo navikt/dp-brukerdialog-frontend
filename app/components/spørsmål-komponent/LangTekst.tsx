@@ -1,6 +1,7 @@
 import { Textarea } from "@navikt/ds-react";
 import { FormScope, useField } from "@rvf/react-router";
 import { Ref } from "react";
+import { useTranslation } from "react-i18next";
 import { DescriptionRender } from "~/components/DescriptionRender";
 import { LangTekstSpørsmål } from "../Komponent.types";
 
@@ -12,6 +13,8 @@ interface IProps {
 
 export function LangTekst({ props, formScope, ref }: IProps) {
   const field = useField(formScope);
+  const { t } = useTranslation("felles");
+  const fieldError = field.error();
 
   return (
     <Textarea
@@ -22,7 +25,7 @@ export function LangTekst({ props, formScope, ref }: IProps) {
       description={DescriptionRender(props.description)}
       key={props.id}
       maxLength={props.maksLengde}
-      error={field.error()}
+      error={fieldError && t(fieldError, { maksLengde: props.maksLengde })}
       autoComplete="off"
     />
   );

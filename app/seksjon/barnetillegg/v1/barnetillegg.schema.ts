@@ -57,7 +57,7 @@ export const barnFraPdlSchema = z
       ctx.addIssue({
         path: [forsørgerDuBarnet],
         code: "custom",
-        message: "Du må svare på dette spørsmålet",
+        message: "validering.påkrevd",
       });
     }
   });

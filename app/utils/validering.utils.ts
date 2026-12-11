@@ -23,7 +23,7 @@ export function valider(
     context.addIssue({
       path: [komponent.id],
       code: "custom",
-      message: "Du må svare på dette spørsmålet",
+      message: "validering.påkrevd",
     });
   }
 
@@ -36,7 +36,7 @@ export function valider(
     context.addIssue({
       path: [komponent.id],
       code: "custom",
-      message: `Svaret kan ikke være lengre enn ${komponent.maksLengde} tegn`,
+      message: "validering.maksLengde",
     });
   }
 
@@ -45,7 +45,7 @@ export function valider(
       context.addIssue({
         path: [komponent.id],
         code: "custom",
-        message: "Svaret må være et tall",
+        message: "validering.ugyldigTall",
       });
     }
 
@@ -53,7 +53,7 @@ export function valider(
       context.addIssue({
         path: [komponent.id],
         code: "custom",
-        message: "Svaret kan ikke være et negativt tall",
+        message: "validering.negativtTall",
       });
     }
 
@@ -64,7 +64,7 @@ export function valider(
       context.addIssue({
         path: [komponent.id],
         code: "custom",
-        message: `Svaret kan ikke være høyere enn ${komponent.maksVerdi}`,
+        message: "validering.maksVerdi",
       });
     }
   }

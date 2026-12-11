@@ -1,1 +1,16 @@
-{}
+{
+	"modal": {
+		"leggTil": "Legg til",
+		"rediger": "Rediger"
+	},
+	"tidligereArbeidsgiver": {
+		"modal": {
+			"heading": "utbetalingar eller økonomiske gode frå tidlegare arbeidsgivar"
+		}
+	},
+	"eøs": {
+		"modal": {
+			"heading": "pengestøtte frå andre EØS-land"
+		}
+	}
+}
