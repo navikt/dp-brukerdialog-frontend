@@ -1,5 +1,9 @@
 import { ActionFunctionArgs, LoaderFunctionArgs, useLoaderData, useParams } from "react-router";
 import invariant from "tiny-invariant";
+import {
+  hentArbeidsforhold,
+  type ArbeidsforholdFraRegister,
+} from "~/models/hent-arbeidsforhold.server";
 import { hentSeksjon } from "~/models/hent-seksjon.server";
 import { lagreSeksjon } from "~/models/lagre-seksjon.server";
 import { ArbeidsforholdProvider } from "~/seksjon/arbeidsforhold/v1/arbeidsforhold.context";
@@ -15,6 +19,7 @@ import { ArbeidsforholdViewV3 } from "~/seksjon/arbeidsforhold/v3/Arbeidsforhold
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 import { navigerEtterLagring, normaliserFormData } from "~/utils/action.utils.server";
+import { logger } from "~/utils/logger.utils";
 import { seksjonshandlingSchema } from "~/utils/Seksjonshandling";
 
 export type SeksjonSvar = ArbeidsforholdSvar & {
@@ -28,7 +33,27 @@ export type ArbeidsforholdSeksjon = {
     seksjonsvar?: SeksjonSvar;
   };
   dokumentasjonskrav: Dokumentasjonskrav[] | null;
+  // null betyr at oppslaget feilet, ikke at brukeren mangler arbeidsforhold
+  arbeidsforholdFraRegister: ArbeidsforholdFraRegister[] | null;
 };
+
+async function hentArbeidsforholdFraRegister(
+  request: Request
+): Promise<ArbeidsforholdFraRegister[] | null> {
+  try {
+    const response = await hentArbeidsforhold(request);
+
+    if (!response.ok) {
+      logger.error({ status: response.status }, "Henting av arbeidsforhold fra orkestrator feilet");
+      return null;
+    }
+
+    return await response.json();
+  } catch {
+    logger.error("Henting av arbeidsforhold fra orkestrator feilet");
+    return null;
+  }
+}
 
 const { seksjonId, nyesteVersjon, nesteSeksjonId, forrigeSeksjonId } =
   hentSeksjonKonfig("arbeidsforhold");
@@ -39,9 +64,12 @@ export async function loader({
 }: LoaderFunctionArgs): Promise<ArbeidsforholdSeksjon> {
   invariant(params.soknadId, "Søknad ID er påkrevd");
 
-  const response = await hentSeksjon(request, params.soknadId, seksjonId);
+  const [seksjonResponse, arbeidsforholdFraRegister] = await Promise.all([
+    hentSeksjon(request, params.soknadId, seksjonId),
+    hentArbeidsforholdFraRegister(request),
+  ]);
 
-  if (!response.ok) {
+  if (!seksjonResponse.ok) {
     return {
       seksjon: {
         seksjonId,
@@ -49,10 +77,16 @@ export async function loader({
         seksjonsvar: undefined,
       },
       dokumentasjonskrav: null,
+      arbeidsforholdFraRegister,
     };
   }
 
-  return await response.json();
+  const seksjonsdata = await seksjonResponse.json();
+
+  return {
+    ...seksjonsdata,
+    arbeidsforholdFraRegister,
+  };
 }
 
 export async function action({ request, params }: ActionFunctionArgs) {
