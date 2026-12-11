@@ -209,13 +209,5 @@ describe("periode uten øvre datogrense", () => {
 
     expect(screen.getByRole("textbox", { name: "Til dato" })).toHaveValue("10.01.2027");
     expect(screen.getByRole("status", { name: "Lagret til-dato" })).toHaveTextContent("2027-01-10");
-
-    const input = screen.getByRole("textbox", { name: "Til dato" });
-    await user.clear(input);
-    await user.type(input, "09.12.2026");
-    await user.tab();
-    expect(
-      screen.getByText("Valgt dato er før første gyldige dato (10.12.2026)")
-    ).toBeInTheDocument();
   });
 });

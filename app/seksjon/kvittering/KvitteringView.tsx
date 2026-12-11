@@ -164,7 +164,7 @@ export default function KvitteringView() {
               />
               {t("dokumentasjon.brevEtterDokumentliste")}
               <EksterneLenke
-                href="https://www.nav.no/dagpenger/dialog/generell-innsending/"
+                href="https://www.nav.no/fyllut-ettersending/lospost?tema=DAG"
                 tekst={t("dokumentasjon.sendInnLenke")}
               />
               {t("dokumentasjon.brevEtterInnsending")}
