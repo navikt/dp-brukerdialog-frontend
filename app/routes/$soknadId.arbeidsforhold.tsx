@@ -19,7 +19,6 @@ import { ArbeidsforholdViewV3 } from "~/seksjon/arbeidsforhold/v3/Arbeidsforhold
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 import { navigerEtterLagring, normaliserFormData } from "~/utils/action.utils.server";
-import { logger } from "~/utils/logger.utils";
 import { seksjonshandlingSchema } from "~/utils/Seksjonshandling";
 
 export type SeksjonSvar = ArbeidsforholdSvar & {
@@ -37,24 +36,6 @@ export type ArbeidsforholdSeksjon = {
   arbeidsforholdFraRegister: ArbeidsforholdFraRegister[] | null;
 };
 
-async function hentArbeidsforholdFraRegister(
-  request: Request
-): Promise<ArbeidsforholdFraRegister[] | null> {
-  try {
-    const response = await hentArbeidsforhold(request);
-
-    if (!response.ok) {
-      logger.error({ status: response.status }, "Henting av arbeidsforhold fra orkestrator feilet");
-      return null;
-    }
-
-    return await response.json();
-  } catch {
-    logger.error("Henting av arbeidsforhold fra orkestrator feilet");
-    return null;
-  }
-}
-
 const { seksjonId, nyesteVersjon, nesteSeksjonId, forrigeSeksjonId } =
   hentSeksjonKonfig("arbeidsforhold");
 
@@ -66,7 +47,7 @@ export async function loader({
 
   const [seksjonResponse, arbeidsforholdFraRegister] = await Promise.all([
     hentSeksjon(request, params.soknadId, seksjonId),
-    hentArbeidsforholdFraRegister(request),
+    hentArbeidsforhold(request),
   ]);
 
   if (!seksjonResponse.ok) {
