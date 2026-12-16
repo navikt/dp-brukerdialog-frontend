@@ -15,6 +15,7 @@
 		"slikBehandlerViPersonopplysningeneDine": {
 			"delerMed": "Vi deler informasjon om dagpengar med",
 			"deler": {
+				"ssb": "Statistisk sentralbyrå",
 				"skatteetaten": "Skatteetaten"
 			}
 		}
