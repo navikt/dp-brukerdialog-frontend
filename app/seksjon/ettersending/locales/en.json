@@ -5,6 +5,7 @@
 		"ettersendHeader": "Documents we need"
 	},
 	"innhold": {
+		"innsendingVellykketTittel": "Documents sent",
 		"innsendingVellykket": "{{dokumentasjonskrav}} is sent.",
 		"andreDokumenter": "Other documents",
 		"andreDokumenterBeskrivelse": "You can submit other documents if you consider them relevant to your case. This is entirely optional.",
