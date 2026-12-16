@@ -4,6 +4,10 @@ name: Deploy saksbehandlerapp fra branch til dev
 
 on:
   workflow_dispatch:
+  # Midlertidig: workflow_dispatch vises bare for workflows på main, så branchen deployes ved push.
+  push:
+    branches:
+      - manuell-papirsoknad
 
 permissions:
   contents: "read"
