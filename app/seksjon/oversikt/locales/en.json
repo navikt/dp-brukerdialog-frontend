@@ -1,4 +1,14 @@
 {
+	"side": {
+		"tittel": "Application for unemployment benefit: Application overview"
+	},
+	"innsendtSoknad": {
+		"beskrivelse": "You have recently submitted an application. Do you want to send additional documentation for a submitted application, or submit a new one?"
+	},
+	"pabegyntSoknad": {
+		"fortsettKnapp": "Continue application in progress",
+		"slettOgStartPaNyttKnapp": "Delete and start a new application"
+	},
 	"nySoknad": {
 		"startNySoknadKnapp": "Start a new application"
 	},
