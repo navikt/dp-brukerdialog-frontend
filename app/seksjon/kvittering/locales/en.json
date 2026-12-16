@@ -47,7 +47,9 @@
 	},
 	"dokumentkort": {
 		"tag": "Missing",
-		"lesMerTittel": "What the documentation must include"
+		"lesMerTittel": "What the documentation must include",
+		"sendtTidligere": "You have said that you have sent this before:",
+		"senderIkke": "You have said that you will not send this:"
 	},
 	"oppsummering": {
 		"overskrift": "Your answers"
