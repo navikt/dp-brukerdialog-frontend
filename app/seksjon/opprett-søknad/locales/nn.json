@@ -48,5 +48,6 @@
 			"meldekort": "Du må sende meldekort kvar 14. dag, også medan du ventar på svar på søknaden",
 			"dagpengerFraSøknadsdato": "Du kan tidlegast få dagpengar frå den dagen du sender inn søknaden om dagpengar, og du er registrert som arbeidssøkar"
 		}
-	}
+	},
+	"startSøknadKnapp": "Start søknad"
 }
