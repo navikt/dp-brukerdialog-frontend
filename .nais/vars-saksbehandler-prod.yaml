@@ -17,7 +17,5 @@ unleash:
   server_api_url: https://teamdagpenger-unleash-api.nav.cloud.nais.io/api
 dp_soknad_orkestrator_url: http://dp-soknad-orkestrator
 dp_mine_dagpenger_url: https://www.nav.no/arbeid/dagpenger/mine-dagpenger
-# TODO: Fyll inn objekt-ID-ene til Entra ID-gruppene for saksbehandlere (samme som dp-saksbehandling, prod).
-# Fant ikke gruppe-ID-ene i dette repoet. Deploy feiler/ingen får tilgang før dette er fylt ut.
 saksbehandler_grupper:
-  - TODO-SAKSBEHANDLERGRUPPE-ID-PROD
+  - "2e9c63d8-322e-4c1f-b500-a0abb812761c" # 0000-GA-Dagpenger-Saksbehandler
