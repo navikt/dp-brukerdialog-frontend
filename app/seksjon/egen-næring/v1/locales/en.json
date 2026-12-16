@@ -32,9 +32,10 @@
 			"description": "<p>Even if you run your own business, you must still be willing to take on other work.</p>"
 		},
 		"leggTilKnapp": "Add self-employment",
-		"manglerFeilmelding": "You must add a business",
+		"manglerFeilmelding": "You must add self-employment",
 		"modal": {
-			"leggTilTittel": "Add self-employment"
+			"leggTilTittel": "Add self-employment",
+			"redigerTittel": "Edit self-employment"
 		},
 		"felt": {
 			"virksomhetensNavn": {
@@ -53,6 +54,13 @@
 				"label": "How many hours per week are you working in your own business now?",
 				"description": "<p>To determine if you are entitled to unemployment benefit, we need to know your weekly working hours. If you are working more than 50 percent of your total working hours before they were reduced, you are not entitled to unemployment benefit.</p><p>If your working hours in your own business are not reduced, you can write the same number of working hours as in the previous question.</p>"
 			}
+		},
+		"detaljer": {
+			"timerFør": "{{timer}} working hours per week before the reduction",
+			"timerNå": "{{timer}} working hours per week now"
+		},
+		"oppsummering": {
+			"nr": "Own business {{nr}}"
 		}
 	},
 	"gårdsbruk": {
@@ -66,7 +74,8 @@
 		"leggTilKnapp": "Add farm",
 		"manglerFeilmelding": "You must add a farm",
 		"modal": {
-			"leggTilTittel": "Add farm"
+			"leggTilTittel": "Add farm",
+			"redigerTittel": "Edit farm"
 		},
 		"felt": {
 			"gårdsbruketsNavn": {
@@ -112,6 +121,13 @@
 			"hvordanBeregnet": {
 				"label": "Write a short explanation on how you calculated the total number of working hours"
 			}
+		},
+		"detaljer": {
+			"prosentTilMeg": "{{prosent}}% of the income goes to me",
+			"arbeidstimer": "{{antall}} working hours spent in {{år}}"
+		},
+		"oppsummering": {
+			"nr": "Own farm {{nr}}"
 		}
 	},
 	"oppsummering": {
