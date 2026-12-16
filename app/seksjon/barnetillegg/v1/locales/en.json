@@ -70,7 +70,8 @@
 		"lagreOgLukk": "Save and close"
 	},
 	"dokumentasjonskrav": {
-		"leggTilBarn": "Birth certificate / documentation of residency for {{navn}}"
+		"leggTilBarn": "Birth certificate / documentation of residency for {{navn}}",
+		"redigerBarn": "Documentation for {{navn}}"
 	},
 	"envalg": {
 		"svar": {
@@ -79,6 +80,7 @@
 		}
 	},
 	"oppsummering": {
-		"ingenSvar": "You have not answered all the questions in this section"
+		"ingenSvar": "You have not answered all the questions in this section",
+		"barn": "Child {{nummer}}"
 	}
 }
