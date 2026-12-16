@@ -32,12 +32,14 @@
 		"permittertFra": "{{prosent}}% temporarily laid off from {{dato}}"
 	},
 	"oppsummering": {
-		"overskrift": "Employment"
+		"overskrift": "Employment",
+		"ubesvart": "Not answered"
 	},
 	"dokumentasjonskrav": {
 		"arbeidsavtale": "Employment contract - {{bedrift}}",
 		"oppsigelse": "Resignation/termination - {{bedrift}}",
 		"avskjedigelse": "Dismissal notice - {{bedrift}}",
+		"redusertArbeidstid": "Reduced work hours - {{bedrift}}",
 		"oppsigelseFraBostyrer": "Documentation from the administrator of the bankruptcy estate - {{bedrift}}",
 		"permitteringsvarsel": "Notice of temporary lay-off - {{bedrift}}",
 		"rotasjonsordning": "Documentation of the work rotation system - {{bedrift}}"
@@ -200,6 +202,9 @@
 		"godtarDuTrekkFraKonkursboet": {
 			"label": "Do you accept that Nav withdraw money directly from the bankruptcy estate?",
 			"description": "If you get unemployment benefit for a period that you later get paid a salary for, you have gotten unemployment benefit that you are not actually entitled to. For you to avoid paying back the overpaid amount to Nav, we will instead withdraw the overpaid amount directly from the bankruptcy estate."
+		},
+		"godtarDuTrekkFraKonkursboetLesMer": {
+			"label": "Read about why we will deduct money"
 		},
 		"godtarDuTrekkFraKonkursboetInformasjonskort": {
 			"label": "You may have to pay back",
