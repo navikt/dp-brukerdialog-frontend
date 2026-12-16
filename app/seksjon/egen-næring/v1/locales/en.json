@@ -113,5 +113,8 @@
 				"label": "Write a short explanation on how you calculated the total number of working hours"
 			}
 		}
+	},
+	"oppsummering": {
+		"ikkeBesvart": "Not answered"
 	}
 }
