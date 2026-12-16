@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Application received",
 		"overskrift": "Application received"
 	},
+	"status": {
+		"manglerDokumentasjon": "Missing documentation"
+	},
 	"innhold": {
 		"manglerDokumentasjon": "We have received your application, but there are documents missing. We need those documents to process your application. When you have sent all the necessary documents, we will process your application and notify when we are done. Take a look at the current",
 		"søknadMottatt": "We have received your application. We will let you know when your application has been processed. Take a look at the current",
@@ -37,8 +40,10 @@
 		"brevEtterInnsending": "."
 	},
 	"dokumenter": {
+		"sendt": "Documents you have submitted",
 		"sendtAvDeg": "Sent by you {{dato}}",
-		"skalSendes": "Documents you need to attach"
+		"skalSendes": "Documents you need to attach",
+		"skalIkkeSendes": "Documents you will not submit"
 	},
 	"dokumentkort": {
 		"tag": "Missing",
