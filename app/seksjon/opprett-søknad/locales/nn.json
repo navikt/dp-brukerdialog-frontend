@@ -14,6 +14,7 @@
 		},
 		"slikBehandlerViPersonopplysningeneDine": {
 			"delerMed": "Vi deler informasjon om dagpengar med",
+			"annenBruk": "Vi kan og bruke opplysningane dine i andre samanhengar i Nav viss det er relevant og nødvendig.",
 			"deler": {
 				"ssb": "Statistisk sentralbyrå",
 				"lånekassen": "Statens lånekasse for utdanning",
