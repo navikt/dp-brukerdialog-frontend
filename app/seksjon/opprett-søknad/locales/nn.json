@@ -11,6 +11,9 @@
 		},
 		"informasjonenViHenterOgDelerOmDeg": {
 			"tittel": "Informasjonen vi hentar og deler om deg"
+		},
+		"slikBehandlerViPersonopplysningeneDine": {
+			"delerMed": "Vi deler informasjon om dagpengar med"
 		}
 	},
 	"krav": {
