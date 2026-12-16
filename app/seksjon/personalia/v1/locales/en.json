@@ -30,7 +30,8 @@
 		"alder": "Age",
 		"folkeregistrertAdresse": "Address registered in the National Population Register",
 		"kontonummer": "Account number",
-		"manglerKontonummer": "We have not registered your account number, and we recommend that you add it on My page."
+		"manglerKontonummer": "We have not registered your account number, and we recommend that you add it on My page.",
+		"ingenSvar": "You have not answered all the questions in this section"
 	},
 	"registeropplysninger": {
 		"fornavn": "First name",

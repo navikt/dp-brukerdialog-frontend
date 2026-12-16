@@ -17,5 +17,8 @@
 	},
 	"tilleggsopplysninger": {
 		"label": "Write your additional information here"
+	},
+	"oppsummering": {
+		"ingenSvar": "You have not answered all the questions in this section"
 	}
 }

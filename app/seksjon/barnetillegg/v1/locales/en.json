@@ -77,5 +77,8 @@
 			"ja": "Yes",
 			"nei": "No"
 		}
+	},
+	"oppsummering": {
+		"ingenSvar": "You have not answered all the questions in this section"
 	}
 }

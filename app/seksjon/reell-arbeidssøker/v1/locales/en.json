@@ -126,5 +126,8 @@
 	},
 	"kanIkkeJobbeIHeleNorgeKortOmSituasjonen": {
 		"label": "Write a short description of your situation"
+	},
+	"oppsummering": {
+		"ingenSvar": "You have not answered all the questions in this section"
 	}
 }
