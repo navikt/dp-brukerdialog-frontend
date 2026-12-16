@@ -4,7 +4,8 @@
 		"overskrift": "Documentation"
 	},
 	"tekniskFeil": {
-		"tittel": "There is a technical error"
+		"tittel": "There is a technical error",
+		"beskrivelse": "We could not submit the documentation. Please try again"
 	},
 	"navigasjon": {
 		"forrigeSteg": "Previous step",
@@ -46,10 +47,17 @@
 	},
 	"opplasting": {
 		"lastOpp": "Attach document",
-		"beskrivelse": "Maximum file size is {{maks}} MB, and you can use {{typer}} as file formats."
+		"beskrivelse": "Maximum file size is {{maks}} MB, and you can use {{typer}} as file formats.",
+		"lasterOpp": "Uploading..."
+	},
+	"feil": {
+		"filerMedFeil": "You must fix the error above before the documentation can be submitted.",
+		"filerMedFeilFlertall": "You must fix the errors above before the documentation can be submitted.",
+		"manglerFil": "You must upload at least one file before the documentation can be submitted."
 	},
 	"oppsummering": {
-		"overskrift": "Documentation"
+		"overskrift": "Documentation",
+		"lastNed": "Download uploaded document"
 	},
 	"krav": {
 		"pengestøtteListe": {
