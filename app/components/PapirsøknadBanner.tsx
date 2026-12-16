@@ -5,8 +5,7 @@ import { formaterFødselsnummer, formaterNorskDatoMedTall } from "~/utils/format
 export type PapirsøknadBannerInfo = {
   ident: string;
   mottattDato: string;
-  // Valgfri fordi søknader registrert før fagsakId ble påkrevd kan mangle den.
-  fagsakId?: number | null;
+  fagsakId: number;
 };
 
 // Vises øverst i søknaden i saksbehandlermodus, slik at det er tydelig hvem søknaden registreres for.
@@ -16,8 +15,8 @@ export function PapirsøknadBanner({ ident, mottattDato, fagsakId }: Papirsøkna
 
   return (
     <Alert variant="info" fullWidth>
-      Du registrerer en papirsøknad for {formattertIdent}, mottatt {formattertDato}
-      {fagsakId !== undefined && fagsakId !== null && <>. Fagsak-ID: {fagsakId}</>}
+      Du registrerer en papirsøknad for {formattertIdent}, mottatt {formattertDato}. Fagsak-ID:{" "}
+      {fagsakId}
     </Alert>
   );
 }
