@@ -22,6 +22,9 @@
 				"skatteetaten": "Skatteetaten"
 			},
 			"personvernLenkeTekst": "Les meir om korleis vi behandlar personopplysningar."
+		},
+		"automatiskSaksbehandling": {
+			"tittel": "Automatisk saksbehandling"
 		}
 	},
 	"krav": {
