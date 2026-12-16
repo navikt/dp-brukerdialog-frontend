@@ -19,7 +19,11 @@
 	},
 	"detaljer": {
 		"endreSvar": "Edit",
-		"fjern": "Delete"
+		"fjern": "Delete",
+		"fraOgMed": "From",
+		"mottattFraOgMed": "Received from",
+		"motattFraOgMed": "Received from",
+		"tilOgMed": "to"
 	},
 	"tidligereArbeidsgiver": {
 		"mottar": {
@@ -136,6 +140,8 @@
 		"dokumentasjonskravTittel": "Financial support from other EEA countries - {{støtteType}} ({{land}})"
 	},
 	"oppsummering": {
+		"ubesvart": "Not answered",
+		"tidligereArbeidsgiverNr": "Payments or financial benefits from your previous employer {{nr}}",
 		"norgeNr": "Financial support from Norway {{nr}}"
 	}
 }

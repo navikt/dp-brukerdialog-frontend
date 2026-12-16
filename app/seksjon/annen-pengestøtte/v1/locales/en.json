@@ -19,7 +19,11 @@
 	},
 	"detaljer": {
 		"endreSvar": "Edit",
-		"fjern": "Delete"
+		"fjern": "Delete",
+		"fraOgMed": "From",
+		"mottattFraOgMed": "Received from",
+		"motattFraOgMed": "Received from",
+		"tilOgMed": "to"
 	},
 	"tidligereArbeidsgiver": {
 		"mottar": {
@@ -32,6 +36,7 @@
 			"forklarendeTekst": "<strong>Your payments and financial benefits from your previous employer</strong><br />You must add payments and financial benefits from your previous employer."
 		},
 		"leggTilKnapp": "Add payments or financial benefits",
+		"manglerFeilmelding": "You must add payments or financial benefits",
 		"modal": {
 			"heading": "payments or financial benefits from your previous employer",
 			"hvemMottar": {
@@ -98,6 +103,7 @@
 			"forklarendeTekst": "<strong>Your financial support from other EEA countries</strong><br/>You must add all financial support you have received over the last 36 months from other EEA countries, Switzerland or the United Kingdom."
 		},
 		"leggTilKnapp": "Add financial support from other EEA countries",
+		"manglerFeilmelding": "You must add financial support from other EEA countries",
 		"modal": {
 			"heading": "financial support from other EEA countries",
 			"hvilken": {
@@ -134,6 +140,8 @@
 		"dokumentasjonskravTittel": "Financial support from other EEA countries - {{støtteType}} ({{land}})"
 	},
 	"oppsummering": {
+		"ubesvart": "Not answered",
+		"tidligereArbeidsgiverNr": "Payments or financial benefits from your previous employer {{nr}}",
 		"norgeNr": "Financial support from Norway {{nr}}"
 	}
 }
