@@ -5,6 +5,7 @@ import { hentAlleSeksjoner } from "~/models/hent-alle-seksjoner.server";
 import { hentDokumentasjonskrav } from "~/models/hent-dokumentasjonskrav.server";
 import { sendSøknad } from "~/models/send-søknad.server";
 import { OppsummeringView } from "~/seksjon/oppsummering/OppsummeringView";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 
 type Oppsummering = {
   seksjoner: OppsummeringSeksjon[];
@@ -25,6 +26,11 @@ export async function loader({
   const alleSeksjonerResponse = await hentAlleSeksjoner(request, params.soknadId);
 
   if (alleSeksjonerResponse.ok) {
+    // Dokumentasjonskrav er ikke en del av registrering av papirsøknad.
+    if (erSaksbehandlermodus()) {
+      return { seksjoner: await alleSeksjonerResponse.json(), dokumentasjonskrav: [] };
+    }
+
     const alleDokumentasjonskravResponse = await hentDokumentasjonskrav(request, params.soknadId);
     return {
       seksjoner: await alleSeksjonerResponse.json(),
@@ -42,8 +48,10 @@ export async function action({ request, params }: ActionFunctionArgs) {
   const nesteSeksjonId = "kvittering";
 
   const response = await sendSøknad(request, params.soknadId);
+  // Statuskode for innsending i saksbehandler-API-et er ikke spesifisert, så alle 2xx godtas der.
+  const innsendt = erSaksbehandlermodus() ? response.ok : response.status === 200;
 
-  if (response.status === 200) {
+  if (innsendt) {
     return redirect(`/${params.soknadId}/${nesteSeksjonId}`);
   } else {
     return {

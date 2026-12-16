@@ -28,6 +28,7 @@ import { hentArbeidssøkerStatus } from "./models/hent-arbeidssøkerStatus.serve
 import { SoknadProvider } from "./seksjon/soknad.context";
 import { getEnv } from "./utils/env.utils";
 import { logger } from "./utils/logger.utils";
+import { erSaksbehandlermodus } from "./utils/modus.utils";
 
 import akselStyles from "@navikt/ds-css/dist/index.css?url";
 import i18n from "./i18n";
@@ -38,10 +39,22 @@ export const links: LinksFunction = () => [
   { rel: "stylesheet", href: indexStyles },
 ];
 
+const TOMME_DEKORATØR_FRAGMENTER = {
+  DECORATOR_HEAD_ASSETS: "",
+  DECORATOR_SCRIPTS: "",
+  DECORATOR_HEADER: "",
+  DECORATOR_FOOTER: "",
+};
+
 export async function loader({ request }: LoaderFunctionArgs) {
+  const saksbehandlermodus = erSaksbehandlermodus();
   const dekoratorLanguage = await getDekoratorLanguage(request);
-  const decoratorFragments = await getDekoratorHTML(dekoratorLanguage);
-  const arbeidssøkerStatus = await hentArbeidssøkerStatus(request);
+  // Saksbehandlerflaten er intern og rendres uten privatperson-dekoratøren.
+  // Arbeidssøkerstatus hentes for innlogget innbygger og er ikke relevant (og ikke tilgjengelig) for saksbehandler.
+  const decoratorFragments = saksbehandlermodus
+    ? TOMME_DEKORATØR_FRAGMENTER
+    : await getDekoratorHTML(dekoratorLanguage);
+  const arbeidssøkerStatus = saksbehandlermodus ? null : await hentArbeidssøkerStatus(request);
 
   if (!decoratorFragments) {
     logger.error("Kunne ikke hente dekoratør");
@@ -63,6 +76,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
       GENERELL_INNSENDING_URL: getEnv("GENERELL_INNSENDING_URL"),
       ARBEIDSSOKERREGISTRERING_URL: getEnv("ARBEIDSSOKERREGISTRERING_URL"),
       FARO_URL: getEnv("FARO_URL"),
+      APP_MODUS: getEnv("APP_MODUS"),
     },
     arbeidssøkerStatus,
   });

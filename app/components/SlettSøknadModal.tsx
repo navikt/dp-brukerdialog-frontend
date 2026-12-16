@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { getEnv } from "~/utils/env.utils";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 
 interface IProps {
   søknadId?: string;
@@ -79,6 +80,9 @@ export function SlettSøknadModal({ søknadId }: IProps) {
                 loading={laster}
                 onClick={() => {
                   setLaster(true);
+                  if (erSaksbehandlermodus()) {
+                    return navigate("/saksbehandler");
+                  }
                   window.location.href = `${getEnv("DP_MINE_DAGPENGER_URL")}`;
                 }}
               >

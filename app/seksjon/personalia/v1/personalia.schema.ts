@@ -72,3 +72,26 @@ export const personaliaSchema = z
         valider(spørsmål, svar, synlig, context);
       });
   });
+
+export function normaliserKontonummer(kontonummer: string) {
+  return kontonummer.replace(/[\s.]/g, "");
+}
+
+// Brukes kun i saksbehandlermodus når kontonummer mangler i kontoregisteret og saksbehandler
+// fyller det inn fra papirsøknaden. Kontonummer er valgfritt, men må være 11 siffer hvis det er fylt ut.
+export const personaliaMedRedigerbartKontonummerSchema = personaliaSchema.superRefine(
+  (data, context) => {
+    if (data.handling === "tilbakenavigering" || data.handling === "fortsettSenere") {
+      return;
+    }
+
+    const kontonummer = data[kontonummerFraKontoregister];
+    if (kontonummer && !/^\d{11}$/.test(normaliserKontonummer(kontonummer))) {
+      context.addIssue({
+        code: "custom",
+        path: [kontonummerFraKontoregister],
+        message: "Kontonummer må være 11 siffer",
+      });
+    }
+  }
+);

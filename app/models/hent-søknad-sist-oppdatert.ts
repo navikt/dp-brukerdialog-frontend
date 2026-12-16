@@ -1,8 +1,8 @@
 import { hentSoknadOrkestratorOboToken } from "~/utils/auth.utils.server";
-import { getEnv } from "~/utils/env.utils";
+import { lagOrkestratorUrl } from "~/utils/orkestrator-url.utils.server";
 
 export async function hentSøknadSistOppdatert(request: Request, soknadId: string) {
-  const url = `${getEnv("DP_SOKNAD_ORKESTRATOR_URL")}/soknad/${soknadId}/sistoppdatert`;
+  const url = lagOrkestratorUrl(`/soknad/${soknadId}/sistoppdatert`);
   const onBehalfOfToken = await hentSoknadOrkestratorOboToken(request);
 
   return await fetch(url, {

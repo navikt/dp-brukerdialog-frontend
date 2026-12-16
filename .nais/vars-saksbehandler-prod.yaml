@@ -1,0 +1,23 @@
+ingresses:
+  - https://dp-brukerdialog-saksbehandler.intern.nav.no/dagpenger/dialog/soknad
+  - https://dp-brukerdialog-saksbehandler.intern.nav.no/dagpenger/dialog/soknad.data
+# Appen har basename /dagpenger/dialog/soknad hardkodet i react-router.config.ts, derfor samme sti her.
+base_path: /dagpenger/dialog/soknad
+replicas:
+  min: 2
+  max: 2
+resources:
+  limits:
+    memory: 512Mi
+  requests:
+    cpu: 20m
+    memory: 192Mi
+app_env: prod
+unleash:
+  server_api_url: https://teamdagpenger-unleash-api.nav.cloud.nais.io/api
+dp_soknad_orkestrator_url: http://dp-soknad-orkestrator
+dp_mine_dagpenger_url: https://www.nav.no/arbeid/dagpenger/mine-dagpenger
+# TODO: Fyll inn objekt-ID-ene til Entra ID-gruppene for saksbehandlere (samme som dp-saksbehandling, prod).
+# Fant ikke gruppe-ID-ene i dette repoet. Deploy feiler/ingen får tilgang før dette er fylt ut.
+saksbehandler_grupper:
+  - TODO-SAKSBEHANDLERGRUPPE-ID-PROD

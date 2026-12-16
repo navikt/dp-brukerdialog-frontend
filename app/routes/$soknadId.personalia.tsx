@@ -30,7 +30,9 @@ import {
   poststedFraPdl,
 } from "~/seksjon/personalia/v1/personalia.komponenter";
 import { PersonaliaViewV1 } from "~/seksjon/personalia/v1/PersonaliaViewV1";
+import { normaliserKontonummer } from "~/seksjon/personalia/v1/personalia.schema";
 import { filtrerSeksjonsvar, normaliserFormData } from "~/utils/action.utils.server";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 import { Seksjonshandling, seksjonshandlingSchema } from "~/utils/Seksjonshandling";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 
@@ -75,7 +77,7 @@ export type PersonaliaSeksjon = {
 export async function loader({ params, request }: LoaderFunctionArgs): Promise<PersonaliaSeksjon> {
   invariant(params.soknadId, "Søknad ID er påkrevd");
 
-  const personaliaResponse = await hentPersonalia(request);
+  const personaliaResponse = await hentPersonalia(request, params.soknadId);
   const seksjonResponse = await hentSeksjon(request, params.soknadId, seksjonId);
 
   if (!personaliaResponse.ok) {
@@ -141,6 +143,8 @@ export async function action({ request, params }: ActionFunctionArgs) {
     };
   }
 
+  const kontonummer = formData.get(kontonummerFraKontoregister)?.toString();
+
   const putSøknadPersonaliaRequestBody: PutSøknadPersonaliaRequestBody = {
     fornavn: formData.get(fornavnFraPdl)?.toString() || "Ukjent fornavn",
     mellomnavn: formData.get(mellomnavnFraPdl)?.toString(),
@@ -153,7 +157,9 @@ export async function action({ request, params }: ActionFunctionArgs) {
     poststed: formData.get(poststedFraPdl)?.toString(),
     landkode: formData.get(landkodeFraPdl)?.toString(),
     land: formData.get(landFraPdl)?.toString(),
-    kontonummer: formData.get(kontonummerFraKontoregister)?.toString(),
+    // I saksbehandlermodus kan kontonummer være skrevet inn manuelt (med mellomrom/punktum).
+    kontonummer:
+      erSaksbehandlermodus() && kontonummer ? normaliserKontonummer(kontonummer) : kontonummer,
   };
 
   const lagreSøknadPersonaliaResponse = await lagreSøknadPersonalia(

@@ -151,6 +151,57 @@ describe("auth.utils.server", () => {
     });
   });
 
+  describe("saksbehandlermodus", () => {
+    function settSaksbehandlermodus() {
+      vi.mocked(getEnv).mockImplementation((key) => {
+        if (key === "IS_LOCALHOST") return "false";
+        if (key === "NAIS_CLUSTER_NAME") return "dev-gcp";
+        if (key === "APP_MODUS") return "saksbehandler";
+        return "";
+      });
+    }
+
+    it("skal hente Azure OBO token for søknad orkestrator", async () => {
+      settSaksbehandlermodus();
+      vi.mocked(oasis.getToken).mockReturnValue("saksbehandler-token");
+      vi.mocked(oasis.validateAzureToken).mockResolvedValue({ ok: true, payload: {} as any });
+      vi.mocked(oasis.requestAzureOboToken).mockResolvedValue({
+        ok: true,
+        token: "azure-obo-token",
+      });
+
+      const token = await hentSoknadOrkestratorOboToken(mockRequest);
+
+      expect(token).toBe("azure-obo-token");
+      expect(oasis.validateAzureToken).toHaveBeenCalledWith("saksbehandler-token");
+      expect(oasis.requestAzureOboToken).toHaveBeenCalledWith(
+        "saksbehandler-token",
+        "api://dev-gcp.teamdagpenger.dp-soknad-orkestrator/.default"
+      );
+      expect(oasis.requestOboToken).not.toHaveBeenCalled();
+    });
+
+    it("skal kaste 401 Response når Azure token validering feiler", async () => {
+      settSaksbehandlermodus();
+      vi.mocked(oasis.getToken).mockReturnValue("ugyldig-token");
+      vi.mocked(oasis.validateAzureToken).mockResolvedValue({
+        ok: false,
+        error: new Error("Invalid token"),
+        errorType: "JWTExpired" as any,
+      });
+
+      await expect(hentSoknadOrkestratorOboToken(mockRequest)).rejects.toThrow(Response);
+      expect(oasis.requestAzureOboToken).not.toHaveBeenCalled();
+    });
+
+    it("skal ikke forsøke TokenX for andre tjenester", async () => {
+      settSaksbehandlermodus();
+
+      await expect(hentMellomlagringOboToken(mockRequest)).rejects.toThrow(Response);
+      expect(oasis.requestOboToken).not.toHaveBeenCalled();
+    });
+  });
+
   describe("hentOnBehalfOfToken", () => {
     it("skal returnere OBO token ved vellykket validering", async () => {
       vi.mocked(oasis.getToken).mockReturnValue("user-token");
