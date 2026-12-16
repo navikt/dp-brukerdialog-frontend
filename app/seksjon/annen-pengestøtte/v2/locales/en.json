@@ -58,6 +58,7 @@
 		"leggTilKnapp": "Add your financial support from Norway",
 		"manglerFeilmelding": "You must add financial support from Norway",
 		"modal": {
+			"heading": "financial support from Norway",
 			"hvilken": {
 				"label": "What financial support that is not from Nav do you receive?",
 				"options": {
@@ -81,7 +82,8 @@
 				"fraDato": "From date",
 				"tilDato": "To date"
 			}
-		}
+		},
+		"dokumentasjonskravTittel": "Financial support from Norway - {{støtteType}}{{hvem}}"
 	},
 	"eøs": {
 		"heading": "Financial support from other EEA countries",
@@ -127,6 +129,10 @@
 				"fraDato": "From date",
 				"tilDato": "To date"
 			}
-		}
+		},
+		"dokumentasjonskravTittel": "Financial support from other EEA countries - {{støtteType}} ({{land}})"
+	},
+	"oppsummering": {
+		"norgeNr": "Financial support from Norway {{nr}}"
 	}
 }
