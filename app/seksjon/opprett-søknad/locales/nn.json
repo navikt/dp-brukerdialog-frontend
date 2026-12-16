@@ -24,7 +24,8 @@
 			"personvernLenkeTekst": "Les meir om korleis vi behandlar personopplysningar."
 		},
 		"automatiskSaksbehandling": {
-			"tittel": "Automatisk saksbehandling"
+			"tittel": "Automatisk saksbehandling",
+			"tekst": "Nokre søknadar blir behandla automatisk. Det betyr at du får svar på søknaden utan at ein saksbehandlar ser på saken din. Viss du er ueinig i svaret du får på søknaden, kan du klage."
 		}
 	},
 	"krav": {
