@@ -9,14 +9,22 @@ export type OpprettPapirsøknadBody = {
   ident: string;
   mottattDato: string; // YYYY-MM-DD
   journalpostId: string;
+  fagsakId: number; // Arena-sak, heltall > 0
 };
 
 export type Papirsøknad = {
   søknadId: string;
   ident: string;
-  mottattDato: string;
+  mottattDato: string; // YYYY-MM-DD
   journalpostId: string;
+  fagsakId: number;
   tilstand: string;
+};
+
+// Body ved 409 fra POST /saksbehandler/soknad (journalposten er allerede registrert).
+export type PapirsøknadKonflikt = {
+  soknadId: string;
+  melding: string;
 };
 
 function sjekkSaksbehandlermodus() {
@@ -44,6 +52,20 @@ export async function hentPapirsøknad(request: Request, søknadId: string) {
   const onBehalfOfToken = await hentSoknadOrkestratorOboToken(request);
 
   return await fetch(lagOrkestratorUrl(`/soknad/${søknadId}`), {
+    method: "GET",
+    headers: {
+      Accept: "application/json",
+      Authorization: `Bearer ${onBehalfOfToken}`,
+    },
+  });
+}
+
+// Saksbehandlerens egne påbegynte papirsøknader, nyeste først.
+export async function hentEgnePapirsøknader(request: Request) {
+  sjekkSaksbehandlermodus();
+  const onBehalfOfToken = await hentSoknadOrkestratorOboToken(request);
+
+  return await fetch(lagOrkestratorUrl("/soknad"), {
     method: "GET",
     headers: {
       Accept: "application/json",

@@ -2,24 +2,42 @@ import { ArrowRightIcon } from "@navikt/aksel-icons";
 import {
   Alert,
   BodyLong,
+  BodyShort,
   Button,
   DatePicker,
   Heading,
+  Link,
+  Table,
   TextField,
   useDatepicker,
   VStack,
 } from "@navikt/ds-react";
 import { useForm } from "@rvf/react-router";
-import { formatISO } from "date-fns";
-import { Form, redirect, useActionData, useNavigation } from "react-router";
-import { SøknadIkon } from "~/components/SøknadIkon";
-import { opprettPapirsøknad } from "~/models/saksbehandler-soknad.server";
+import { formatISO, parseISO } from "date-fns";
 import {
+  Form,
+  Link as RouterLink,
+  redirect,
+  useActionData,
+  useLoaderData,
+  useNavigation,
+} from "react-router";
+import { z } from "zod";
+import { SøknadIkon } from "~/components/SøknadIkon";
+import {
+  hentEgnePapirsøknader,
+  opprettPapirsøknad,
+  Papirsøknad,
+  PapirsøknadKonflikt,
+} from "~/models/saksbehandler-soknad.server";
+import {
+  fagsakId,
   ident,
   journalpostId,
   lagOpprettPapirsøknadSchema,
   mottattDato,
 } from "~/seksjon/opprett-søknad/opprett-papirsøknad.schema";
+import { formaterFødselsnummer, formaterNorskDatoMedTall } from "~/utils/formatering.utils";
 import { logger } from "~/utils/logger.utils";
 import { erSaksbehandlermodus } from "~/utils/modus.utils";
 import { validerSøknadId } from "~/utils/seksjon.utils";
@@ -37,12 +55,44 @@ function ikkeFunnet(): never {
   });
 }
 
-export function loader() {
+function lenkeTilSøknad(søknadId: string) {
+  return `/${søknadId}/${FØRSTE_SEKSJON_ID}`;
+}
+
+export async function loader({ request }: Route.LoaderArgs) {
   if (!erSaksbehandlermodus()) {
     ikkeFunnet();
   }
 
-  return null;
+  // Lista er et hjelpemiddel. Feiler oppslaget skal det fortsatt være mulig å registrere en ny søknad.
+  try {
+    const response = await hentEgnePapirsøknader(request);
+
+    if (!response.ok) {
+      logger.error(`Klarte ikke å hente påbegynte papirsøknader. Status: ${response.status}`);
+      return { påbegynteSøknader: null };
+    }
+
+    const søknader: Papirsøknad[] = await response.json();
+    return { påbegynteSøknader: søknader };
+  } catch (error) {
+    if (error instanceof Response) {
+      throw error;
+    }
+
+    logger.error("Klarte ikke å hente påbegynte papirsøknader");
+    return { påbegynteSøknader: null };
+  }
+}
+
+// Leser søknadId fra 409-svaret. Returnerer undefined hvis body mangler eller ikke har gyldig søknadId.
+async function hentEksisterendeSøknadId(response: Response) {
+  try {
+    const { soknadId }: Partial<PapirsøknadKonflikt> = await response.json();
+    return z.uuid().safeParse(soknadId).success ? soknadId : undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 export async function action({ request }: Route.ActionArgs) {
@@ -55,6 +105,7 @@ export async function action({ request }: Route.ActionArgs) {
     [ident]: formData.get(ident)?.toString() ?? "",
     [mottattDato]: formData.get(mottattDato)?.toString() ?? "",
     [journalpostId]: formData.get(journalpostId)?.toString() ?? "",
+    [fagsakId]: formData.get(fagsakId)?.toString() ?? "",
   });
 
   if (!validering.success) {
@@ -64,6 +115,12 @@ export async function action({ request }: Route.ActionArgs) {
   const response = await opprettPapirsøknad(request, validering.data);
 
   if (response.status === 409) {
+    const eksisterendeSøknadId = await hentEksisterendeSøknadId(response);
+
+    if (eksisterendeSøknadId) {
+      return { eksisterendeSøknadId };
+    }
+
     return {
       error:
         "Det er allerede registrert en søknad for denne journalposten. Kontroller journalpost-ID.",
@@ -79,10 +136,11 @@ export async function action({ request }: Route.ActionArgs) {
   const søknadId = (await response.text()).trim().replace(/^"|"$/g, "");
   validerSøknadId(søknadId);
 
-  return redirect(`/${søknadId}/${FØRSTE_SEKSJON_ID}`);
+  return redirect(lenkeTilSøknad(søknadId));
 }
 
 export default function SaksbehandlerStartside() {
+  const { påbegynteSøknader } = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
   const { state } = useNavigation();
 
@@ -94,6 +152,7 @@ export default function SaksbehandlerStartside() {
       [ident]: "",
       [mottattDato]: "",
       [journalpostId]: "",
+      [fagsakId]: "",
     },
   });
 
@@ -154,6 +213,29 @@ export default function SaksbehandlerStartside() {
                 error={form.error(journalpostId)}
               />
 
+              <TextField
+                {...form.getInputProps(fagsakId)}
+                label="Fagsak-ID"
+                description="Saksnummeret i Arena"
+                inputMode="numeric"
+                autoComplete="off"
+                htmlSize={20}
+                error={form.error(fagsakId)}
+              />
+
+              {actionData?.eksisterendeSøknadId && (
+                <Alert variant="warning" aria-live="polite">
+                  <VStack gap="space-8">
+                    <BodyShort>Denne journalposten er allerede registrert.</BodyShort>
+                    <BodyShort>
+                      <Link as={RouterLink} to={lenkeTilSøknad(actionData.eksisterendeSøknadId)}>
+                        Gå til den registrerte søknaden
+                      </Link>
+                    </BodyShort>
+                  </VStack>
+                </Alert>
+              )}
+
               {actionData?.error && (
                 <Alert variant="error" aria-live="polite">
                   {actionData.error}
@@ -172,8 +254,65 @@ export default function SaksbehandlerStartside() {
               </div>
             </VStack>
           </Form>
+
+          <PåbegynteSøknader søknader={påbegynteSøknader} />
         </VStack>
       </div>
     </main>
+  );
+}
+
+function PåbegynteSøknader({ søknader }: { søknader: Papirsøknad[] | null }) {
+  return (
+    <VStack gap="space-16" className="mt-32">
+      <Heading size="medium" level="2" id="pabegynte-soknader">
+        Dine påbegynte registreringer
+      </Heading>
+
+      {søknader === null && (
+        <Alert variant="warning">
+          Vi klarte ikke å hente dine påbegynte registreringer. Du kan fortsatt registrere en ny
+          papirsøknad.
+        </Alert>
+      )}
+
+      {søknader?.length === 0 && <BodyShort>Du har ingen påbegynte registreringer.</BodyShort>}
+
+      {søknader && søknader.length > 0 && (
+        <Table aria-labelledby="pabegynte-soknader">
+          <Table.Header>
+            <Table.Row>
+              <Table.HeaderCell scope="col">Fødselsnummer</Table.HeaderCell>
+              <Table.HeaderCell scope="col">Journalpost-ID</Table.HeaderCell>
+              <Table.HeaderCell scope="col">Mottatt dato</Table.HeaderCell>
+              <Table.HeaderCell scope="col">
+                <BodyShort as="span" visuallyHidden>
+                  Handling
+                </BodyShort>
+              </Table.HeaderCell>
+            </Table.Row>
+          </Table.Header>
+          <Table.Body>
+            {søknader.map((søknad) => (
+              <Table.Row key={søknad.søknadId}>
+                <Table.DataCell>{formaterFødselsnummer(søknad.ident)}</Table.DataCell>
+                <Table.DataCell>{søknad.journalpostId}</Table.DataCell>
+                <Table.DataCell>
+                  {formaterNorskDatoMedTall(parseISO(søknad.mottattDato))}
+                </Table.DataCell>
+                <Table.DataCell>
+                  <Link as={RouterLink} to={lenkeTilSøknad(søknad.søknadId)}>
+                    Fortsett
+                    <BodyShort as="span" visuallyHidden>
+                      {` registrering av journalpost ${søknad.journalpostId}`}
+                    </BodyShort>
+                  </Link>
+                </Table.DataCell>
+              </Table.Row>
+            ))}
+          </Table.Body>
+        </Table>
+      )}
+    </VStack>
   );
 }

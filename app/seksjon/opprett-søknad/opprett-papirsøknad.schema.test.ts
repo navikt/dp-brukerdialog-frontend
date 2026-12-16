@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  fagsakId,
   ident,
   journalpostId,
   lagOpprettPapirsøknadSchema,
@@ -13,6 +14,7 @@ const gyldig = {
   [ident]: "12345678901",
   [mottattDato]: "2026-12-01",
   [journalpostId]: "598116231",
+  [fagsakId]: "14523789",
 };
 
 function feilFor(data: Record<string, string>, felt: string) {
@@ -59,5 +61,28 @@ describe("opprett-papirsøknad.schema", () => {
   it("skal avvise manglende eller ikke-numerisk journalpost-ID", () => {
     expect(feilFor({ ...gyldig, [journalpostId]: "" }, journalpostId).length).toBeGreaterThan(0);
     expect(feilFor({ ...gyldig, [journalpostId]: "abc" }, journalpostId)).toHaveLength(1);
+  });
+
+  it("skal gjøre om fagsak-ID til heltall", () => {
+    const resultat = schema.safeParse({ ...gyldig, [fagsakId]: " 14523789 " });
+
+    expect(resultat.success).toBe(true);
+    expect(resultat.data?.[fagsakId]).toBe(14523789);
+  });
+
+  it("skal avvise manglende fagsak-ID", () => {
+    const feil = feilFor({ ...gyldig, [fagsakId]: "" }, fagsakId);
+
+    expect(feil[0]?.message).toBe("Du må fylle inn fagsak-ID");
+  });
+
+  it("skal avvise fagsak-ID som ikke er et positivt heltall", () => {
+    expect(feilFor({ ...gyldig, [fagsakId]: "abc" }, fagsakId)).toHaveLength(1);
+    expect(feilFor({ ...gyldig, [fagsakId]: "12.5" }, fagsakId)).toHaveLength(1);
+    expect(feilFor({ ...gyldig, [fagsakId]: "-3" }, fagsakId)).toHaveLength(1);
+    expect(feilFor({ ...gyldig, [fagsakId]: "0" }, fagsakId)[0]?.message).toBe(
+      "Fagsak-ID må være større enn 0"
+    );
+    expect(feilFor({ ...gyldig, [fagsakId]: "0000" }, fagsakId)).toHaveLength(1);
   });
 });

@@ -117,8 +117,9 @@ export async function loader({
       });
     }
 
-    const { ident, mottattDato, tilstand }: Papirsøknad = await papirsøknadResponse.json();
-    papirsøknad = { ident, mottattDato };
+    const { ident, mottattDato, fagsakId, tilstand }: Papirsøknad =
+      await papirsøknadResponse.json();
+    papirsøknad = { ident, mottattDato, fagsakId };
     søknadFullført = erFullført(tilstand);
   }
 

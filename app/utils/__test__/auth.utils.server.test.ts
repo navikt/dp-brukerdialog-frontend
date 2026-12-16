@@ -24,6 +24,9 @@ describe("auth.utils.server", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
+    // clearAllMocks fjerner ikke mockImplementation. Uten reset lekker f.eks. APP_MODUS=saksbehandler
+    // fra én test til neste, avhengig av rekkefølgen testene kjøres i.
+    vi.mocked(getEnv).mockReset();
   });
 
   describe("hentSoknadOrkestratorOboToken", () => {
