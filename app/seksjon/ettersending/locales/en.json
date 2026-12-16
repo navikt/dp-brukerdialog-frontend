@@ -1,12 +1,32 @@
 {
+	"side": {
+		"tittel": "Application for unemployment benefit: Additional documentation",
+		"overskrift": "Additional documentation",
+		"ettersendHeader": "Documents we need"
+	},
 	"innhold": {
+		"innsendingVellykket": "{{dokumentasjonskrav}} is sent.",
 		"andreDokumenter": "Other documents",
 		"andreDokumenterBeskrivelse": "You can submit other documents if you consider them relevant to your case. This is entirely optional.",
 		"sendAndreDokumenter": "I want to submit other documents"
 	},
+	"feil": {
+		"teknisk": "A technical error has occurred. We could not submit the documentation. Please try again.",
+		"manglerFil": "You must upload at least one file before the documentation can be submitted.",
+		"filerMedFeil": "You must fix the error above before the documentation can be submitted.",
+		"filerMedFeilFlertall": "You must fix the errors above before the documentation can be submitted."
+	},
+	"dokumenter": {
+		"dokumentasjonViHarMottattFraDeg": "Documentation we have received from you",
+		"skalIkkeSendes": "Documents you will not submit"
+	},
 	"opplasting": {
 		"lastOpp": "Upload document",
 		"beskrivelse": "The maximum file size is {{maks}} MB, and the allowed file types are {{typer}}.",
-		"eller": "or"
+		"eller": "or",
+		"lasterOpp": "Uploading..."
+	},
+	"navigasjon": {
+		"sendDokument": "Send document"
 	}
 }
