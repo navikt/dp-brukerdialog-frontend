@@ -20,7 +20,8 @@
 				"lånekassen": "Statens lånekasse for utdanning",
 				"pensjonskasser": "Offentlege pensjonskassar",
 				"skatteetaten": "Skatteetaten"
-			}
+			},
+			"personvernLenkeTekst": "Les meir om korleis vi behandlar personopplysningar."
 		}
 	},
 	"krav": {
