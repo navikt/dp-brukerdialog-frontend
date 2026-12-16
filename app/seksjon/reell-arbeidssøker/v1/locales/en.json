@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Genuine job seeker",
 		"overskrift": "Genuine job seeker"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",

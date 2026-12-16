@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Self-employment",
 		"overskrift": "Self-employment"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",

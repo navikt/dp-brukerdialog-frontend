@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Military service",
 		"overskrift": "Military service"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",

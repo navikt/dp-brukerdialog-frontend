@@ -1,1 +1,8 @@
-{}
+{
+	"nySoknad": {
+		"startNySoknadKnapp": "Start a new application"
+	},
+	"tekniskFeil": {
+		"melding": "There is a technical error"
+	}
+}

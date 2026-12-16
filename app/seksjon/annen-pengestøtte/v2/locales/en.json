@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Other financial support",
 		"overskrift": "Other financial support"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",

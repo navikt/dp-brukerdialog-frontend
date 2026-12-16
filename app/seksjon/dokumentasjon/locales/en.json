@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Documentation",
 		"overskrift": "Documentation"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"navigasjon": {
 		"forrigeSteg": "Previous step",
 		"tilOppsummering": "To summary"

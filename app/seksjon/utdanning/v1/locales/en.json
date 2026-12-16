@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Education/Training",
 		"overskrift": "Education/Training"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",

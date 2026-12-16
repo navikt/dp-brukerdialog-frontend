@@ -46,17 +46,17 @@
 	"footer": {
 		"fortsettSenereKnapp": "Continue later",
 		"lagretTittel": "We have saved your application",
-		"lagretMelding": "You can close this page and continue later. Your application will be automatically deleted if you do not do anything within 7 days.",
+		"lagretMelding": "You can close the page and continue later. If you do not do anything within 7 days, your application will be deleted automatically.",
 		"slettSøknadKnapp": "Delete application"
 	},
 	"slettSøknadModal": {
 		"feil": "Error deleting the application",
-		"bekreftelseTittel": "Are you sure you want to delete the application?",
-		"bekreftelseBeskrivelse": "All your answers will be deleted, and you will have to start again if you want to apply for unemployment benefit.",
+		"bekreftelseTittel": "Are you sure you want to delete your application?",
+		"bekreftelseBeskrivelse": "All your answers will be deleted, and you will have to start over if you want to apply for unemployment benefit.",
 		"slettKnapp": "Delete application",
-		"avbrytKnapp": "No, do not delete the application",
-		"slettetTittel": "Your application has been deleted",
-		"slettetBeskrivelse": "Your application and all your answers have been deleted.",
+		"avbrytKnapp": "No, do not delete my application",
+		"slettetTittel": "Your application is deleted",
+		"slettetBeskrivelse": "Your application and all your answers are deleted.",
 		"lukkKnapp": "Close",
 		"startNySøknadKnapp": "Start a new application"
 	}

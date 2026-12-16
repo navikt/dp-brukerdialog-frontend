@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Your situation",
 		"overskrift": "Your situation"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",
