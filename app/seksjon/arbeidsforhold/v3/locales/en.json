@@ -30,6 +30,13 @@
 	"oppsummering": {
 		"overskrift": "Employment"
 	},
+	"dokumentasjonskrav": {
+		"arbeidsavtale": "Employment contract - {{bedrift}}",
+		"oppsigelse": "Resignation/termination - {{bedrift}}",
+		"avskjedigelse": "Dismissal notice - {{bedrift}}",
+		"oppsigelseFraBostyrer": "Documentation from the administrator of the bankruptcy estate - {{bedrift}}",
+		"permitteringsvarsel": "Notice of temporary lay-off - {{bedrift}}"
+	},
 	"hvordanHarDuJobbet": {
 		"label": "Which of the following alternatives best describes your employment?",
 		"svar": {
@@ -153,6 +160,8 @@
 		"harDuFåttTilbudOmForlengelse": "Have you been offered to extend your contract or to continue in a different position with the same employer?"
 	},
 	"arbeidstidenErRedusert": {
+		"fraDatoDescription": "When did this work situation start?",
+		"tilDatoDescription": "When were your work hours reduced?",
 		"informasjonskort": "If your work hours are reduced by at least 50 percent, you can apply for unemployment benefit to compensate for your reduced work hours.",
 		"dokumentasjonskravindikator": "Documentation of reduced work hours",
 		"hvaErÅrsaken": "What was the reason for the reduction in your work hours?"
