@@ -3,5 +3,8 @@
 		"hilsen": "Hei, {{navn}}!",
 		"lenkeTekst": "Her kan du lese om du har rett til dagpengar. ",
 		"tekst": "Dagpengar er ei pengestøtte når du er arbeidsledig eller permittert. For å ha rett til dagpengar, må du fylle nokre krav."
+	},
+	"krav": {
+		"overskrift": "Dette må du vite"
 	}
 }
