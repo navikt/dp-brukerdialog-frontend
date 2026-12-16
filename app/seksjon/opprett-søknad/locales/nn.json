@@ -5,6 +5,9 @@
 		"tekst": "Dagpengar er ei pengestøtte når du er arbeidsledig eller permittert. For å ha rett til dagpengar, må du fylle nokre krav."
 	},
 	"krav": {
-		"overskrift": "Dette må du vite"
+		"overskrift": "Dette må du vite",
+		"liste": {
+			"dagpengerFraSøknadsdato": "Du kan tidlegast få dagpengar frå den dagen du sender inn søknaden om dagpengar, og du er registrert som arbeidssøkar"
+		}
 	}
 }
