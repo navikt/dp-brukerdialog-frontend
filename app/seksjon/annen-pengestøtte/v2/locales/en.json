@@ -87,7 +87,8 @@
 			"periode": {
 				"periodeLabel": "For what period have you received the financial support?",
 				"fraDato": "From date",
-				"tilDato": "To date"
+				"tilDato": "To date",
+				"tilDatoDescription": "If you do not know how long you will receive the financial support, leave this date empty."
 			}
 		},
 		"dokumentasjonskravTittel": "Financial support from Norway - {{støtteType}}{{hvem}}"
