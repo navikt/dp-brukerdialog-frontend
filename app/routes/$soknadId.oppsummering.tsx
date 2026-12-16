@@ -48,8 +48,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
   const nesteSeksjonId = "kvittering";
 
   const response = await sendSøknad(request, params.soknadId);
-  // Statuskode for innsending i saksbehandler-API-et er ikke spesifisert, så alle 2xx godtas der.
-  const innsendt = erSaksbehandlermodus() ? response.ok : response.status === 200;
+  const innsendt = response.status === 200;
 
   if (innsendt) {
     return redirect(`/${params.soknadId}/${nesteSeksjonId}`);
