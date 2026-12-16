@@ -4,6 +4,9 @@
 		"lenkeTekst": "Her kan du lese om du har rett til dagpengar. ",
 		"tekst": "Dagpengar er ei pengestøtte når du er arbeidsledig eller permittert. For å ha rett til dagpengar, må du fylle nokre krav."
 	},
+	"riktigeOpplysninger": {
+		"overskrift": "Vi treng riktige opplysningar for å vurdere om du har rett til dagpengar"
+	},
 	"lesMer": {
 		"lagreUnderveis": {
 			"tekst": "Viss du blir avbrutt medan du fyller ut søknaden, kan du fortsette seinare. Vi lagrar den påbegynte søknaden i 7 dagar.",
