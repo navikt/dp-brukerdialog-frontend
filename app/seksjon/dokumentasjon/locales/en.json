@@ -65,7 +65,8 @@
 			"punkt1": "what date you started your job",
 			"punkt2": "your employment percentage or your agreed working hours",
 			"punkt3": "agreed end date",
-			"punkt4": "what date the employment ends, if you have a temporary employment contract"
+			"punkt4": "what date the employment ends, if you have a temporary employment contract",
+			"lenke": "Confirmation of reason for termination or reduced working hours (04-08.03)"
 		},
 		"sagtOpp": {
 			"beskrivelse": "You have said that you were terminated.",
