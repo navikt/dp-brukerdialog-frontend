@@ -13,7 +13,10 @@
 			"tittel": "Informasjonen vi hentar og deler om deg"
 		},
 		"slikBehandlerViPersonopplysningeneDine": {
-			"delerMed": "Vi deler informasjon om dagpengar med"
+			"delerMed": "Vi deler informasjon om dagpengar med",
+			"deler": {
+				"skatteetaten": "Skatteetaten"
+			}
 		}
 	},
 	"krav": {
