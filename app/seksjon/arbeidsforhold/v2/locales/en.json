@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Employment",
 		"overskrift": "Employment"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",
@@ -13,16 +16,20 @@
 	},
 	"navigasjon": {
 		"leggTilArbeidsforhold": "Add work situation",
+		"manglerArbeidsforhold": "You must add a work situation",
 		"endreSvar": "Edit",
 		"fjern": "Delete",
 		"lagreOgLukk": "Save and close"
 	},
 	"modal": {
-		"leggTil": "Add work situation"
+		"leggTil": "Add work situation",
+		"rediger": "Edit work situation"
 	},
 	"detaljer": {
 		"varteFra": "The work situation lasted from {{dato}}",
-		"til": " to {{dato}}"
+		"til": " to {{dato}}",
+		"startet": "The work situation started {{dato}}",
+		"permittertFra": "{{prosent}}% temporarily laid off from {{dato}}"
 	},
 	"oppsummering": {
 		"overskrift": "Employment"
@@ -32,7 +39,8 @@
 		"oppsigelse": "Resignation/termination - {{bedrift}}",
 		"avskjedigelse": "Dismissal notice - {{bedrift}}",
 		"oppsigelseFraBostyrer": "Documentation from the administrator of the bankruptcy estate - {{bedrift}}",
-		"permitteringsvarsel": "Notice of temporary lay-off - {{bedrift}}"
+		"permitteringsvarsel": "Notice of temporary lay-off - {{bedrift}}",
+		"rotasjonsordning": "Documentation of the work rotation system - {{bedrift}}"
 	},
 	"hvordanHarDuJobbet": {
 		"label": "Which of the following alternatives best describes your employment?",

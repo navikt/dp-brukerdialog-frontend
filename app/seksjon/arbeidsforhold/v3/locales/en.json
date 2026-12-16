@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Employment",
 		"overskrift": "Employment"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",
@@ -21,21 +24,26 @@
 	},
 	"modal": {
 		"leggTil": "Add work situation",
+		"rediger": "Edit work situation",
 		"lagreOgLukk": "Save and close"
 	},
 	"detaljer": {
 		"varteFra": "The work situation lasted from {{dato}}",
-		"til": " to {{dato}}"
+		"til": " to {{dato}}",
+		"startet": "The work situation started {{dato}}",
+		"permittertFra": "{{prosent}}% temporarily laid off from {{dato}}"
 	},
 	"oppsummering": {
 		"overskrift": "Employment"
 	},
 	"dokumentasjonskrav": {
 		"arbeidsavtale": "Employment contract - {{bedrift}}",
+		"arbeidsavtaleAnnetEØSLand": "Income and work hours from another EEA country - {{land}}",
 		"oppsigelse": "Resignation/termination - {{bedrift}}",
 		"avskjedigelse": "Dismissal notice - {{bedrift}}",
 		"oppsigelseFraBostyrer": "Documentation from the administrator of the bankruptcy estate - {{bedrift}}",
-		"permitteringsvarsel": "Notice of temporary lay-off - {{bedrift}}"
+		"permitteringsvarsel": "Notice of temporary lay-off - {{bedrift}}",
+		"rotasjonsordning": "Documentation of the work rotation system - {{bedrift}}"
 	},
 	"hvordanHarDuJobbet": {
 		"label": "Which of the following alternatives best describes your employment?",
@@ -57,7 +65,7 @@
 	},
 	"harDuJobbetIEøsLesMer": {
 		"label": "The reason we ask about this",
-		"description": "If you have worked in another EEA country, Switzerland or the United Kingdom, you may be entitled to have the income you earned there taken into account when assessing your entitlement to unemployment benefit in Norway."
+		"description": "If you have worked in another EEA country, Switzerland or Great Britain, you may be entitled to transfer the income you have had in that country. This way, your income abroad will be included in the consideration of your entitlement to unemployment benefit in Norway."
 	},
 	"harIkkeJobbetDeSiste36MånedeneInformasjonskort": {
 		"label": "Your application may be rejected",
