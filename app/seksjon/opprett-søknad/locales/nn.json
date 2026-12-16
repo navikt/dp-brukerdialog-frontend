@@ -1,5 +1,6 @@
 {
 	"personalia": {
-		"hilsen": "Hei, {{navn}}!"
+		"hilsen": "Hei, {{navn}}!",
+		"tekst": "Dagpengar er ei pengestøtte når du er arbeidsledig eller permittert. For å ha rett til dagpengar, må du fylle nokre krav. Her kan du lese om du har rett til dagpengar."
 	}
 }
