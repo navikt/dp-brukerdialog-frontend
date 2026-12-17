@@ -40,7 +40,15 @@ export function BarnetilleggOppsummeringV1({
     (s) => s.id === forsørgerDuBarnSomIkkeVisesHer
   )!;
 
-  const alleBarna = barnetilleggSvar.barnFraPdl?.concat(barnetilleggSvar.barnLagtManuelt ?? []);
+  // barnFraPdl lagres som null når PDL ikke har barn. Manuelt lagte barn skal vises uansett.
+  // Manuelt lagte barn legges bare til når søker forsørger barnet, så svaret er alltid ja.
+  const alleBarna = [
+    ...(barnetilleggSvar.barnFraPdl ?? []).map((barn) => ({
+      barn,
+      forsørger: barn[forsørgerDuBarnet] === "ja",
+    })),
+    ...(barnetilleggSvar.barnLagtManuelt ?? []).map((barn) => ({ barn, forsørger: true })),
+  ];
 
   function finnBarnFraPdlLabelNavn(id: string) {
     return barnFraPdlSpørsmål.find((spørsmål) => spørsmål.id === id)?.label;
@@ -62,7 +70,7 @@ export function BarnetilleggOppsummeringV1({
             />
           </FormSummary.Answer>
         }
-        {alleBarna?.map((barn, index) => {
+        {alleBarna.map(({ barn, forsørger }, index) => {
           return (
             <FormSummary.Answer key={index}>
               <FormSummary.Label>{t("oppsummering.barn", { nummer: index + 1 })}</FormSummary.Label>
@@ -92,15 +100,7 @@ export function BarnetilleggOppsummeringV1({
                     <FormSummary.Label>
                       {finnBarnFraPdlLabelNavn("forsørgerDuBarnet")}
                     </FormSummary.Label>
-                    <FormSummary.Value>
-                      {barnetilleggSvar.barnLagtManuelt?.find(
-                        (b) => b.fødselsdato === barn[fødselsdato]
-                      )
-                        ? "Ja"
-                        : barn[forsørgerDuBarnet] === "ja"
-                          ? "Ja"
-                          : "Nei"}
-                    </FormSummary.Value>
+                    <FormSummary.Value>{forsørger ? "Ja" : "Nei"}</FormSummary.Value>
                   </FormSummary.Answer>
                 </FormSummary.Answers>
               </FormSummary.Value>
