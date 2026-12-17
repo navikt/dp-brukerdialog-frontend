@@ -9,7 +9,7 @@ export type OpprettPapirsøknadBody = {
   ident: string;
   mottattDato: string; // YYYY-MM-DD
   journalpostId: string;
-  fagsakId: number; // Arena-sak, heltall > 0
+  fagsakId: string; // Saksnummer fra Arena (heltall > 0) eller sak-ID fra dp-sak (UUID)
 };
 
 export type Papirsøknad = {
@@ -17,7 +17,7 @@ export type Papirsøknad = {
   ident: string;
   mottattDato: string; // YYYY-MM-DD
   journalpostId: string;
-  fagsakId: number;
+  fagsakId: string;
   tilstand: string;
 };
 

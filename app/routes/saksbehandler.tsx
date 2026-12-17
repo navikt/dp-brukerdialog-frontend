@@ -216,10 +216,9 @@ export default function SaksbehandlerStartside() {
               <TextField
                 {...form.getInputProps(fagsakId)}
                 label="Fagsak-ID"
-                description="Saksnummeret i Arena"
-                inputMode="numeric"
+                description="Saksnummeret fra Arena eller sak-ID fra dp-sak, slik det står på journalposten"
                 autoComplete="off"
-                htmlSize={20}
+                htmlSize={40}
                 error={form.error(fagsakId)}
               />
 

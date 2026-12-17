@@ -63,26 +63,52 @@ describe("opprett-papirsøknad.schema", () => {
     expect(feilFor({ ...gyldig, [journalpostId]: "abc" }, journalpostId)).toHaveLength(1);
   });
 
-  it("skal gjøre om fagsak-ID til heltall", () => {
+  it("skal beholde fagsak-ID fra Arena som tekst uten mellomrom", () => {
     const resultat = schema.safeParse({ ...gyldig, [fagsakId]: " 14523789 " });
 
     expect(resultat.success).toBe(true);
-    expect(resultat.data?.[fagsakId]).toBe(14523789);
+    expect(resultat.data?.[fagsakId]).toBe("14523789");
+  });
+
+  it("skal godta største gyldige fagsak-ID fra Arena", () => {
+    const resultat = schema.safeParse({ ...gyldig, [fagsakId]: "2147483647" });
+
+    expect(resultat.success).toBe(true);
+    expect(resultat.data?.[fagsakId]).toBe("2147483647");
+  });
+
+  it("skal godta sak-ID fra dp-sak og gjøre den om til små bokstaver", () => {
+    const resultat = schema.safeParse({
+      ...gyldig,
+      [fagsakId]: " 0196A1B2-C3D4-7E5F-8A9B-0C1D2E3F4A5B ",
+    });
+
+    expect(resultat.success).toBe(true);
+    expect(resultat.data?.[fagsakId]).toBe("0196a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b");
   });
 
   it("skal avvise manglende fagsak-ID", () => {
     const feil = feilFor({ ...gyldig, [fagsakId]: "" }, fagsakId);
 
+    expect(feil).toHaveLength(1);
     expect(feil[0]?.message).toBe("Du må fylle inn fagsak-ID");
   });
 
-  it("skal avvise fagsak-ID som ikke er et positivt heltall", () => {
-    expect(feilFor({ ...gyldig, [fagsakId]: "abc" }, fagsakId)).toHaveLength(1);
-    expect(feilFor({ ...gyldig, [fagsakId]: "12.5" }, fagsakId)).toHaveLength(1);
-    expect(feilFor({ ...gyldig, [fagsakId]: "-3" }, fagsakId)).toHaveLength(1);
-    expect(feilFor({ ...gyldig, [fagsakId]: "0" }, fagsakId)[0]?.message).toBe(
-      "Fagsak-ID må være større enn 0"
-    );
-    expect(feilFor({ ...gyldig, [fagsakId]: "0000" }, fagsakId)).toHaveLength(1);
+  it("skal avvise fagsak-ID som verken er saksnummer fra Arena eller sak-ID fra dp-sak", () => {
+    const formatfeil = "Fagsak-ID må være et saksnummer fra Arena eller en sak-ID fra dp-sak";
+
+    for (const verdi of ["abc", "12.5", "-3", "0", "0000", "0196a1b2-c3d4-7e5f-8a9b"]) {
+      const feil = feilFor({ ...gyldig, [fagsakId]: verdi }, fagsakId);
+
+      expect(feil).toHaveLength(1);
+      expect(feil[0]?.message).toBe(formatfeil);
+    }
+  });
+
+  it("skal avvise fagsak-ID fra Arena som er større enn backend godtar", () => {
+    const feil = feilFor({ ...gyldig, [fagsakId]: "2147483648" }, fagsakId);
+
+    expect(feil).toHaveLength(1);
+    expect(feil[0]?.message).toBe("Fagsak-ID er for lang");
   });
 });

@@ -5,7 +5,7 @@ import { formaterFødselsnummer, formaterNorskDatoMedTall } from "~/utils/format
 export type PapirsøknadBannerInfo = {
   ident: string;
   mottattDato: string;
-  fagsakId: number;
+  fagsakId: string;
 };
 
 // Vises øverst i søknaden i saksbehandlermodus, slik at det er tydelig hvem søknaden registreres for.
