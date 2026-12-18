@@ -63,6 +63,7 @@
 			"forklarendeTekst": "<strong>Your financial supports from Norway</strong><br />You must add all financial support you receive that are not from Nav."
 		},
 		"leggTilKnapp": "Add your financial support from Norway",
+		"manglerFeilmelding": "You must add financial support from Norway",
 		"modal": {
 			"heading": "financial support from Norway",
 			"hvilken": {
