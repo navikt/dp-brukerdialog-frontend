@@ -29,6 +29,7 @@
 		"varteFra": "The work situation lasted from {{dato}}",
 		"til": " to {{dato}}",
 		"startet": "The work situation started {{dato}}",
+		"arbeidstidenBleRedusert": "Your work hours were reduced {{dato}}",
 		"permittertFra": "{{prosent}}% temporarily laid off from {{dato}}"
 	},
 	"oppsummering": {
@@ -201,11 +202,30 @@
 			"description": "If you get unemployment benefit for a period that you later get paid a salary for, you have gotten unemployment benefit that you are not actually entitled to. For you to avoid paying back the overpaid amount to Nav, we will instead withdraw the overpaid amount directly from the bankruptcy estate."
 		},
 		"godtarDuTrekkFraKonkursboetLesMer": {
-			"label": "Read about why we will deduct money"
+			"label": "Read about why we will withdraw money"
 		},
 		"godtarDuTrekkFraKonkursboetInformasjonskort": {
 			"label": "You may have to pay back",
 			"description": "If you do not accept that Nav withdraw money directly from the bankruptcy estate, you may get a claim to pay back the overpaid amount."
+		},
+		"harDuSøktOmLønnsgarantimidler": {
+			"label": "Have you applied for wage guarantee funds?",
+			"svar": {
+				"neiMenSkalSøke": "No, but I will apply for wage guarantee funds"
+			}
+		},
+		"harDuSøktOmLønnsgarantimidlerInformasjonskort": {
+			"label": "Your application may be rejected",
+			"description": "If you do not apply for wage guarantee funds, you are not entitled to advance payment, and your application for an advance on wage guarantee funds will be rejected."
+		},
+		"dekkerLønnsgarantiordningenKravet": {
+			"label": "Do the wage guarantee funds cover your salary claim?"
+		},
+		"harDuFåttUtbetaltLønn": {
+			"label": "Have you received a salary for any days following your employer’s bankruptcy or the company’s forced liquidation?"
+		},
+		"sisteDagMedLønn": {
+			"label": "Choose the last day you were paid a salary"
 		}
 	},
 	"permittert": {
