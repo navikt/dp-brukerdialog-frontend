@@ -32,7 +32,8 @@
 		"til": " to {{dato}}",
 		"startet": "The work situation started {{dato}}",
 		"arbeidstidenBleRedusert": "Your work hours were reduced {{dato}}",
-		"permittertFra": "{{prosent}}% temporarily laid off from {{dato}}"
+		"permittertFra": "{{prosent}}% temporarily laid off from {{dato}}",
+		"permittertTil": "to {{dato}}"
 	},
 	"oppsummering": {
 		"overskrift": "Employment",

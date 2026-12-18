@@ -30,7 +30,8 @@
 		"til": " to {{dato}}",
 		"startet": "The work situation started {{dato}}",
 		"arbeidstidenBleRedusert": "Your work hours were reduced {{dato}}",
-		"permittertFra": "{{prosent}}% temporarily laid off from {{dato}}"
+		"permittertFra": "{{prosent}}% temporarily laid off from {{dato}}",
+		"permittertTil": "to {{dato}}"
 	},
 	"oppsummering": {
 		"overskrift": "Employment",
@@ -68,6 +69,7 @@
 		"description": "If you have worked in another EEA country, Switzerland or Great Britain, you may have the right to transfer periods of work you have had there. Those work periods will then be included in the assessment of your entitlement to unemployment benefit in Norway."
 	},
 	"harIkkeJobbetDeSiste36MånedeneInformasjonskort": {
+		"label": "Your application may be rejected",
 		"description": "<p>If you have not worked, in principle you do not have the right to receive unemployment benefit. You must therefore expect your application to be rejected.</p><p>The exception is if you have served compulsory military service for a minimum of three of the last 12 months. You can provide documentation that you have served compulsory military service later in the application.</p>"
 	},
 	"dineArbeidsforhold": {
