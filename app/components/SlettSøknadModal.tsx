@@ -19,6 +19,7 @@ const saksbehandlerTekster = {
   avbrytKnapp: "Nei, ikke slett registreringen",
   slettetTittel: "Registreringen er slettet",
   slettetBeskrivelse: "Alt som var registrert for denne papirsøknaden, er slettet.",
+  startNySøknadKnapp: "Registrer ny papirsøknad",
 };
 
 export function SlettSøknadModal({ søknadId }: IProps) {
@@ -36,6 +37,7 @@ export function SlettSøknadModal({ søknadId }: IProps) {
         avbrytKnapp: t("slettSøknadModal.avbrytKnapp"),
         slettetTittel: t("slettSøknadModal.slettetTittel"),
         slettetBeskrivelse: t("slettSøknadModal.slettetBeskrivelse"),
+        startNySøknadKnapp: t("slettSøknadModal.startNySøknadKnapp"),
       };
 
   async function slettSøknad() {
@@ -108,10 +110,10 @@ export function SlettSøknadModal({ søknadId }: IProps) {
                 variant="tertiary"
                 onClick={() => {
                   slettetSøknadBekreftelseModal.current?.close();
-                  return navigate("/arbeidssoker");
+                  return navigate(erSaksbehandlermodus() ? "/saksbehandler" : "/arbeidssoker");
                 }}
               >
-                {t("slettSøknadModal.startNySøknadKnapp")}
+                {tekster.startNySøknadKnapp}
               </Button>
             </HStack>
           </VStack>
