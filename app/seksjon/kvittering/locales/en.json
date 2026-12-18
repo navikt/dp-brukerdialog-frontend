@@ -24,6 +24,7 @@
 		},
 		"feil": {
 			"beskrivelse": "To be entitled to unemployment benefit, you must be registered as a genuine job seeker. We tried checking automatically if you are registered, but unfortunately, we could not do it.",
+			"lenke": "If you are unsure if you are registered as a job seeker, you need to",
 			"lenkeTekst": "register as a job seeker"
 		}
 	},
