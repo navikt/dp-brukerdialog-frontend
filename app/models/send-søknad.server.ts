@@ -1,8 +1,8 @@
 import { hentSoknadOrkestratorOboToken } from "~/utils/auth.utils.server";
-import { getEnv } from "~/utils/env.utils";
+import { lagOrkestratorUrl } from "~/utils/orkestrator-url.utils.server";
 
 export async function sendSøknad(request: Request, søknadId: string) {
-  const url = `${getEnv("DP_SOKNAD_ORKESTRATOR_URL")}/soknad/${søknadId}`;
+  const url = lagOrkestratorUrl(`/soknad/${søknadId}`);
   const onBehalfOfToken = await hentSoknadOrkestratorOboToken(request);
 
   // Bør det sjekkes her om alle seksjoner faktisk er ferdige utfylt så ingen kan sende inn før de er ferdige?

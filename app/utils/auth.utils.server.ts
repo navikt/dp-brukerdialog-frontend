@@ -1,6 +1,14 @@
-import { expiresIn, getToken, requestOboToken, validateToken } from "@navikt/oasis";
+import {
+  expiresIn,
+  getToken,
+  requestAzureOboToken,
+  requestOboToken,
+  validateAzureToken,
+  validateToken,
+} from "@navikt/oasis";
 import { getEnv, IEnv } from "./env.utils";
 import { logger } from "./logger.utils";
+import { erSaksbehandlermodus } from "./modus.utils";
 
 function håndterLocalhostToken(tokenName: keyof IEnv) {
   const token = getEnv(tokenName);
@@ -31,6 +39,11 @@ export async function hentSoknadOrkestratorOboToken(request: Request) {
     return håndterLocalhostToken("DP_SOKNAD_ORKESTRATOR_TOKEN");
   }
 
+  if (erSaksbehandlermodus()) {
+    const azureAudience = `api://${getEnv("NAIS_CLUSTER_NAME")}.teamdagpenger.dp-soknad-orkestrator/.default`;
+    return await hentAzureOnBehalfOfToken(request, azureAudience);
+  }
+
   const audience = `${getEnv("NAIS_CLUSTER_NAME")}:teamdagpenger:dp-soknad-orkestrator`;
   return await hentOnBehalfOfToken(request, audience);
 }
@@ -54,6 +67,12 @@ export async function hentArbeidssøkerregisteretOboToken(request: Request) {
 }
 
 export async function hentOnBehalfOfToken(request: Request, audience: string): Promise<string> {
+  if (erSaksbehandlermodus()) {
+    // Saksbehandlerappen har ikke TokenX. Feil tydelig i stedet for å forsøke en veksling som ikke kan lykkes.
+    logger.error(`TokenX er ikke tilgjengelig i saksbehandlermodus (audience: ${audience})`);
+    throw new Response("Tjenesten er ikke tilgjengelig i saksbehandlermodus", { status: 500 });
+  }
+
   const token = getToken(request);
   if (!token) {
     logger.error("Mangler token");
@@ -69,6 +88,32 @@ export async function hentOnBehalfOfToken(request: Request, audience: string): P
   const onBehalfOfToken = await requestOboToken(token, audience);
   if (!onBehalfOfToken.ok) {
     logger.error(`Klarte ikke å hente OBO token: ${onBehalfOfToken.error}`);
+    throw new Response("Klarte ikke å hente OBO token", { status: 500 });
+  }
+
+  return onBehalfOfToken.token;
+}
+
+// Brukes kun i saksbehandlermodus: saksbehandlerens Entra ID-token veksles til et Azure OBO-token.
+export async function hentAzureOnBehalfOfToken(
+  request: Request,
+  audience: string
+): Promise<string> {
+  const token = getToken(request);
+  if (!token) {
+    logger.error("Mangler token");
+    throw new Response("Uautorisert", { status: 401 });
+  }
+
+  const validation = await validateAzureToken(token);
+  if (!validation.ok) {
+    logger.error(`Uautorisert: ${validation.error}`);
+    throw new Response("Uautorisert", { status: 401 });
+  }
+
+  const onBehalfOfToken = await requestAzureOboToken(token, audience);
+  if (!onBehalfOfToken.ok) {
+    logger.error(`Klarte ikke å hente Azure OBO token: ${onBehalfOfToken.error}`);
     throw new Response("Klarte ikke å hente OBO token", { status: 500 });
   }
 

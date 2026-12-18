@@ -2,8 +2,11 @@ import { ActionFunctionArgs } from "react-router";
 import invariant from "tiny-invariant";
 import { hentMellomlagringOboToken } from "~/utils/auth.utils.server";
 import { getEnv } from "~/utils/env.utils";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 
 export async function action({ params, request }: ActionFunctionArgs) {
+  if (erSaksbehandlermodus()) throw new Response("Ikke funnet", { status: 404 });
+
   invariant(params.dokumentkravId, "Dokumentkrav ID er påkrevd");
 
   const formData = await request.formData();

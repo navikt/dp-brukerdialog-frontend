@@ -1,4 +1,5 @@
-import { LoaderFunctionArgs } from "react-router";
+import { Alert, Button, VStack } from "@navikt/ds-react";
+import { Link, LoaderFunctionArgs } from "react-router";
 import invariant from "tiny-invariant";
 import { hentAlleSeksjoner } from "~/models/hent-alle-seksjoner.server";
 import { hentDokumentasjonskrav } from "~/models/hent-dokumentasjonskrav.server";
@@ -8,15 +9,21 @@ import {
   ArbeidssøkerStatus,
   hentArbeidssøkerStatus,
 } from "~/models/hent-arbeidssøkerStatus.server";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 
 export type KvitteringSeksjon = {
   seksjoner: [] | null;
   dokumentasjonskrav: Dokumentasjonskrav[] | null;
-  arbeidssøkerStatus: ArbeidssøkerStatus;
+  arbeidssøkerStatus: ArbeidssøkerStatus | null;
 };
 
 export async function loader({ request, params }: LoaderFunctionArgs<KvitteringSeksjon>) {
   invariant(params.soknadId, "Søknad ID er påkrevd");
+
+  // Saksbehandler får en enkel bekreftelse i stedet for innbyggerkvitteringen.
+  if (erSaksbehandlermodus()) {
+    return { seksjoner: null, dokumentasjonskrav: null, arbeidssøkerStatus: null };
+  }
 
   const alleSeksjonerResponse = await hentAlleSeksjoner(request, params.soknadId);
   const arbeidssøkerStatus = await hentArbeidssøkerStatus(request);
@@ -52,5 +59,25 @@ export async function loader({ request, params }: LoaderFunctionArgs<KvitteringS
 }
 
 export default function KvitteringSide() {
+  if (erSaksbehandlermodus()) {
+    return <SaksbehandlerKvittering />;
+  }
+
   return <KvitteringView />;
+}
+
+function SaksbehandlerKvittering() {
+  return (
+    <div className="innhold">
+      <title>Søknaden er registrert</title>
+      <VStack gap="space-24">
+        <Alert variant="success">Søknaden er registrert og sendt til saksbehandling</Alert>
+        <div>
+          <Button as={Link} to="/saksbehandler" variant="secondary">
+            Registrer en ny papirsøknad
+          </Button>
+        </div>
+      </VStack>
+    </div>
+  );
 }

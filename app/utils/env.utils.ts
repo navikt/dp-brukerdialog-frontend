@@ -23,6 +23,7 @@ export type IEnv = {
   FARO_URL: string;
   UNLEASH_SERVER_API_URL: string;
   UNLEASH_SERVER_API_TOKEN: string;
+  APP_MODUS: string;
 };
 
 export function getEnv(value: keyof IEnv) {

@@ -6,6 +6,7 @@ import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types"
 import { DokumentasjonskravProvider } from "~/seksjon/dokumentasjon/v1/dokumentasjonskrav.context";
 import { DokumentasjonViewV1 } from "~/seksjon/dokumentasjon/v1/DokumentasjonViewV1";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 
 export type DokumentasjonskravSeksjon = {
   seksjon: {
@@ -23,6 +24,11 @@ export async function loader({
 }: LoaderFunctionArgs): Promise<DokumentasjonskravSeksjon | Response> {
   invariant(params.soknadId, "Søknad ID er påkrevd");
   invariant(nesteSeksjonId, `Mangler neste seksjon for ${seksjonId}`);
+
+  // Dokumentasjonskrav håndteres ikke ved registrering av papirsøknad. Hopp over seksjonen.
+  if (erSaksbehandlermodus()) {
+    return redirect(`/${params.soknadId}/${nesteSeksjonId}`);
+  }
 
   const dokumentasjonskravResponse = await hentDokumentasjonskrav(request, params.soknadId);
   const seksjonResponse = await hentSeksjon(request, params.soknadId, seksjonId);

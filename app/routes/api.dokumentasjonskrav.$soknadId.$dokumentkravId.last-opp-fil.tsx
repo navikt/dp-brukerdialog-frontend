@@ -4,10 +4,13 @@ import { v4 as uuidV4 } from "uuid";
 import { hentMellomlagringOboToken } from "~/utils/auth.utils.server";
 import { MAX_FIL_STØRRELSE } from "~/utils/dokument.utils";
 import { getEnv } from "~/utils/env.utils";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 
 const MULTIPART_OVERHEAD = 10_240; // 10 KB buffer for boundary og part-headers
 
 export async function action({ params, request }: ActionFunctionArgs) {
+  if (erSaksbehandlermodus()) throw new Response("Ikke funnet", { status: 404 });
+
   invariant(params.soknadId, "Søknad ID er påkrevd");
   invariant(params.dokumentkravId, "Dokumentkrav ID er påkrevd");
 
