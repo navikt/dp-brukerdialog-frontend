@@ -66,8 +66,12 @@
 	},
 	"vilkår": {
 		"bekreftelse": "I confirm that I will answer as accurately as I can.",
+		"validering": "You have to accept the terms and conditions",
 		"ja": "Yes",
 		"nei": "No"
 	},
-	"startSøknadKnapp": "Start application"
+	"startSøknadKnapp": "Start application",
+	"tekniskFeil": {
+		"melding": "There is a technical error"
+	}
 }
