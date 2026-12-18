@@ -38,7 +38,7 @@
 		"leggTilKnapp": "Add payments or financial benefits",
 		"manglerFeilmelding": "You must add payments or financial benefits",
 		"modal": {
-			"heading": "payments or financial benefits from your previous employer",
+			"heading": "payments or other financial benefits from your previous employer",
 			"hvemMottar": {
 				"label": "Who are you receiving payments or financial benefits from?"
 			},
@@ -48,8 +48,12 @@
 			},
 			"hvaFår": {
 				"label": "What do you receive or keep?"
+			},
+			"dokumentasjonskrav": {
+				"label": "The agreement for remuneration, severance pay or other financial benefits"
 			}
-		}
+		},
+		"dokumentasjonskravTittel": "Documentation of remuneration, severance pay or other financial benefits from employer - {{navn}}"
 	},
 	"norge": {
 		"heading": "Financial support from Norway",
@@ -117,8 +121,16 @@
 					"pleiepenger": "Attendance allowance, care benefit or training allowance"
 				}
 			},
+			"varSykepengeneSvangerskapsrelatert": {
+				"label": "Was the sick pay pregnancy-related?",
+				"options": {
+					"ja": "Yes, I received pregnancy-related sick pay",
+					"nei": "No, the sick pay was not pregnancy-related"
+				}
+			},
 			"informasjonskort": {
-				"label": "Information"
+				"label": "Information",
+				"description": "You must document for what period you have received financial support from an EEA country, Switzerland or Great Britain.<br/><br/> If you have applied for financial support from another EEA country, but your application is not processed yet, you need to let us know as soon as you have an answer from the foreign authorities."
 			},
 			"dokumentasjonskrav": {
 				"label": "Documentation of financial support from another EEA country"
@@ -142,7 +154,7 @@
 	},
 	"oppsummering": {
 		"ubesvart": "Not answered",
-		"tidligereArbeidsgiverNr": "Payments or financial benefits from your previous employer {{nr}}",
+		"tidligereArbeidsgiverNr": "Payments or other financial benefits from your previous employer {{nr}}",
 		"norgeNr": "Financial support from Norway {{nr}}"
 	}
 }

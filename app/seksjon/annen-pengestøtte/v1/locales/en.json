@@ -38,7 +38,7 @@
 		"leggTilKnapp": "Add payments or financial benefits",
 		"manglerFeilmelding": "You must add payments or financial benefits",
 		"modal": {
-			"heading": "payments or financial benefits from your previous employer",
+			"heading": "payments or other financial benefits from your previous employer",
 			"hvemMottar": {
 				"label": "Who are you receiving payments or financial benefits from?"
 			},
@@ -48,8 +48,12 @@
 			},
 			"hvaFår": {
 				"label": "What do you receive or keep?"
+			},
+			"dokumentasjonskrav": {
+				"label": "The agreement for remuneration, severance pay or other financial benefits"
 			}
-		}
+		},
+		"dokumentasjonskravTittel": "Documentation of remuneration, severance pay or other financial benefits from employer - {{navn}}"
 	},
 	"norge": {
 		"heading": "Financial support from Norway",
@@ -143,7 +147,7 @@
 	},
 	"oppsummering": {
 		"ubesvart": "Not answered",
-		"tidligereArbeidsgiverNr": "Payments or financial benefits from your previous employer {{nr}}",
+		"tidligereArbeidsgiverNr": "Payments or other financial benefits from your previous employer {{nr}}",
 		"norgeNr": "Financial support from Norway {{nr}}"
 	}
 }
