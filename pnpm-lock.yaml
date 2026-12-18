@@ -238,8 +238,8 @@ importers:
         specifier: ^8.5.4
         version: 8.5.4(react-router@8.5.4(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(typescript@6.0.3)
       '@remix-run/form-data-parser':
-        specifier: 0.17.5
-        version: 0.17.5
+        specifier: 1.1.3
+        version: 1.1.3
       '@rvf/react-router':
         specifier: 8.2.1
         version: 8.2.1(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react-router@8.5.4(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(scheduler@0.28.0)(use-sync-external-store@1.7.0(react@19.3.1))
@@ -1060,14 +1060,15 @@ packages:
     peerDependencies:
       react-router: 8.5.4
 
-  '@remix-run/form-data-parser@0.17.5':
-    resolution: {integrity: sha512-LPBZ6uazgMhtWnt17wKZ6N97aebVqLQMXcNIuLooKdFH2s8uIg7twlbTfEO6G6Jgl8jrpjLpPL5HZgN5cdTXOw==}
+  '@remix-run/form-data-parser@1.1.3':
+    resolution: {integrity: sha512-ycOM0nheWA7h4PNsIOS9bXpeovpAJGQkBXdzPG9M6Crys6+vdD91/ldyk9l1JVu+mf63iGiQsMn+oZabALR5nA==}
 
-  '@remix-run/headers@0.21.2':
-    resolution: {integrity: sha512-M5KagifodhXZglUiYjf16TrqxYce8N7h3pKt7FUX47Vgy7mYG7PSrGN7HtJg7VX7HbOhY3bd2CuRwOojwnNDHg==}
+  '@remix-run/headers@1.1.2':
+    resolution: {integrity: sha512-ZBRBUQ0n7aXW+wP0ZQQwxUPBCRnrtYsNXWXC4kmrSnVfFYOZ9mjODR8ZR7vaMmtcUf1ub6inZhMUlh3Xbz/pLA==}
 
-  '@remix-run/multipart-parser@0.16.5':
-    resolution: {integrity: sha512-Pt4JxLl10z8xSYw7Fo9VNCCajzNbNXoWNPeOb2JlWSsAcdWV8LoWiUmUu3sLvWsKHoDl7oqErVzp4DYcPElRQg==}
+  '@remix-run/multipart-parser@1.1.3':
+    resolution: {integrity: sha512-1Uqf732H75dYLCr1TAl8Iohy3QO86WU7SC5zZrOqqQYfgIKBCd+Z+2q/rO21XpwqjPYGLdOCHnQep96xdRsCUA==}
+    engines: {bun: '>=1.4.3'}
 
   '@remix-run/node-fetch-server@0.14.2':
     resolution: {integrity: sha512-1cpM/f5i1ka/9CUMBwZXZp7Bn92x8VQjzg+F4eEe88DlVdNHkAKrf/vvbZoYgdkfy2bWHtGC6LQGLmojEqOF4Q==}
@@ -4542,15 +4543,16 @@ snapshots:
       - supports-color
       - typescript
 
-  '@remix-run/form-data-parser@0.17.5':
+  '@remix-run/form-data-parser@1.1.3':
     dependencies:
-      '@remix-run/multipart-parser': 0.16.5
+      '@remix-run/headers': 1.1.2
+      '@remix-run/multipart-parser': 1.1.3
 
-  '@remix-run/headers@0.21.2': {}
+  '@remix-run/headers@1.1.2': {}
 
-  '@remix-run/multipart-parser@0.16.5':
+  '@remix-run/multipart-parser@1.1.3':
     dependencies:
-      '@remix-run/headers': 0.21.2
+      '@remix-run/headers': 1.1.2
 
   '@remix-run/node-fetch-server@0.14.2': {}
 
