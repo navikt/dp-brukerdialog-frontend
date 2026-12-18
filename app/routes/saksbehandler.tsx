@@ -85,11 +85,12 @@ export async function loader({ request }: Route.LoaderArgs) {
   }
 }
 
-// Leser søknadId fra 409-svaret. Returnerer undefined hvis body mangler eller ikke har gyldig søknadId.
+// Leser søknadId fra 409-svaret. Returnerer undefined hvis body mangler, søknadId er null eller ugyldig.
 async function hentEksisterendeSøknadId(response: Response) {
   try {
     const { soknadId }: Partial<PapirsøknadKonflikt> = await response.json();
-    return z.uuid().safeParse(soknadId).success ? soknadId : undefined;
+    const resultat = z.uuid().safeParse(soknadId);
+    return resultat.success ? resultat.data : undefined;
   } catch {
     return undefined;
   }

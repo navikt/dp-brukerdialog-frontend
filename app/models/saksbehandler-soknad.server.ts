@@ -23,7 +23,7 @@ export type Papirsøknad = {
 
 // Body ved 409 fra POST /saksbehandler/soknad (journalposten er allerede registrert).
 export type PapirsøknadKonflikt = {
-  soknadId: string;
+  soknadId: string | null;
   melding: string;
 };
 
