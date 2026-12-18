@@ -25,6 +25,7 @@
 		"skalIkkeSendes": "Documents you will not submit"
 	},
 	"opplasting": {
+		"dokumentasjon": "Documentation",
 		"lastOpp": "Upload document",
 		"beskrivelse": "The maximum file size is {{maks}} MB, and the allowed file types are {{typer}}.",
 		"eller": "or",
