@@ -60,6 +60,7 @@
 		"lastNed": "Download uploaded document"
 	},
 	"krav": {
+		"ukjent": "Unknown requirement for documentation.",
 		"pengestøtteListe": {
 			"innledning": "You must attach documentation that includes",
 			"hvilken": "what financial support this is",
@@ -77,7 +78,9 @@
 			"punkt2": "your employment percentage or your agreed working hours",
 			"punkt3": "agreed end date",
 			"punkt4": "what date the employment ends, if you have a temporary employment contract",
-			"lenke": "Confirmation of reason for termination or reduced working hours (04-08.03)"
+			"utdypningFør": "If you do not have your employment contract, your employer can fill out the form",
+			"lenke": "Confirmation of reason for termination or reduced working hours (04-08.03)",
+			"utdypningEtter": ". You can also ask your employer to confirm the information in a different way."
 		},
 		"sagtOpp": {
 			"beskrivelse": "You have said that you were terminated.",
@@ -134,10 +137,20 @@
 			"punkt5": "if the parties at your workplace agree on the temporary lay-off (YES/NO)",
 			"gjelderDeg": "It has to be made clear that the lay-off notice belongs to you.",
 			"utdypningFør": "If the lay-off notice does not include the information we need, you can use the following form:",
+			"lenke": "Confirmation of work situation and temporary lay-off (NAV 04-08.04)",
 			"utdypningEtter": ". Your employer needs to fill in and sign this form."
 		},
 		"rotasjon": {
 			"beskrivelse": "You have said you worked a job rotation system. You must document what rotation system you have had. The last rotation must be documented with a list of your working hours or similar, showing when you were working and when you had time off."
+		},
+		"arbeidsinntektFraAnnetEØSLand": {
+			"beskrivelse": "You have said that you have received a salary from another EEA country.",
+			"utdypning": "You must attach documentation that shows the gross and net amount for the salary you have received divided by the last 36 months. Normally, you can find this on your pay slips.",
+			"punkt1": "what kind of income this is",
+			"punkt2": "who pays the income",
+			"punkt3": "how much you have received in payments",
+			"punkt4": "the period it is paid for",
+			"punkt5": "the number of hours you have worked per month for this employer"
 		},
 		"tjenestebevis": {
 			"beskrivelse": "You have said that you have served compulsory military service for at least 3 of the last 12 months. You must attach your certificate of service from the military. The certificate has to include the start and end date of your service period."
@@ -152,7 +165,8 @@
 			"beskrivelse": "You have said that you cannot work anywhere in Norway. You must document this with a confirmation from relevant personnel, for example from a doctor. If the reason is that your co-parent works shifts, on rota or far away, you need to document this."
 		},
 		"kanIkkeTaAlleTyperArbeid": {
-			"beskrivelse": "You have said that you are unable to accept all kinds of work. You must document this with a confirmation from a doctor or other practitioner."
+			"beskrivelse": "You have said that you are unable to accept all kinds of work. You must document this with a confirmation from a doctor or other practitioner.",
+			"utdypning": "The documentation must include confirmation from a doctor or other practitioner that you are unable to accept all kinds of work."
 		},
 		"andreUtbetalinger": {
 			"beskrivelse": "You have said that you get termination benefit, pay after termination or other financial benefits from your employer."
