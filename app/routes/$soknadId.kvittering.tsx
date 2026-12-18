@@ -1,5 +1,5 @@
 import { Alert, Button, VStack } from "@navikt/ds-react";
-import { Link, LoaderFunctionArgs } from "react-router";
+import { Link, LoaderFunctionArgs, redirect } from "react-router";
 import invariant from "tiny-invariant";
 import { hentAlleSeksjoner } from "~/models/hent-alle-seksjoner.server";
 import { hentDokumentasjonskrav } from "~/models/hent-dokumentasjonskrav.server";
@@ -9,6 +9,7 @@ import {
   ArbeidssøkerStatus,
   hentArbeidssøkerStatus,
 } from "~/models/hent-arbeidssøkerStatus.server";
+import { hentPapirsøknad, Papirsøknad } from "~/models/saksbehandler-soknad.server";
 import { erSaksbehandlermodus } from "~/utils/modus.utils";
 
 export type KvitteringSeksjon = {
@@ -20,8 +21,24 @@ export type KvitteringSeksjon = {
 export async function loader({ request, params }: LoaderFunctionArgs<KvitteringSeksjon>) {
   invariant(params.soknadId, "Søknad ID er påkrevd");
 
-  // Saksbehandler får en enkel bekreftelse i stedet for innbyggerkvitteringen.
+  // Saksbehandler får en enkel bekreftelse i stedet for innbyggerkvitteringen,
+  // men bare når papirsøknaden faktisk er sendt inn (journalført).
   if (erSaksbehandlermodus()) {
+    const papirsøknadResponse = await hentPapirsøknad(request, params.soknadId);
+
+    if (!papirsøknadResponse.ok) {
+      const status = [403, 404].includes(papirsøknadResponse.status)
+        ? papirsøknadResponse.status
+        : 500;
+      throw new Response("Klarte ikke å hente papirsøknaden", { status });
+    }
+
+    const { tilstand }: Papirsøknad = await papirsøknadResponse.json();
+
+    if (tilstand !== "JOURNALFØRT") {
+      return redirect(`/${params.soknadId}/oppsummering`);
+    }
+
     return { seksjoner: null, dokumentasjonskrav: null, arbeidssøkerStatus: null };
   }
 

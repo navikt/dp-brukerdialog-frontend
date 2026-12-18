@@ -149,7 +149,9 @@ export default function App() {
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   if (isRouteErrorResponse(error) && error.status === 404) return <IkkeFunnetFeil />;
-  if (isRouteErrorResponse(error) && error.status === 403) return <IkkeTilgangFeil />;
+  if (isRouteErrorResponse(error) && error.status === 403 && erSaksbehandlermodus()) {
+    return <IkkeTilgangFeil />;
+  }
   if (isRouteErrorResponse(error) || error instanceof Error) return <TekniskFeil error={error} />;
   return <UkjentFeil />;
 }
