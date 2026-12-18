@@ -7,9 +7,12 @@
 	"innhold": {
 		"innsendingVellykketTittel": "Documents sent",
 		"innsendingVellykket": "{{dokumentasjonskrav}} is sent.",
+		"beskrivelse": "To get unemployment benefit, you must send all the documentation we need to process your application. Here you see what you need to send, and by when. If we are missing documentation from you, you will receive a letter of deficiency.",
+		"ettersendingReadMoreTittel": "Have you been asked to send the same document multiple times?",
+		"ettersendingReadMore": "If you are asked to send the same document multiple times, it is most likely because your previously sent document is missing the information we need. You should check the list below to make sure your documents contain the necessary information. Get in touch with Nav if you are unsure of anything.",
 		"andreDokumenter": "Other documents",
-		"andreDokumenterBeskrivelse": "You can submit other documents if you consider them relevant to your case. This is entirely optional.",
-		"sendAndreDokumenter": "I want to submit other documents"
+		"andreDokumenterBeskrivelse": "You may send other documents if you think it is relevant for your case. This is optional.",
+		"sendAndreDokumenter": "I want to send other documents"
 	},
 	"feil": {
 		"teknisk": "A technical error has occurred. We could not submit the documentation. Please try again.",
