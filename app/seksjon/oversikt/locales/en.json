@@ -1,6 +1,7 @@
 {
 	"side": {
-		"tittel": "Application for unemployment benefit: Application overview"
+		"tittel": "Application for unemployment benefit: Application overview",
+		"overskrift": "Application for unemployment benefit"
 	},
 	"innsendtSoknad": {
 		"beskrivelse": "You have recently submitted an application. Do you want to send additional documentation for a submitted application, or submit a new one?",
