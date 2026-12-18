@@ -34,7 +34,7 @@ export function lagOpprettPapirsøknadSchema(iDag: Date = new Date()) {
     [mottattDato]: z
       .string({ error: "Du må velge mottatt dato" })
       .min(1, { error: "Du må velge mottatt dato" })
-      .regex(/^\d{4}-\d{2}-\d{2}$/, { error: "Ugyldig dato" })
+      .pipe(z.iso.date({ error: "Ugyldig dato" }))
       .refine((dato) => dato <= iDagIso, { error: "Mottatt dato kan ikke være frem i tid" }),
     [journalpostId]: z
       .string({ error: "Du må fylle inn journalpost-ID" })

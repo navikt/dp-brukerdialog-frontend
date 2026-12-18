@@ -19,6 +19,7 @@ import {
 } from "react-router";
 import { Route } from "./+types/root";
 import { IkkeFunnetFeil } from "./components/errorBoundary/IkkeFunnetFeil";
+import { IkkeTilgangFeil } from "./components/errorBoundary/IkkeTilgangFeil";
 import { TekniskFeil } from "./components/errorBoundary/TekniskFeil";
 import { UkjentFeil } from "./components/errorBoundary/UkjentFeil";
 import { OversettingNøklerKnapp } from "./components/oversetting-nøkler-knapp/OversettingNøklerKnapp";
@@ -148,6 +149,7 @@ export default function App() {
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   if (isRouteErrorResponse(error) && error.status === 404) return <IkkeFunnetFeil />;
+  if (isRouteErrorResponse(error) && error.status === 403) return <IkkeTilgangFeil />;
   if (isRouteErrorResponse(error) || error instanceof Error) return <TekniskFeil error={error} />;
   return <UkjentFeil />;
 }

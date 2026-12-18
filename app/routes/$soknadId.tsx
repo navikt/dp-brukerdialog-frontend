@@ -112,9 +112,11 @@ export async function loader({
 
   if (papirsøknadResponse) {
     if (!papirsøknadResponse.ok) {
-      throw new Response("Fant ikke papirsøknaden", {
-        status: papirsøknadResponse.status === 404 ? 404 : 500,
-      });
+      // 403: tilgangskontrollen avviste tilgang til personen søknaden gjelder.
+      const status = [403, 404].includes(papirsøknadResponse.status)
+        ? papirsøknadResponse.status
+        : 500;
+      throw new Response("Klarte ikke å hente papirsøknaden", { status });
     }
 
     const { ident, mottattDato, fagsakId, tilstand }: Papirsøknad =

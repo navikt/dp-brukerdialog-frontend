@@ -14,6 +14,7 @@ import {
 } from "@navikt/ds-react";
 import { useForm } from "@rvf/react-router";
 import { formatISO, parseISO } from "date-fns";
+import { useState } from "react";
 import {
   Form,
   Link as RouterLink,
@@ -113,7 +114,22 @@ export async function action({ request }: Route.ActionArgs) {
     return { error: "Skjemaet inneholder feil. Kontroller feltene og prøv igjen." };
   }
 
-  const response = await opprettPapirsøknad(request, validering.data);
+  let response: Response;
+  try {
+    response = await opprettPapirsøknad(request, validering.data);
+  } catch (error) {
+    if (error instanceof Response) {
+      throw error;
+    }
+
+    // Ikke logg feilen eller request body, den inneholder fødselsnummer.
+    logger.error("Klarte ikke å opprette papirsøknad, fikk ikke kontakt med backend");
+    return { error: "Vi klarte ikke å opprette søknaden. Prøv igjen." };
+  }
+
+  if (response.status === 403) {
+    return { error: "Du har ikke tilgang til denne personen. Kontroller fødselsnummeret." };
+  }
 
   if (response.status === 409) {
     const eksisterendeSøknadId = await hentEksisterendeSøknadId(response);
@@ -157,10 +173,22 @@ export default function SaksbehandlerStartside() {
     },
   });
 
+  // Ugyldig eller framtidig dato gir tom verdi i skjemaet, så vi viser den spesifikke feilen her.
+  const [datofeil, setDatofeil] = useState<string>();
+
   const { datepickerProps, inputProps } = useDatepicker({
     toDate: new Date(),
     onDateChange: (dato) => {
       form.setValue(mottattDato, dato ? formatISO(dato, { representation: "date" }) : "");
+    },
+    onValidate(val) {
+      if (!val.isEmpty && val.isInvalid) {
+        setDatofeil("Ugyldig dato. Bruk formatet DD.MM.ÅÅÅÅ");
+      } else if (!val.isEmpty && val.isAfter) {
+        setDatofeil("Mottatt dato kan ikke være frem i tid");
+      } else {
+        setDatofeil(undefined);
+      }
     },
   });
 
@@ -201,7 +229,7 @@ export default function SaksbehandlerStartside() {
                   description="Datoen Nav mottok papirsøknaden"
                   placeholder="DD.MM.ÅÅÅÅ"
                   autoComplete="off"
-                  error={form.error(mottattDato)}
+                  error={datofeil ?? form.error(mottattDato)}
                 />
               </DatePicker>
 

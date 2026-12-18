@@ -58,6 +58,19 @@ describe("opprett-papirsøknad.schema", () => {
     );
   });
 
+  it("skal avvise mottatt dato som ikke finnes i kalenderen", () => {
+    for (const verdi of ["2026-02-31", "2026-00-00", "2025-13-01", "2025-02-29"]) {
+      const feil = feilFor({ ...gyldig, [mottattDato]: verdi }, mottattDato);
+
+      expect(feil).toHaveLength(1);
+      expect(feil[0]?.message).toBe("Ugyldig dato");
+    }
+  });
+
+  it("skal godta 29. februar i skuddår", () => {
+    expect(schema.safeParse({ ...gyldig, [mottattDato]: "2024-02-29" }).success).toBe(true);
+  });
+
   it("skal avvise manglende eller ikke-numerisk journalpost-ID", () => {
     expect(feilFor({ ...gyldig, [journalpostId]: "" }, journalpostId).length).toBeGreaterThan(0);
     expect(feilFor({ ...gyldig, [journalpostId]: "abc" }, journalpostId)).toHaveLength(1);
