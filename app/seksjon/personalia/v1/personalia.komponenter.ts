@@ -15,6 +15,10 @@ export const adresselinje3FraPdl = "adresselinje3FraPdl";
 export const postnummerFraPdl = "postnummerFraPdl";
 export const poststedFraPdl = "poststedFraPdl";
 export const kontonummerFraKontoregister = "kontonummerFraKontoregister";
+
+// Vises i saksbehandlermodus. Kontonummer registreres ikke ved registrering av papirsøknad.
+export const kontonummerRegistreresIkkeTekst =
+  "Kontonummer registreres ikke i søknaden. Står det et nytt kontonummer på papirsøknaden, må det endres i kontoregisteret.";
 export const folkeregistrertAdresseErNorgeStemmerDet = "folkeregistrertAdresseErNorgeStemmerDet";
 export const landkodeFraPdl = "landkodeFraPdl";
 export const landFraPdl = "landFraPdl";

@@ -1,12 +1,4 @@
-import {
-  BodyLong,
-  BodyShort,
-  Heading,
-  Label,
-  LocalAlert,
-  TextField,
-  VStack,
-} from "@navikt/ds-react";
+import { BodyLong, BodyShort, Heading, Label, LocalAlert, VStack } from "@navikt/ds-react";
 import { useForm } from "@rvf/react-router";
 import { Form, useActionData, useLoaderData, useNavigation } from "react-router";
 import { EksterneLenke } from "~/components/EksterneLenke";
@@ -17,10 +9,7 @@ import { SøknadFooter } from "~/components/SøknadFooter";
 import { useNullstillSkjulteFelter } from "~/hooks/useNullstillSkjulteFelter";
 import { useTranslation } from "react-i18next";
 import { action, loader } from "~/routes/$soknadId.personalia";
-import {
-  personaliaMedRedigerbartKontonummerSchema,
-  personaliaSchema,
-} from "~/seksjon/personalia/v1/personalia.schema";
+import { personaliaSchema } from "~/seksjon/personalia/v1/personalia.schema";
 import { useSoknad } from "~/seksjon/soknad.context";
 import { erSaksbehandlermodus } from "~/utils/modus.utils";
 import { Seksjonshandling } from "~/utils/Seksjonshandling";
@@ -37,6 +26,7 @@ import {
   fødselsnummerFraPdl,
   handling,
   kontonummerFraKontoregister,
+  kontonummerRegistreresIkkeTekst,
   lagPersonaliaBostedslandKomponenter,
   lagPersonaliaKomponenter,
   landFraPdl,
@@ -56,14 +46,11 @@ export function PersonaliaViewV1() {
   const actionData = useActionData<typeof action>();
   const personaliaKomponenter = lagPersonaliaKomponenter(t);
   const personaliaBostedslandKomponenter = lagPersonaliaBostedslandKomponenter(t);
-  // I saksbehandlermodus kan saksbehandler fylle inn kontonummer fra papirsøknaden når det mangler i kontoregisteret.
-  const kontonummerErRedigerbart =
-    erSaksbehandlermodus() && !!personalia && !personalia.kontonummer;
 
   const form = useForm({
     method: "PUT",
     submitSource: "state",
-    schema: kontonummerErRedigerbart ? personaliaMedRedigerbartKontonummerSchema : personaliaSchema,
+    schema: personaliaSchema,
     defaultValues: { ...loaderData.seksjon.seksjonsvar, versjon: loaderData.seksjon.versjon },
   });
 
@@ -114,9 +101,11 @@ export function PersonaliaViewV1() {
   }
 
   form.setValue(alderFraPdl, alder?.toString() || "");
-  if (!kontonummerErRedigerbart) {
-    form.setValue(kontonummerFraKontoregister, personalia.kontonummer || "");
-  }
+  // Kontonummer registreres ikke i papirsøknader.
+  form.setValue(
+    kontonummerFraKontoregister,
+    erSaksbehandlermodus() ? "" : personalia.kontonummer || ""
+  );
 
   async function lagreSvar() {
     const klarTilLagring = await validerSvar(form, økeSubmitTeller, setKomponentIdTilFokus);
@@ -192,17 +181,11 @@ export function PersonaliaViewV1() {
               </BodyShort>
             </VStack>
           )}
-          {kontonummerErRedigerbart ? (
-            <TextField
-              {...form.getInputProps(kontonummerFraKontoregister)}
-              defaultValue={form.value(kontonummerFraKontoregister) ?? ""}
-              label={`${t("opplysninger.kontonummer")} (valgfritt)`}
-              description="Kontonummeret er ikke registrert i kontoregisteret. Fyll inn kontonummeret fra papirsøknaden."
-              inputMode="numeric"
-              autoComplete="off"
-              htmlSize={20}
-              error={form.error(kontonummerFraKontoregister)}
-            />
+          {erSaksbehandlermodus() ? (
+            <VStack>
+              <Label as="p">{t("opplysninger.kontonummer")}</Label>
+              <BodyShort>{kontonummerRegistreresIkkeTekst}</BodyShort>
+            </VStack>
           ) : (
             <VStack>
               <Label as="p">{t("opplysninger.kontonummer")}</Label>
