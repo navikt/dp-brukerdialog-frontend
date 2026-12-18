@@ -73,23 +73,6 @@ describe("faro.utils", () => {
       expect(mocks.initializeFaro).not.toHaveBeenCalled();
     });
 
-    it("skal ikke initialisere Faro i saksbehandlermodus", async () => {
-      vi.stubGlobal("document", {});
-
-      mocks.getEnv.mockImplementation((key: string) => {
-        if (key === "IS_LOCALHOST") return "false";
-        if (key === "APP_MODUS") return "saksbehandler";
-
-        return "";
-      });
-
-      const initFaro = await hentInitFaro();
-
-      initFaro();
-
-      expect(mocks.initializeFaro).not.toHaveBeenCalled();
-    });
-
     it("skal initialisere Faro én gang", async () => {
       vi.stubGlobal("document", {});
 

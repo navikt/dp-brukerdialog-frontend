@@ -48,9 +48,8 @@ export async function action({ request, params }: ActionFunctionArgs) {
   const nesteSeksjonId = "kvittering";
 
   const response = await sendSøknad(request, params.soknadId);
-  const innsendt = response.status === 200;
 
-  if (innsendt) {
+  if (response.status === 200) {
     return redirect(`/${params.soknadId}/${nesteSeksjonId}`);
   } else {
     return {
