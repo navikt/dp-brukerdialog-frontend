@@ -1,6 +1,7 @@
 import { hentSoknadOrkestratorOboToken } from "~/utils/auth.utils.server";
 import { getEnv } from "~/utils/env.utils";
 import { logger } from "~/utils/logger.utils";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 
 export type ArbeidsforholdFraRegister = {
   id: string;
@@ -13,6 +14,11 @@ export type ArbeidsforholdFraRegister = {
 export async function hentArbeidsforhold(
   request: Request
 ): Promise<ArbeidsforholdFraRegister[] | null> {
+  // Innbyggerruten /arbeidsforhold krever TokenX og finnes ikke for saksbehandler.
+  if (erSaksbehandlermodus()) {
+    return [];
+  }
+
   try {
     const url = `${getEnv("DP_SOKNAD_ORKESTRATOR_URL")}/arbeidsforhold`;
     const onBehalfOfToken = await hentSoknadOrkestratorOboToken(request);
