@@ -157,6 +157,9 @@
 		"andreUtbetalinger": {
 			"beskrivelse": "You have said that you get termination benefit, pay after termination or other financial benefits from your employer."
 		},
+		"pengestøtteEøs": {
+			"beskrivelse": "You have said that you are receiving or have applied for financial support from another EEA country. You must attach documentation that shows the gross and net amount for the financial support you have received within the last 36 months. To document this, you may attach your pay slips from that country."
+		},
 		"pensjonFraAndre": {
 			"beskrivelse": "You have said that you receive or have applied for pension from someone other than Nav."
 		},
