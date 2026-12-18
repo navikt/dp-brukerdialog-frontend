@@ -1,6 +1,8 @@
 ingresses:
   - https://dp-brukerdialog-saksbehandler.intern.nav.no/dagpenger/dialog/soknad
+  - https://dp-brukerdialog-saksbehandler.ansatt.nav.no/dagpenger/dialog/soknad
   - https://dp-brukerdialog-saksbehandler.intern.nav.no/dagpenger/dialog/soknad.data
+  - https://dp-brukerdialog-saksbehandler.ansatt.nav.no/dagpenger/dialog/soknad.data
 # Appen har basename /dagpenger/dialog/soknad hardkodet i react-router.config.ts, derfor samme sti her.
 base_path: /dagpenger/dialog/soknad
 replicas:
