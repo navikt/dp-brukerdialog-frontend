@@ -136,6 +136,7 @@
 			"label": "Oppgi den avtalefesta sluttdatoen for dette arbeidsforholdet"
 		},
 		"godtarDuTrekkFraKonkursboetInformasjonskort": {
+			"description": "Dersom du ikkje godtek at Nav trekkjer pengar direkte frå konkursbuet, kan du få krav om tilbakebetaling.",
 			"label": "Du kan få krav om tilbakebetaling"
 		},
 		"ønskerDuÅSøkeOmForskuddVarselmelding": {
