@@ -16,6 +16,8 @@ import { ArbeidsforholdProviderV2 } from "~/seksjon/arbeidsforhold/v2/arbeidsfor
 import { ArbeidsforholdViewV2 } from "~/seksjon/arbeidsforhold/v2/ArbeidsforholdViewV2";
 import { ArbeidsforholdProviderV3 } from "~/seksjon/arbeidsforhold/v3/arbeidsforhold.context";
 import { ArbeidsforholdViewV3 } from "~/seksjon/arbeidsforhold/v3/ArbeidsforholdViewV3";
+import { ArbeidsforholdProviderV4 } from "~/seksjon/arbeidsforhold/v4/arbeidsforhold.context";
+import { ArbeidsforholdViewV4 } from "~/seksjon/arbeidsforhold/v4/ArbeidsforholdViewV4";
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 import { navigerEtterLagring, normaliserFormData } from "~/utils/action.utils.server";
@@ -136,6 +138,15 @@ export default function ArbeidsforholdSeksjon() {
         >
           <ArbeidsforholdViewV3 />
         </ArbeidsforholdProviderV3>
+      );
+    case 4:
+      return (
+        <ArbeidsforholdProviderV4
+          registrerteArbeidsforhold={seksjon?.seksjonsvar?.registrerteArbeidsforhold ?? []}
+          dokumentasjonskrav={loaderData.dokumentasjonskrav ?? []}
+        >
+          <ArbeidsforholdViewV4 />
+        </ArbeidsforholdProviderV4>
       );
     default:
       console.error(
