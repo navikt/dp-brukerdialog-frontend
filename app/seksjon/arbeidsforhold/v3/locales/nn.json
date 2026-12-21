@@ -144,6 +144,7 @@
 			"description": "<p>Det er viktig at du i tillegg til denne søknaden sender ein eigen søknad om lønnsgarantimidlar. Dette kan du få hjelp til av bustyraren i konkursbuet.</p>"
 		},
 		"ønskerDuÅSøkeOmDagpengerITillegg": {
+			"description": "Forskott på midlar frå den statlege garantiordnnga ved konkurs blir utbetalt i inntil ein månad. \n\nViss du er utan arbeid etter at du har fått forskott på midlar frå den statlege garantiordninga ved konkurs, kan du ha rett til dagpengar. Det kan du søke om ved å svare ja på dette spørsmålet. Forskott på midlar frå den statlege garantiordnnga ved konkurs blir utbetalt i inntil e",
 			"label": "Ønskjer du å søkje om dagpengar i tillegg til forskot på lønnsgarantimidlar?"
 		},
 		"harDuSøktOmLønnsgarantimidlerInformasjonskort": {
