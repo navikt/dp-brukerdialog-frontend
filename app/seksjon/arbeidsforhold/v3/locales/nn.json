@@ -99,6 +99,9 @@
 	},
 	"permittert": {
 		"informasjonskort": "For å ha rett til dagpengar under permittering, må arbeidstida di vere redusert med minst 50 prosent. Grunnen til permitteringa må vere manlande arbeid eller andre høve som arbeidsgivaren ikkje kan påverke.",
+		"oppgiSluttdato": {
+			"label": "Oppgi sluttdatoen i kontrakten din."
+		},
 		"nårErDuPermittert": {
 			"periodeLabel": "Når er du permittert?",
 			"description": "Viss du har hatt fleire permitteringsperiodar skal du oppgi datoen for den siste permitteringa."
