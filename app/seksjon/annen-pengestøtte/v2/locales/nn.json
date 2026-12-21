@@ -44,9 +44,9 @@
 		"leggTilKnapp": "Legg til pengestønad frå Noreg"
 	},
 	"eøs": {
-		"heading": "Pengestøtte frå andre EØS-land",
-		"leggTilKnapp": "Legg til pengestøtte frå andre EØS-land",
-		"manglerFeilmelding": "Du må leggje til pengestøtte frå andre EØS-land",
+		"heading": "Pengestønad frå andre EØS-land",
+		"leggTilKnapp": "Legg til pengestønad frå andre EØS-land",
+		"manglerFeilmelding": "Du må leggje til pengestønad frå andre EØS-land",
 		"modal": {
 			"heading": "pengestøtte frå andre EØS-land",
 			"hvilken": {
@@ -59,13 +59,16 @@
 				}
 			},
 			"dokumentasjonskrav": {
-				"label": "Dokumentasjon av pengestøtte frå eit anna EØS-land"
+				"label": "Dokumentasjon av pengestønad frå eit anna EØS-land"
 			},
 			"fraNår": {
 				"label": "Frå kva dato har du motteke pengestøtta?"
 			},
+			"land": {
+				"label": "Kva land har du motteke eller søkt om pengestønad frå i løpet av dei siste 36 månadane?"
+			},
 			"informasjonskort": {
-				"description": "Du må dokumentere periodane du har motteke pengestøtte frå andre\nEØS-land, Sveits eller Storbritannia. <br/> <br/> Har du søkt om ei\npengestøtte frå eit anna EØS-land, men ikkje fått søknaden behandla\nferdig, må du informere oss så snart du har fått svar frå dei utanlandske\nmyndigheitne. <br/><br/>",
+				"description": "Du må dokumentere periodane du har motteke pengestønad frå andre\nEØS-land, Sveits eller Storbritannia. <br/> <br/> Har du søkt om ein pengestønad frå eit anna EØS-land, men ikkje fått søknaden behandla\nferdig, må du informere oss så snart du har fått svar frå dei utanlandske\nmyndigheitne. <br/><br/>",
 				"label": "Informasjon"
 			},
 			"varSykepengeneSvangerskapsrelatert": {
@@ -76,7 +79,7 @@
 				}
 			},
 			"mottarFortsatt": {
-				"label": "Mottek du framleis pengestøtta?"
+				"label": "Mottek du framleis pengestønaden?"
 			},
 			"periode": {
 				"fraDato": "Frå dato",
@@ -84,7 +87,7 @@
 				"tilDato": "Til dato"
 			}
 		},
-		"dokumentasjonskravTittel": "Pengestøtte frå andre EØS-land - {{støtteType}} ({{land}})",
+		"dokumentasjonskravTittel": "Pengestønad frå andre EØS-land - {{støtteType}} ({{land}})",
 		"mottar": {
 			"forklarendeTekst": "Du må legge til alle pengestønadane <br/> <strong>Dine pengestønadar fra andre EØS-land</strong> du har motteke frå andre EØS-land, Sveits eller Storbritannia dei siset 36 månadane <br/>",
 			"lesMer": {
