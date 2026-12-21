@@ -116,6 +116,9 @@
 		"hvorMangeProsentErDuPermittert": {
 			"label": "Hvor mange prosent er du permittert?"
 		},
+		"lønnspliktperiode": {
+			"periodeLabel": "Fyll inn lønnspliktperioden"
+		},
 		"erDuMidlertidigAnsatt": {
 			"label": "Er du ansatt midlertidig, og har ein kontrakt med ein sluttdato?"
 		}
