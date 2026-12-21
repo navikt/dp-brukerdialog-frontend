@@ -134,6 +134,9 @@
 		"ønskerDuÅSøkeOmDagpengerITillegg": {
 			"label": "Ønskjer du å søkje om dagpengar i tillegg til forskot på lønnsgarantimidlar?"
 		},
+		"harDuSøktOmLønnsgarantimidlerInformasjonskort": {
+			"label": "Du kan få avslag på søknaden"
+		},
 		"harDuSøktOmLønnsgarantimidler": {
 			"svar": {
 				"neiMenSkalSøke": "Nei, men jeg skal søke om midlar frå den statlege garantiordninga ved konkurs"
