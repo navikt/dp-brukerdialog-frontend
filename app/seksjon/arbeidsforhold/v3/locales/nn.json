@@ -107,6 +107,7 @@
 		"informasjonskort": "<p>Viss du har fått avskjed fra arbeidsgivaren, må vi vite kvifor. \nAvskjed betyr at du må slutte i jobben din umiddelbart, utan oppseiingstid. \nDu må dokumentere eller besrkive grunnen og datoen for avskjeden. Dette kan til dømes stå i avskjedsbrevet eller i møtereferat\nHar du fått avskjed vil du normalt ikkje få utbetalt dagpengar i 18 veker.\n\nDet er Nav som vurderer om grunnen til at du har slutta får betydning for utbetalinga di.\nDu må vere regristrert som arbeidssøkar og sende meldekort i ventetida.</p>"
 	},
 	"arbeidstidenErRedusert": {
+		"tilDatoDescription": "Når vart arbeidstida di redusert?",
 		"fraDatoDescription": "Når starta du i dette arbeidsforholdet?"
 	},
 	"jegErOppsagt": {
