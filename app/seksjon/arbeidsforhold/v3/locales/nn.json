@@ -112,6 +112,7 @@
 			"label": "Er dette eit midlertidig arbeidsforhold med ein kontraktfesta sluttdato?"
 		},
 		"godtarDuTrekkFraKonkursboet": {
+			"description": "Dersom du får innvilga dagpengar for ein periode som du seinare får dekt lønn for, har du fått dagpengar du eigentleg ikkje har rett til. For at du skal sleppe å betale tilbake dagpengane til Nav, vil vi trekkje for mykje utbetalte dagpengar direkte frå konkursbuet.",
 			"label": "Godtek du at Nav trekkjer pengar direkte frå konkursbuet?"
 		},
 		"ønskerDuÅSøkeOmForskudd": {
