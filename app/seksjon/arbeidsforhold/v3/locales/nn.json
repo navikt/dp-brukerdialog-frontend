@@ -23,6 +23,9 @@
 	"side": {
 		"overskrift": "Arbeidsforhold"
 	},
+	"navnetPåBedriften": {
+		"label": "Navnet på bedriften"
+	},
 	"dineArbeidsforhold": {
 		"norge6Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt dei siste 6 månadane.</p> ",
 		"ingenDokumentasjon": "<p>Du treng ikkje legge ved dokumenter du har sendt inn i forbindelse med ein tidlegare søknad om dagpengar. </p>",
