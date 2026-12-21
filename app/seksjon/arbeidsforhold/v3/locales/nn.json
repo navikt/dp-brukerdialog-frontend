@@ -82,6 +82,9 @@
 		"description": "<p>Hvis du bare har jobba i Noreg, skal du svare Nei på dette spørsmålet. Andre land i EØS: Belgia, Bulgaria, Danmark, Estland, Finland, Frankrike, Hellas, Irland, Island, Italia, Kroatia, Kypros, Latvia, Liechtenstein, Litauen, Luxembourg, Malta, Nederland, Polen, Portugal, Romania, Slovakia, Slovenia, Spania, Sverige, Tsjekkia, Tyskland, Ungarn og Østerrike.</p>",
 		"label": "Har du jobba i eit anna EØS-land, Sveits eller Storbritannia i løpet av dei siste 36 månadane?"
 	},
+	"oppgiSisteArbeidsperiode": {
+		"periodeLabel": "Oppgi den siste arbeidsperioden du hadde i den siste rotasjonen din"
+	},
 	"harDuJobbetSkiftTurnusEllerRotasjon": {
 		"description": "<p>Skift eller turnus vere når du har har avtale om å arbeide ulike tider i ulike veker, som for eksempel dagtid ei veke og kveldstid ei veke, eller du har fri kvar tredje helg.</p> ",
 		"label": "Har du jobba skift, turnus eller rotasjon?",
