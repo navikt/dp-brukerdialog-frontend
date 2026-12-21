@@ -119,6 +119,9 @@
 		},
 		"ønskerDuÅSøkeOmForskuddVarselmelding": {
 			"description": "<p>Det er viktig at du i tillegg til denne søknaden sender ein eigen søknad om lønnsgarantimidlar. Dette kan du få hjelp til av bustyraren i konkursbuet.</p>"
+		},
+		"ønskerDuÅSøkeOmDagpengerITillegg": {
+			"label": "Ønskjer du å søkje om dagpengar i tillegg til forskot på lønnsgarantimidlar?"
 		}
 	},
 	"jegHarFåttAvskjed": {
