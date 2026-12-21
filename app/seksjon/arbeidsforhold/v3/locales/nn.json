@@ -148,7 +148,8 @@
 			"label": "Ønskjer du å søkje om dagpengar i tillegg til forskot på lønnsgarantimidlar?"
 		},
 		"harDuSøktOmLønnsgarantimidlerInformasjonskort": {
-			"label": "Du kan få avslag på søknaden"
+			"label": "Du kan få avslag på søknaden",
+			"description": "Dersom du ikkje søkjer om lønnsgarantimidlar, har du ikkje rett til forskot, og du vil få avslag på søknaden din om forskot på lønnsgarantimidlar."
 		},
 		"sisteDagMedLønn": {
 			"label": "Vel den siste dagen du har fått utbetalt lønn for."
