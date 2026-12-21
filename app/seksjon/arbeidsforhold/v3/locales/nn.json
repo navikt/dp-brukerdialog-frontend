@@ -86,6 +86,7 @@
 	},
 	"envalg": {
 		"svar": {
+			"harIkkeSvart": "Har ikkje svart.",
 			"ja": "Ja",
 			"nei": "Nei"
 		}
