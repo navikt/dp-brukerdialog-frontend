@@ -27,6 +27,7 @@
 		"label": "Les meir om arbeidstid"
 	},
 	"harDuJobbetIEøs": {
+		"description": "Hvis du bare har jobba i Noreg, skal du svare Nei på dette spørsmålet. Andre land i EØS: Belgia, Bulgaria, Danmark, Estland, Finland, Frankrike, Hellas, Irland, Island, Italia, Kroatia, Kypros, Latvia, Liechtenstein, Litauen, Luxembourg, Malta, Nederland, Polen, Portugal, Romania, Slovakia, Slovenia, Spania, Sverige, Tsjekkia, Tyskland, Ungarn og Østerrike.",
 		"label": "Har du jobba i eit anna EØS-land, Sveits eller Storbritannia i løpet av dei siste 36 månadane?"
 	}
 }
