@@ -46,7 +46,10 @@
 		"overskrift": "Arbeidsforhold"
 	},
 	"hvilkenTypeRotasjonsordningJobbetDu": {
-		"label": "Kva type rotasjonsordning hadde du?"
+		"label": "Kva type rotasjonsordning hadde du?",
+		"svar": {
+			"toFire": "2:4"
+		}
 	},
 	"navnetPåBedriften": {
 		"label": "Namnet på bedrifta"
