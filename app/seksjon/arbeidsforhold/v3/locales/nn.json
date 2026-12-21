@@ -110,6 +110,9 @@
 			"description": "Viss du har hatt fleire permitteringsperiodar skal du oppgi datoen for den siste permitteringa."
 		},
 		"nårStartetArbeidsforholdet": "Når starta du i dette arbeidsforholdet?",
+		"vetDuNårLønnspliktperiodenEr": {
+			"label": "Veit du når lønnspliktperioden til arbeidsgivaren din er?"
+		},
 		"hvorMangeProsentErDuPermittert": {
 			"label": "Hvor mange prosent er du permittert?"
 		},
