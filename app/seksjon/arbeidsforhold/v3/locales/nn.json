@@ -21,7 +21,10 @@
 		"label": "Vel det alternativet som passer best med korleis du har jobba"
 	},
 	"hvordanHarDetteArbeidsforholdetEndretSeg": {
-		"label": "Korleis har dette arbeidsforholdet endra seg?"
+		"label": "Korleis har dette arbeidsforholdet endra seg?",
+		"svar": {
+			"arbeidsgiverenMinHarSagtMegOpp": "Arbeidsgivaren min har sagt meg opp"
+		}
 	},
 	"side": {
 		"overskrift": "Arbeidsforhold"
