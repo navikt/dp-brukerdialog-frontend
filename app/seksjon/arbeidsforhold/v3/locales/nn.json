@@ -11,6 +11,9 @@
 		"description": "<p>Viss du ikkje har vore i arbeid, har du i utgangspunktet ikkje rett til dagpengar. Du må derfor rekne med å få avslag på søknaden din.</p><p>Unntaket er viss du har avtjent verneplikt i minst tre av dei siste tolv månadene. Du legg ved dokumentasjon på at du har avtjent verneplikt seinare i søknaden.</p>"
 	},
 	"hvordanHarDuJobbet": {
+		"svar": {
+			"fastArbeidstidIMindreEnn6Måneder": "Eg har hatt fast arbeidstid i mindre enn seks månadar"
+		},
 		"label": "Vel det alternativet som passer best med korleis du har jobba"
 	},
 	"side": {
