@@ -113,7 +113,8 @@
 			"description": "<p>Forskottet skal dekke den første månaden du venter på svar på søknaden din om midlar frå den statlege garantiordninga. Når du får utbetalinga frå den statlege garantiordninga, trekker vi forskottet frå utbetalinga.</p> "
 		},
 		"godtarDuTrekkFraKonkursboetLesMer": {
-			"label": "Les om kvifor vi vil trekkje pengar."
+			"label": "Les om kvifor vi vil trekkje pengar.",
+			"description": "<p>Når arbeidsgivaren din går konkurs, kan du ha krav på å få dekt tapt lønn i oppseiingstida frå konkursbuet (dividende). Dette kan vere full lønn eller delar av lønna for ein kortare eller lengre periode. Fram til buet er gjort opp, er det usikkert kor mykje pengar du har krav på. Har du krav på lønn, har du ikkje samtidig krav på dagpengar.\n\nFår du innvilga dagpengar for ein periode som du seinare får dekt lønn for, har du derfor fått dagpengar du eigentleg ikkje har rett til. For at du skal sleppe å betale tilbake dagpengane til Nav, vil vi trekkje for mykje utbetalte dagpengar direkte frå konkursbuet. Samla sett taper du ikkje pengar på dette.\n\nFor at vi skal kunne trekkje pengane direkte frå buet, treng vi godkjenning frå deg.</p>"
 		},
 		"erDetteEtMidlertidigArbeidsforhold": {
 			"description": "Vi må vite om du hadde ein midlertidig arbeidskontrakt med ein fast sluttdato, til dømes eit vikariat. Svar ja viss kontrakten din hadde ein sluttdato og nei viss du vavr fast ansatt utan ein sluttdato.",
