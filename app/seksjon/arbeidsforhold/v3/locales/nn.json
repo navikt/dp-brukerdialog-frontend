@@ -25,7 +25,8 @@
 	},
 	"envalg": {
 		"svar": {
-			"ja": "Ja"
+			"ja": "Ja",
+			"nei": "Nei"
 		}
 	},
 	"lesMerOmArbeidstidLesMer": {
