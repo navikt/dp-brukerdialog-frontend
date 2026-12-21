@@ -38,7 +38,10 @@
 		"harDuTilleggsopplysninger": {
 			"label": "Har du andre opplysningar om arbeidsforholdet?"
 		},
-		"nårStartetArbeidsforholdet": "Når starta du i dette arbeidsforholdet?"
+		"nårStartetArbeidsforholdet": "Når starta du i dette arbeidsforholdet?",
+		"tilleggsopplysninger": {
+			"label": "Tilleggsopplysningar"
+		}
 	},
 	"hvordanHarDetteArbeidsforholdetEndretSeg": {
 		"label": "Korleis har dette arbeidsforholdet endra seg?",
