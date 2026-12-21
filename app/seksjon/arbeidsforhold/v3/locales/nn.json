@@ -13,7 +13,8 @@
 	"hvordanHarDuJobbet": {
 		"svar": {
 			"fastArbeidstidIMindreEnn6Måneder": "Eg har hatt fast arbeidstid i mindre enn seks månadar",
-			"fastArbeidstidI6MånederEllerMer": "Eg har hatt fast arbeidstid i seks månader eller meir"
+			"fastArbeidstidI6MånederEllerMer": "Eg har hatt fast arbeidstid i seks månader eller meir",
+			"varierendeArbeidstidDeSiste12Månedene": "Eg har hatt varierande arbeidstid dei siste 12 månadane"
 		},
 		"label": "Vel det alternativet som passer best med korleis du har jobba"
 	},
