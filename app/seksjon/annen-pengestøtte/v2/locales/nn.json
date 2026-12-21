@@ -34,10 +34,29 @@
 				"label": "Frå kva dato har du motteke pengestøtta?"
 			},
 			"informasjonskort": {
-				"description": "Du må dokumentere periodane du har motteke pengestøtte frå andre\nEØS-land, Sveits eller Storbritannia. <br/> <br/> Har du søkt om ei\npengestøtte frå eit anna EØS-land, men ikkje fått søknaden behandla\nferdig, må du informere oss så snart du har fått svar frå dei utanlandske\nmyndigheitne. <br/><br/>"
+				"description": "Du må dokumentere periodane du har motteke pengestøtte frå andre\nEØS-land, Sveits eller Storbritannia. <br/> <br/> Har du søkt om ei\npengestøtte frå eit anna EØS-land, men ikkje fått søknaden behandla\nferdig, må du informere oss så snart du har fått svar frå dei utanlandske\nmyndigheitne. <br/><br/>",
+				"label": "Informasjon"
+			},
+			"varSykepengeneSvangerskapsrelatert": {
+				"label": "Var sjukepengane relaterte til svangerskap?",
+				"options": {
+					"ja": "Ja, eg mottok sjukepengar relatert til svangerskap",
+					"nei": "Nei sjukepengane var ikkje relaterte til svangerskap"
+				}
+			},
+			"mottarFortsatt": {
+				"label": "Mottek du framleis pengestøtta?"
+			},
+			"periode": {
+				"fraDato": "Frå dato",
+				"periodeLabel": "I kva periode mottok du pengestøtta?",
+				"tilDato": "Til dato"
 			}
 		},
-		"dokumentasjonskravTittel": "Pengestøtte frå andre EØS-land - {{støtteType}} ({{land}})"
+		"dokumentasjonskravTittel": "Pengestøtte frå andre EØS-land - {{støtteType}} ({{land}})",
+		"mottar": {
+			"description": "<p><ul><li>Sjukepengarr</li><li>Foreldrepengar eller svangerskapspengar</li><li>Dagpenger / arbeidsløysetrygd</li><li>Pleiepengar, omsorgspengar eller opplæringspengar</li></ul></p>"
+		}
 	},
 	"detaljer": {
 		"endreSvar": "Endre svar",
