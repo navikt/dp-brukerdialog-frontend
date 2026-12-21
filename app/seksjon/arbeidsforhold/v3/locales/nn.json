@@ -94,6 +94,9 @@
 			"nei": "Nei"
 		}
 	},
+	"permittert": {
+		"nårStartetArbeidsforholdet": "Når starta du i dette arbeidsforholdet?"
+	},
 	"lesMerOmArbeidstidLesMer": {
 		"label": "Les meir om arbeidstid"
 	},
