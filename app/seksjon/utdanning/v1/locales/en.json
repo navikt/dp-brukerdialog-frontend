@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Education/Training",
 		"overskrift": "Education/Training"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",
@@ -32,5 +35,8 @@
 	},
 	"dokumentasjonskrav": {
 		"sluttdatoUtdanning": "Documentation of end date for education"
+	},
+	"oppsummering": {
+		"ingenSvar": "You have not answered all the questions in this section"
 	}
 }

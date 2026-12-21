@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Additional information",
 		"overskrift": "Additional information"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",
@@ -14,5 +17,8 @@
 	},
 	"tilleggsopplysninger": {
 		"label": "Write your additional information here"
+	},
+	"oppsummering": {
+		"ingenSvar": "You have not answered all the questions in this section"
 	}
 }

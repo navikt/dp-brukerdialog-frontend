@@ -1,6 +1,10 @@
 {
 	"side": {
+		"tittel": "Application for unemployment benefit: Job seeker",
 		"overskrift": "Application for unemployment benefit"
+	},
+	"tekniskFeil": {
+		"beskjed": "Unfortunately, we could not see if you are registered as a job seeker. You can try to register or go on to the application."
 	},
 	"informasjon": {
 		"overskrift": "You must be registered as a genuine job seeker to be entitled to unemployment benefit",

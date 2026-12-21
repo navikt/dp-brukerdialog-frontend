@@ -1,13 +1,13 @@
-import type { SetupServerApi } from "msw/node";
+import type { SetupServer } from "msw/node";
 import { setupServer } from "msw/node";
 import { handlers } from "./handlers";
 
 export const server = setupServer(...handlers);
-export const setup = () => setupServer(...handlers) as SetupServerApi;
+export const setup = () => setupServer(...handlers) as SetupServer;
 
 export async function startMockServer() {
   const server = setupServer(...handlers);
-  server.listen({ onUnhandledRequest: "bypass" });
+  server.listen({ onUnhandledFrame: "bypass" });
 
   process.once("SIGINT", () => server.close());
   process.once("SIGTERM", () => server.close());
