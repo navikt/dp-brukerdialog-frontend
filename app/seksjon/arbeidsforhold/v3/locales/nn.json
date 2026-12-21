@@ -21,7 +21,8 @@
 		"label": "Vel det alternativet som passer best med korleis du har jobba"
 	},
 	"felles": {
-		"arbeidsavtale": "Arbeidsavtale"
+		"arbeidsavtale": "Arbeidsavtale",
+		"fraDato": "Frå dato"
 	},
 	"ikkeEndret": {
 		"harDuTilleggsopplysninger": {
