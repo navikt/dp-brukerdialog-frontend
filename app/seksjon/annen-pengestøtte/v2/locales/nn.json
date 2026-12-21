@@ -14,7 +14,8 @@
 		"manglerFeilmelding": "Du må leggje til pengestøtte frå Noreg",
 		"modal": {
 			"informasjonskort": {
-				"description": "Viss du har søkt om ei pengestøtte, men ikkje fått søknaden behandla ferdig, må du informere oss så snart du har fått svar. "
+				"description": "Viss du har søkt om ei pengestøtte, men ikkje fått søknaden behandla ferdig, må du informere oss så snart du har fått svar. ",
+				"label": "Informasjon"
 			},
 			"hvilken": {
 				"label": "Kva pengestøtte frå andre enn Nav mottek du?",
@@ -27,6 +28,12 @@
 				"label": "Kven utbetaler pengestøtten?"
 			},
 			"heading": "Pengestøtte frå Noreg",
+			"periode": {
+				"fraDato": "Frå dato",
+				"tilDatoDescription": "Viss du ikkje veit kor lenge du skal motta pengestønaden, legg du ikkje til ein dato her",
+				"periodeLabel": "I kva periode har du motteke pengestøtta?",
+				"tilDato": "Til dato"
+			},
 			"dokumentasjonskrav": {
 				"pensjon": "Dokumentasjon av pensjon frå andre enn Nav",
 				"gff": "Dokumentasjon av pengestøtte frå Garantikassen for fiskere"
