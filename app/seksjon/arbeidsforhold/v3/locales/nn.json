@@ -24,6 +24,7 @@
 		"overskrift": "Arbeidsforhold"
 	},
 	"dineArbeidsforhold": {
+		"ingenDokumentasjon": "<p>Du treng ikkje legge ved dokumenter du har sendt inn i forbindelse med ein tidlegare søknad om dagpengar. </p>",
 		"overskrift": "<h3>Arbeidsforholda dine</h3>",
 		"norge36Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt dei siste 12 månadane. </p>"
 	},
