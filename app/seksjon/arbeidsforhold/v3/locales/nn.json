@@ -22,5 +22,8 @@
 	},
 	"side": {
 		"overskrift": "Arbeidsforhold"
+	},
+	"lesMerOmArbeidstidLesMer": {
+		"label": "Les meir om arbeidstid"
 	}
 }
