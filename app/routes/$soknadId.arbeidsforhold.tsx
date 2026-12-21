@@ -38,8 +38,7 @@ export type ArbeidsforholdSeksjon = {
   arbeidsforholdFraRegister: ArbeidsforholdFraRegister[] | null;
 };
 
-const { seksjonId, nyesteVersjon, nesteSeksjonId, forrigeSeksjonId } =
-  hentSeksjonKonfig("arbeidsforhold");
+const { seksjonId, nesteSeksjonId, forrigeSeksjonId } = hentSeksjonKonfig("arbeidsforhold");
 
 export async function loader({
   request,
@@ -56,7 +55,7 @@ export async function loader({
     return {
       seksjon: {
         seksjonId,
-        versjon: nyesteVersjon,
+        versjon: hentSeksjonKonfig("arbeidsforhold").nyesteVersjon,
         seksjonsvar: undefined,
       },
       dokumentasjonskrav: null,
@@ -111,7 +110,7 @@ export default function ArbeidsforholdSeksjon() {
   const { seksjon } = loaderData;
   const { soknadId } = useParams();
 
-  switch (seksjon?.versjon ?? nyesteVersjon) {
+  switch (seksjon?.versjon ?? hentSeksjonKonfig("arbeidsforhold").nyesteVersjon) {
     case 1:
       return (
         <ArbeidsforholdProvider
