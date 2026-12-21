@@ -62,6 +62,7 @@
 		"label": "Namnet på bedrifta"
 	},
 	"harDuJobbetSkiftTurnusEllerRotasjonLesMer": {
+		"description": "<p>Vi må vite kva slags arbeidstidsordning du har, for å kunne gi deg dagpengar frå rett dato.</p>",
 		"label": "Grunnen til at vi spør om dette"
 	},
 	"dineArbeidsforhold": {
