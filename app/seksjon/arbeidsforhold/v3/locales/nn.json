@@ -45,6 +45,9 @@
 	"side": {
 		"overskrift": "Arbeidsforhold"
 	},
+	"hvilkenTypeRotasjonsordningJobbetDu": {
+		"label": "Kva type rotasjonsordning hadde du?"
+	},
 	"navnetPåBedriften": {
 		"label": "Namnet på bedrifta"
 	},
