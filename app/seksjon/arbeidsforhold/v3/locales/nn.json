@@ -111,6 +111,9 @@
 			"description": "Vi må vite om du hadde ein midlertidig arbeidskontrakt med ein fast sluttdato, til dømes eit vikariat. Svar ja viss kontrakten din hadde ein sluttdato og nei viss du vavr fast ansatt utan ein sluttdato.",
 			"label": "Er dette eit midlertidig arbeidsforhold med ein kontraktfesta sluttdato?"
 		},
+		"godtarDuTrekkFraKonkursboet": {
+			"label": "Godtek du at Nav trekkjer pengar direkte frå konkursbuet?"
+		},
 		"ønskerDuÅSøkeOmForskudd": {
 			"label": "Ønskjer du å søkje om forskot på lønnsgarantimidlar?"
 		},
