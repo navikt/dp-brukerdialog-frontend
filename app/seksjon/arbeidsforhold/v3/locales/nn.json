@@ -25,5 +25,8 @@
 	},
 	"lesMerOmArbeidstidLesMer": {
 		"label": "Les meir om arbeidstid"
+	},
+	"harDuJobbetIEøs": {
+		"label": "Har du jobba i eit anna EØS-land, Sveits eller Storbritannia i løpet av dei siste 36 månadane?"
 	}
 }
