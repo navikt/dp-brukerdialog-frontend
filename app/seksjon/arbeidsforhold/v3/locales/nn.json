@@ -133,6 +133,9 @@
 		},
 		"ønskerDuÅSøkeOmDagpengerITillegg": {
 			"label": "Ønskjer du å søkje om dagpengar i tillegg til forskot på lønnsgarantimidlar?"
+		},
+		"harDuSøktOmLønnsgarantimidler": {
+			"label": "Har du søkt om midlar frå den statlege garantiordninga ved konkurs?"
 		}
 	},
 	"jegHarFåttAvskjed": {
