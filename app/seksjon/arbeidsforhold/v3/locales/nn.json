@@ -20,6 +20,9 @@
 		},
 		"label": "Vel det alternativet som passer best med korleis du har jobba"
 	},
+	"hvordanHarDetteArbeidsforholdetEndretSeg": {
+		"label": "Korleis har dette arbeidsforholdet endra seg?"
+	},
 	"side": {
 		"overskrift": "Arbeidsforhold"
 	},
