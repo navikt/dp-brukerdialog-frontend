@@ -32,6 +32,9 @@
 			},
 			"fraNår": {
 				"label": "Frå kva dato har du motteke pengestøtta?"
+			},
+			"informasjonskort": {
+				"description": "Du må dokumentere periodane du har motteke pengestøtte frå andre\nEØS-land, Sveits eller Storbritannia. <br/> <br/> Har du søkt om ei\npengestøtte frå eit anna EØS-land, men ikkje fått søknaden behandla\nferdig, må du informere oss så snart du har fått svar frå dei utanlandske\nmyndigheitne. <br/><br/>"
 			}
 		},
 		"dokumentasjonskravTittel": "Pengestøtte frå andre EØS-land - {{støtteType}} ({{land}})"
