@@ -12,6 +12,7 @@
 	},
 	"hvordanHarDuJobbet": {
 		"svar": {
+			"harIkkeJobbetDeSiste36Månedene": "Eg har ikkje vore i jobb dei siste 36 månadane",
 			"fastArbeidstidIMindreEnn6Måneder": "Eg har hatt fast arbeidstid i mindre enn seks månadar",
 			"jobbetMerIGjennomsnittDeSiste36MånedeneEnnDeSiste12Månedene": "Eg har jobba meir i gjennomsnitt dei siste 36 månadene enn dei siste 12 månadene",
 			"fastArbeidstidI6MånederEllerMer": "Eg har hatt fast arbeidstid i seks månader eller meir",
