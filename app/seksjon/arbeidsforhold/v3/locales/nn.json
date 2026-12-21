@@ -135,6 +135,9 @@
 		"oppgiSluttdato": {
 			"label": "Oppgi den avtalefesta sluttdatoen for dette arbeidsforholdet"
 		},
+		"godtarDuTrekkFraKonkursboetInformasjonskort": {
+			"label": "Du kan få krav om tilbakebetaling"
+		},
 		"ønskerDuÅSøkeOmForskuddVarselmelding": {
 			"description": "<p>Det er viktig at du i tillegg til denne søknaden sender ein eigen søknad om lønnsgarantimidlar. Dette kan du få hjelp til av bustyraren i konkursbuet.</p>"
 		},
