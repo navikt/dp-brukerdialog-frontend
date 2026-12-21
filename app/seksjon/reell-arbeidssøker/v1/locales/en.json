@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Genuine job seeker",
 		"overskrift": "Genuine job seeker"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",
@@ -123,5 +126,8 @@
 	},
 	"kanIkkeJobbeIHeleNorgeKortOmSituasjonen": {
 		"label": "Write a short description of your situation"
+	},
+	"oppsummering": {
+		"ingenSvar": "You have not answered all the questions in this section"
 	}
 }

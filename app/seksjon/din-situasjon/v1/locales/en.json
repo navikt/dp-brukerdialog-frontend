@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Your situation",
 		"overskrift": "Your situation"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",
@@ -37,5 +40,8 @@
 				"helg": "If 5th March is on a Saturday, we will be informed of your income on Monday 7th March. In this case, you must apply for unemployment benefit from Tuesday 8th March if you want your income for February included in the calculation."
 			}
 		}
+	},
+	"oppsummering": {
+		"ingenSvar": "You have not answered all the questions in this section"
 	}
 }

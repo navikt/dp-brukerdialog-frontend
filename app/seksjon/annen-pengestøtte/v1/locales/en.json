@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Other financial support",
 		"overskrift": "Other financial support"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",
@@ -16,7 +19,11 @@
 	},
 	"detaljer": {
 		"endreSvar": "Edit",
-		"fjern": "Delete"
+		"fjern": "Delete",
+		"fraOgMed": "From",
+		"mottattFraOgMed": "Received from",
+		"motattFraOgMed": "Received from",
+		"tilOgMed": "to"
 	},
 	"tidligereArbeidsgiver": {
 		"mottar": {
@@ -29,8 +36,9 @@
 			"forklarendeTekst": "<strong>Your payments and financial benefits from your previous employer</strong><br />You must add payments and financial benefits from your previous employer."
 		},
 		"leggTilKnapp": "Add payments or financial benefits",
+		"manglerFeilmelding": "You must add payments or financial benefits",
 		"modal": {
-			"heading": "payments or financial benefits from your previous employer",
+			"heading": "payments or other financial benefits from your previous employer",
 			"hvemMottar": {
 				"label": "Who are you receiving payments or financial benefits from?"
 			},
@@ -40,8 +48,12 @@
 			},
 			"hvaFår": {
 				"label": "What do you receive or keep?"
+			},
+			"dokumentasjonskrav": {
+				"label": "The agreement for remuneration, severance pay or other financial benefits"
 			}
-		}
+		},
+		"dokumentasjonskravTittel": "Documentation of remuneration, severance pay or other financial benefits from employer - {{navn}}"
 	},
 	"norge": {
 		"heading": "Financial support from Norway",
@@ -55,7 +67,9 @@
 			"forklarendeTekst": "<strong>Your financial supports from Norway</strong><br />You must add all financial support you receive that are not from Nav."
 		},
 		"leggTilKnapp": "Add your financial support from Norway",
+		"manglerFeilmelding": "You must add financial support from Norway",
 		"modal": {
+			"heading": "financial support from Norway",
 			"hvilken": {
 				"label": "What financial support that is not from Nav do you receive?",
 				"options": {
@@ -77,9 +91,11 @@
 			"periode": {
 				"periodeLabel": "For what period have you received the financial support?",
 				"fraDato": "From date",
-				"tilDato": "To date"
+				"tilDato": "To date",
+				"tilDatoDescription": "If you do not know how long you will receive the financial support, leave this date empty."
 			}
-		}
+		},
+		"dokumentasjonskravTittel": "Financial support from Norway - {{støtteType}}{{hvem}}"
 	},
 	"eøs": {
 		"heading": "Financial support from other EEA countries",
@@ -93,6 +109,7 @@
 			"forklarendeTekst": "<strong>Your financial support from other EEA countries</strong><br/>You must add all financial support you have received over the last 36 months from other EEA countries, Switzerland or the United Kingdom."
 		},
 		"leggTilKnapp": "Add financial support from other EEA countries",
+		"manglerFeilmelding": "You must add financial support from other EEA countries",
 		"modal": {
 			"heading": "financial support from other EEA countries",
 			"hvilken": {
@@ -125,6 +142,12 @@
 				"fraDato": "From date",
 				"tilDato": "To date"
 			}
-		}
+		},
+		"dokumentasjonskravTittel": "Financial support from other EEA countries - {{støtteType}} ({{land}})"
+	},
+	"oppsummering": {
+		"ubesvart": "Not answered",
+		"tidligereArbeidsgiverNr": "Payments or other financial benefits from your previous employer {{nr}}",
+		"norgeNr": "Financial support from Norway {{nr}}"
 	}
 }

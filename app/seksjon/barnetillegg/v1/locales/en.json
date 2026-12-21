@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Child supplement",
 		"overskrift": "Child supplement"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"forklarendeTekst": {
 		"avsnitt1": "If you financially support children under the age of 18, or have to pay child support, you can receive child supplement even if the child does not live with you.",
 		"avsnitt2": "The child must be resident in Norway, another EEA country, Switzerland or Great Britain. You will not receive child supplement if the child stays outside these countries for more than 90 days in a 12-month period.",
@@ -54,7 +57,7 @@
 	},
 	"leggTilBarn": {
 		"knapp": "Add children you financially support",
-		"feil": "You must add children you financially support"
+		"feil": "You need to add child/children you provide for"
 	},
 	"barnLagtManuelt": {
 		"endreSvar": "Edit",
@@ -63,16 +66,21 @@
 	"modal": {
 		"leggTil": "Add",
 		"rediger": "Edit",
-		"tittel": "{{operasjon}} a child you financially support",
+		"tittel": "{{operasjon}} child you provide for",
 		"lagreOgLukk": "Save and close"
 	},
 	"dokumentasjonskrav": {
-		"leggTilBarn": "Birth certificate / documentation of residency for {{navn}}"
+		"leggTilBarn": "Birth certificate / documentation of residency for {{navn}}",
+		"redigerBarn": "Documentation for {{navn}}"
 	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",
 			"nei": "No"
 		}
+	},
+	"oppsummering": {
+		"ingenSvar": "You have not answered all the questions in this section",
+		"barn": "Child {{nummer}}"
 	}
 }
