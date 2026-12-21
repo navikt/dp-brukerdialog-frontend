@@ -144,6 +144,9 @@
 		"harDuSøktOmLønnsgarantimidlerInformasjonskort": {
 			"label": "Du kan få avslag på søknaden"
 		},
+		"sisteDagMedLønn": {
+			"label": "Vel den siste dagen du har fått utbetalt lønn for."
+		},
 		"harDuSøktOmLønnsgarantimidler": {
 			"svar": {
 				"neiMenSkalSøke": "Nei, men jeg skal søke om midlar frå den statlege garantiordninga ved konkurs"
