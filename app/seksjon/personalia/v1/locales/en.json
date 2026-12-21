@@ -3,6 +3,12 @@
 		"tittel": "Application for unemployment benefit: Personalia",
 		"overskrift": "Personalia"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
+	"personaliaIkkeHentet": {
+		"beskrivelse": "We could not get your personal details. Try again later."
+	},
 	"intro": {
 		"forLenke": "If the information we have about you is not correct, you need to change them with the National Population Register. You can add or change your account number on",
 		"minSideLenke": "My page"
@@ -24,7 +30,8 @@
 		"alder": "Age",
 		"folkeregistrertAdresse": "Address registered in the National Population Register",
 		"kontonummer": "Account number",
-		"manglerKontonummer": "We have not registered your account number, and we recommend that you add it on My page."
+		"manglerKontonummer": "We have not registered your account number, and we recommend that you add it on My page.",
+		"ingenSvar": "You have not answered all the questions in this section"
 	},
 	"registeropplysninger": {
 		"fornavn": "First name",
@@ -39,6 +46,10 @@
 		"landkode": "Country code",
 		"land": "Country",
 		"kontonummer": "Account number"
+	},
+	"over67": {
+		"label": "We have registered that you are more than 67 years old",
+		"description": "<p>You are not entitled to unemployment benefit for longer than the month you turn 67 years old. If you have not applied for retirement pension, you can <a href=\"https://www.nav.no/soknader#alderspensjon\" target=\"_blank\" rel=\"noopener noreferrer\">do it here</a>.</p>"
 	},
 	"folkeregistrertAdresseErNorgeStemmerDet": {
 		"label": "According to the National Population Register, you reside in Norway. Is Norway your country of residence?",

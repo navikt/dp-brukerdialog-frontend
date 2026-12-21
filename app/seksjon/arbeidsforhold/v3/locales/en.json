@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Employment",
 		"overskrift": "Employment"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",
@@ -21,14 +24,30 @@
 	},
 	"modal": {
 		"leggTil": "Add work situation",
+		"rediger": "Edit work situation",
 		"lagreOgLukk": "Save and close"
 	},
 	"detaljer": {
 		"varteFra": "The work situation lasted from {{dato}}",
-		"til": " to {{dato}}"
+		"til": " to {{dato}}",
+		"startet": "The work situation started {{dato}}",
+		"arbeidstidenBleRedusert": "Your work hours were reduced {{dato}}",
+		"permittertFra": "{{prosent}}% temporarily laid off from {{dato}}",
+		"permittertTil": "to {{dato}}"
 	},
 	"oppsummering": {
-		"overskrift": "Employment"
+		"overskrift": "Employment",
+		"ubesvart": "Not answered"
+	},
+	"dokumentasjonskrav": {
+		"arbeidsavtale": "Employment contract - {{bedrift}}",
+		"arbeidsavtaleAnnetEØSLand": "Income and work hours from another EEA country - {{land}}",
+		"oppsigelse": "Resignation/termination - {{bedrift}}",
+		"avskjedigelse": "Dismissal notice - {{bedrift}}",
+		"redusertArbeidstid": "Reduced work hours - {{bedrift}}",
+		"oppsigelseFraBostyrer": "Documentation from the administrator of the bankruptcy estate - {{bedrift}}",
+		"permitteringsvarsel": "Notice of temporary lay-off - {{bedrift}}",
+		"rotasjonsordning": "Documentation of the work rotation system - {{bedrift}}"
 	},
 	"hvordanHarDuJobbet": {
 		"label": "Which of the following alternatives best describes your employment?",
@@ -50,7 +69,7 @@
 	},
 	"harDuJobbetIEøsLesMer": {
 		"label": "The reason we ask about this",
-		"description": "If you have worked in another EEA country, Switzerland or the United Kingdom, you may be entitled to have the income you earned there taken into account when assessing your entitlement to unemployment benefit in Norway."
+		"description": "If you have worked in another EEA country, Switzerland or Great Britain, you may be entitled to transfer the income you have had in that country. This way, your income abroad will be included in the consideration of your entitlement to unemployment benefit in Norway."
 	},
 	"harIkkeJobbetDeSiste36MånedeneInformasjonskort": {
 		"label": "Your application may be rejected",
@@ -130,6 +149,7 @@
 		"tilOgMedDato": "To date",
 		"informasjon": "Information",
 		"arbeidsavtale": "Employment contract",
+		"arbeidsinntektFraAnnetEØSLand": "Documentation of income and work hours from another EEA country",
 		"oppsigelse": "Resignation/termination",
 		"hvaHarDuSvartPåTilbudet": "What was your answer to this offer?",
 		"hvaErÅrsakenTilAtDuIkkeHarTattImotTilbudet": "What was the reason you said no to the offer?",
@@ -153,6 +173,8 @@
 		"harDuFåttTilbudOmForlengelse": "Have you been offered to extend your contract or to continue in a different position with the same employer?"
 	},
 	"arbeidstidenErRedusert": {
+		"fraDatoDescription": "When did this work situation start?",
+		"tilDatoDescription": "When were your work hours reduced?",
 		"informasjonskort": "If your work hours are reduced by at least 50 percent, you can apply for unemployment benefit to compensate for your reduced work hours.",
 		"dokumentasjonskravindikator": "Documentation of reduced work hours",
 		"hvaErÅrsaken": "What was the reason for the reduction in your work hours?"
@@ -185,9 +207,41 @@
 			"label": "Do you accept that Nav withdraw money directly from the bankruptcy estate?",
 			"description": "If you get unemployment benefit for a period that you later get paid a salary for, you have gotten unemployment benefit that you are not actually entitled to. For you to avoid paying back the overpaid amount to Nav, we will instead withdraw the overpaid amount directly from the bankruptcy estate."
 		},
+		"godtarDuTrekkFraKonkursboetLesMer": {
+			"label": "Read about why we will withdraw money",
+			"description": "<p>When your employer is bankrupt, you may be entitled to have your salary covered in the resignation period by the bankruptcy estate. This may be your full salary, or part of your salary for a shorter or longer period. Until the estate is settled, it is uncertain how much money you are entitled to. If you are entitled to a salary, you are not entitled to unemployment benefit.</p><p>If you get unemployment benefit for a period that you later receive a salary for, you have received unemployment benefit you are not actually entitled to. Instead of having you pay back the unemployment benefit to Nav, we will withdraw this amount from the bankruptcy estate. Overall, you will not lose any money on this.</p><p>For us to withdraw directly from the estate, we need your approval.</p>"
+		},
 		"godtarDuTrekkFraKonkursboetInformasjonskort": {
 			"label": "You may have to pay back",
 			"description": "If you do not accept that Nav withdraw money directly from the bankruptcy estate, you may get a claim to pay back the overpaid amount."
+		},
+		"godtarDuTrekkFraLønnsgarantiordningen": {
+			"label": "Do you accept that Nav withdraws the advance on your wage guarantee funds from the wage guarantee scheme?",
+			"description": "<p>The advance is meant to cover the first month you are waiting for an answer to your application for wage guarantee funds. When you receive wage guarantee funds, we will withdraw the advance from your payment.</p><p>You will not lose any money by answering “Yes”.</p>"
+		},
+		"godtarDuTrekkFraLønnsgarantiordningenInformasjonskort": {
+			"label": "Your application may be rejected",
+			"description": "<p>If you answer “No”, your application for an advance on wage guarantee funds will be rejected.</p><p>To avoid paying you double for the first month, we need to withdraw the advance from your wage guarantee funds.</p>"
+		},
+		"harDuSøktOmLønnsgarantimidler": {
+			"label": "Have you applied for wage guarantee funds?",
+			"description": "To be entitled to an advance on wage guarantee funds, you must apply for wage guarantee funds from the wage guarantee scheme. This is something the administrator of the bankruptcy estate can help you with.",
+			"svar": {
+				"neiMenSkalSøke": "No, but I will apply for wage guarantee funds"
+			}
+		},
+		"harDuSøktOmLønnsgarantimidlerInformasjonskort": {
+			"label": "Your application may be rejected",
+			"description": "If you do not apply for wage guarantee funds, you are not entitled to advance payment, and your application for an advance on wage guarantee funds will be rejected."
+		},
+		"dekkerLønnsgarantiordningenKravet": {
+			"label": "Do the wage guarantee funds cover your salary claim?"
+		},
+		"harDuFåttUtbetaltLønn": {
+			"label": "Have you received a salary for any days following your employer’s bankruptcy or the company’s forced liquidation?"
+		},
+		"sisteDagMedLønn": {
+			"label": "Choose the last day you were paid a salary"
 		}
 	},
 	"permittert": {
