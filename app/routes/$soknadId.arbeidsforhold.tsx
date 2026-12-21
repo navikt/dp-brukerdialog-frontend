@@ -19,7 +19,6 @@ import { ArbeidsforholdViewV3 } from "~/seksjon/arbeidsforhold/v3/Arbeidsforhold
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 import { navigerEtterLagring, normaliserFormData } from "~/utils/action.utils.server";
-import { logger } from "~/utils/logger.utils";
 import { seksjonshandlingSchema } from "~/utils/Seksjonshandling";
 
 export type SeksjonSvar = ArbeidsforholdSvar & {
@@ -33,7 +32,8 @@ export type ArbeidsforholdSeksjon = {
     seksjonsvar?: SeksjonSvar;
   };
   dokumentasjonskrav: Dokumentasjonskrav[] | null;
-  arbeidsforholdFraRegister: ArbeidsforholdFraRegister[];
+  // null betyr at oppslaget feilet, ikke at brukeren mangler arbeidsforhold
+  arbeidsforholdFraRegister: ArbeidsforholdFraRegister[] | null;
 };
 
 const { seksjonId, nyesteVersjon, nesteSeksjonId, forrigeSeksjonId } =
@@ -45,23 +45,10 @@ export async function loader({
 }: LoaderFunctionArgs): Promise<ArbeidsforholdSeksjon> {
   invariant(params.soknadId, "Søknad ID er påkrevd");
 
-  const [seksjonResponse, arbeidsforholdResponse] = await Promise.all([
+  const [seksjonResponse, arbeidsforholdFraRegister] = await Promise.all([
     hentSeksjon(request, params.soknadId, seksjonId),
     hentArbeidsforhold(request),
   ]);
-
-  if (!arbeidsforholdResponse.ok) {
-    logger.error(
-      { status: arbeidsforholdResponse.status },
-      "Henting av arbeidsforhold fra orkestrator feilet"
-    );
-    throw new Response("Vi klarte ikke å hente arbeidsforhold. Vennligst prøv igjen.", {
-      status: 502,
-    });
-  }
-
-  const arbeidsforholdFraRegister: ArbeidsforholdFraRegister[] =
-    await arbeidsforholdResponse.json();
 
   if (!seksjonResponse.ok) {
     return {

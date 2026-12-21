@@ -85,14 +85,30 @@ describe("arbeidsforhold loader", () => {
     expect((await loader(loaderArgs)).arbeidsforholdFraRegister).toEqual([]);
   });
 
-  it("gir en feil fremfor en tom liste når registeroppslaget feiler", async () => {
-    vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
+  it("returnerer null og bevarer lagrede svar når registeroppslaget feiler", async () => {
+    const lagretSeksjon = {
+      seksjon: { seksjonId: "arbeidsforhold", versjon: 3, seksjonsvar: {} },
+      dokumentasjonskrav: [],
+    };
+    vi.mocked(hentSeksjon).mockResolvedValue(Response.json(lagretSeksjon));
     vi.mocked(fetch).mockResolvedValue(new Response(null, { status: 500 }));
 
-    await expect(loader(loaderArgs)).rejects.toMatchObject({ status: 502 });
+    const resultat = await loader(loaderArgs);
+
+    expect(resultat).toEqual({ ...lagretSeksjon, arbeidsforholdFraRegister: null });
     expect(logger.error).toHaveBeenCalledWith(
       { status: 500 },
       "Henting av arbeidsforhold fra orkestrator feilet"
     );
+  });
+
+  it("returnerer null når kallet mot orkestrator kaster", async () => {
+    vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
+    vi.mocked(fetch).mockRejectedValue(new TypeError("fetch failed"));
+
+    const resultat = await loader(loaderArgs);
+
+    expect(resultat.arbeidsforholdFraRegister).toBeNull();
+    expect(logger.error).toHaveBeenCalled();
   });
 });
