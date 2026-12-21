@@ -13,9 +13,41 @@
 		"manglerFeilmelding": "Du må leggje til pengestøtte frå Noreg"
 	},
 	"eøs": {
+		"heading": "Pengestøtte frå andre EØS-land",
+		"leggTilKnapp": "Legg til pengestøtte frå andre EØS-land",
 		"manglerFeilmelding": "Du må leggje til pengestøtte frå andre EØS-land",
 		"modal": {
-			"heading": "pengestøtte frå andre EØS-land"
+			"heading": "pengestøtte frå andre EØS-land",
+			"hvilken": {
+				"label": "Mottek du, eller har du tidlegare fått pengestøtte frå eit anna EØS-land?",
+				"options": {
+					"sykepenger": "Sjukepengar",
+					"foreldrepenger": "Foreldrepengar eller svangerskapspengar",
+					"dagpenger": "Dagpengar / arbeidsløysetrygd",
+					"pleiepenger": "Pleiepengar, omsorgspengar eller opplæringspengar"
+				}
+			},
+			"dokumentasjonskrav": {
+				"label": "Dokumentasjon av pengestøtte frå eit anna EØS-land"
+			},
+			"fraNår": {
+				"label": "Frå kva dato har du motteke pengestøtta?"
+			}
+		},
+		"dokumentasjonskravTittel": "Pengestøtte frå andre EØS-land - {{støtteType}} ({{land}})"
+	},
+	"detaljer": {
+		"endreSvar": "Endre svar",
+		"fjern": "Fjern",
+		"fraOgMed": "Frå og med",
+		"mottattFraOgMed": "Motteke frå og med",
+		"motattFraOgMed": "Motteke frå og med",
+		"tilOgMed": "Til og med"
+	},
+	"envalg": {
+		"svar": {
+			"ja": "Ja",
+			"nei": "Nei"
 		}
 	}
 }
