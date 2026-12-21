@@ -53,6 +53,7 @@
 	"hvilkenTypeRotasjonsordningJobbetDu": {
 		"label": "Kva type rotasjonsordning hadde du?",
 		"svar": {
+			"annenRotasjon": "Anna rotasjonsordning",
 			"toTre": "2:3",
 			"enEn": "1:1",
 			"toFire": "2:4"
