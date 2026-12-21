@@ -20,6 +20,9 @@
 		},
 		"label": "Vel det alternativet som passer best med korleis du har jobba"
 	},
+	"ikkeEndret": {
+		"nårStartetArbeidsforholdet": "Når starta du i dette arbeidsforholdet?"
+	},
 	"hvordanHarDetteArbeidsforholdetEndretSeg": {
 		"label": "Korleis har dette arbeidsforholdet endra seg?",
 		"svar": {
