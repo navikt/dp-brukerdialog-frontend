@@ -20,7 +20,13 @@
 		},
 		"label": "Vel det alternativet som passer best med korleis du har jobba"
 	},
+	"felles": {
+		"arbeidsavtale": "Arbeidsavtale"
+	},
 	"ikkeEndret": {
+		"harDuTilleggsopplysninger": {
+			"label": "Har du andre opplysningar om arbeidsforholdet?"
+		},
 		"nårStartetArbeidsforholdet": "Når starta du i dette arbeidsforholdet?"
 	},
 	"hvordanHarDetteArbeidsforholdetEndretSeg": {
