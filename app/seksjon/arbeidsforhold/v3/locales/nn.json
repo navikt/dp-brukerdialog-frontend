@@ -122,6 +122,9 @@
 			"description": "Dersom du får innvilga dagpengar for ein periode som du seinare får dekt lønn for, har du fått dagpengar du eigentleg ikkje har rett til. For at du skal sleppe å betale tilbake dagpengane til Nav, vil vi trekkje for mykje utbetalte dagpengar direkte frå konkursbuet.",
 			"label": "Godtek du at Nav trekkjer pengar direkte frå konkursbuet?"
 		},
+		"dekkerLønnsgarantiordningenKravet": {
+			"label": "Dekker midlar frå den statlege garantiordninga ved konkurs lønnskravet ditt?"
+		},
 		"ønskerDuÅSøkeOmForskudd": {
 			"label": "Ønskjer du å søkje om forskot på lønnsgarantimidlar?"
 		},
