@@ -24,6 +24,7 @@
 		"label": "Korleis har dette arbeidsforholdet endra seg?",
 		"svar": {
 			"jegHarSagtOppSelv": "Eg har sagt opp sjølv",
+			"kontraktenErUtgått": "Kontrakten har gått ut",
 			"arbeidsgiverenMinHarSagtMegOpp": "Arbeidsgivaren min har sagt meg opp",
 			"jegHarFåttAvskjed": "Eg har fått avskjed"
 		}
