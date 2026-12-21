@@ -59,6 +59,9 @@
 			"toFire": "2:4"
 		}
 	},
+	"annenRotasjonBeskrivelse": {
+		"description": "Beskriv kort den avtalte rotasjonsordninga di"
+	},
 	"navnetPåBedriften": {
 		"label": "Namnet på bedrifta"
 	},
