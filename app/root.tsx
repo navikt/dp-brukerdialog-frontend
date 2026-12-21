@@ -57,6 +57,9 @@ export async function loader({ request }: LoaderFunctionArgs) {
     : await getDekoratorHTML(dekoratorLanguage);
   const arbeidssøkerStatus = saksbehandlermodus ? null : await hentArbeidssøkerStatus(request);
 
+  // Trigge deploy 1
+  // TODO: Fjerne denne linjen før merge
+
   if (!decoratorFragments) {
     logger.error("Kunne ikke hente dekoratør");
   }
