@@ -48,6 +48,7 @@
 	"hvilkenTypeRotasjonsordningJobbetDu": {
 		"label": "Kva type rotasjonsordning hadde du?",
 		"svar": {
+			"toTre": "2:3",
 			"toFire": "2:4"
 		}
 	},
