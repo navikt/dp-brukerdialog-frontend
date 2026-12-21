@@ -11,6 +11,7 @@ import { useTranslation } from "react-i18next";
 import { action, loader } from "~/routes/$soknadId.personalia";
 import { personaliaSchema } from "~/seksjon/personalia/v1/personalia.schema";
 import { useSoknad } from "~/seksjon/soknad.context";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 import { Seksjonshandling } from "~/utils/Seksjonshandling";
 import { lagSeksjonPayload } from "~/utils/seksjon.utils";
 import { validerSvar } from "~/utils/validering.utils";
@@ -25,6 +26,7 @@ import {
   fødselsnummerFraPdl,
   handling,
   kontonummerFraKontoregister,
+  kontonummerRegistreresIkkeTekst,
   lagPersonaliaBostedslandKomponenter,
   lagPersonaliaKomponenter,
   landFraPdl,
@@ -99,7 +101,11 @@ export function PersonaliaViewV1() {
   }
 
   form.setValue(alderFraPdl, alder?.toString() || "");
-  form.setValue(kontonummerFraKontoregister, personalia.kontonummer || "");
+  // Kontonummer registreres ikke i papirsøknader.
+  form.setValue(
+    kontonummerFraKontoregister,
+    erSaksbehandlermodus() ? "" : personalia.kontonummer || ""
+  );
 
   async function lagreSvar() {
     const klarTilLagring = await validerSvar(form, økeSubmitTeller, setKomponentIdTilFokus);
@@ -175,21 +181,28 @@ export function PersonaliaViewV1() {
               </BodyShort>
             </VStack>
           )}
-          <VStack>
-            <Label as="p">{t("opplysninger.kontonummer")}</Label>
-            <BodyShort>
-              {formattertKontonummer || (
-                <span>
-                  {t("opplysninger.manglerKontonummer.forLenke")}{" "}
-                  <EksterneLenke
-                    href="https://www.nav.no/minside"
-                    tekst={t("opplysninger.manglerKontonummer.minSideLenke")}
-                  />
-                  .
-                </span>
-              )}
-            </BodyShort>
-          </VStack>
+          {erSaksbehandlermodus() ? (
+            <VStack>
+              <Label as="p">{t("opplysninger.kontonummer")}</Label>
+              <BodyShort>{kontonummerRegistreresIkkeTekst}</BodyShort>
+            </VStack>
+          ) : (
+            <VStack>
+              <Label as="p">{t("opplysninger.kontonummer")}</Label>
+              <BodyShort>
+                {formattertKontonummer || (
+                  <span>
+                    {t("opplysninger.manglerKontonummer.forLenke")}{" "}
+                    <EksterneLenke
+                      href="https://www.nav.no/minside"
+                      tekst={t("opplysninger.manglerKontonummer.minSideLenke")}
+                    />
+                    .
+                  </span>
+                )}
+              </BodyShort>
+            </VStack>
+          )}
         </VStack>
         <Form id={formId} action={formAction}>
           <input type="hidden" name="versjon" value={seksjon.versjon} />

@@ -1,5 +1,5 @@
 import { hentSoknadOrkestratorOboToken } from "~/utils/auth.utils.server";
-import { getEnv } from "~/utils/env.utils";
+import { lagOrkestratorUrl } from "~/utils/orkestrator-url.utils.server";
 
 export type PutSøknadPersonaliaRequestBody = {
   fornavn: string;
@@ -21,7 +21,7 @@ export async function lagreSøknadPersonalia<T>(
   soknadId: string,
   putSøknadPersonaliaRequestBody: T
 ) {
-  const url = `${getEnv("DP_SOKNAD_ORKESTRATOR_URL")}/soknad/${soknadId}/personalia`;
+  const url = lagOrkestratorUrl(`/soknad/${soknadId}/personalia`);
   const onBehalfOfToken = await hentSoknadOrkestratorOboToken(request);
 
   return await fetch(url, {

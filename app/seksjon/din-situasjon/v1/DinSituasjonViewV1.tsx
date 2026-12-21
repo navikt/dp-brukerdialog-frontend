@@ -1,11 +1,13 @@
 import { Heading, VStack } from "@navikt/ds-react";
 import { useForm } from "@rvf/react-router";
+import { parseISO } from "date-fns";
 import { Form, useActionData, useLoaderData, useNavigation } from "react-router";
 import { Komponent } from "~/components/Komponent";
 import { SeksjonNavigasjon } from "~/components/SeksjonNavigasjon";
 import { SeksjonTekniskFeil } from "~/components/SeksjonTekniskFeil";
 import { SøknadFooter } from "~/components/SøknadFooter";
 import { useNullstillSkjulteFelter } from "~/hooks/useNullstillSkjulteFelter";
+import { useTypedRouteLoaderData } from "~/hooks/useTypedRouteLoaderData";
 import { useTranslation } from "react-i18next";
 import { action, loader } from "~/routes/$soknadId.din-situasjon";
 import { dinSituasjonSchema } from "~/seksjon/din-situasjon/v1/din-situasjon.schema";
@@ -22,7 +24,10 @@ export function DinSituasjonViewV1() {
   const actionData = useActionData<typeof action>();
   const { setKomponentIdTilFokus, økeSubmitTeller } = useSoknad();
   const { t } = useTranslation("din-situasjon/v1");
-  const dinSituasjonKomponenter = lagDinSituasjonKomponenter(t);
+  // papirsøknad finnes bare i saksbehandlermodus. Da regnes gyldige datoer fra mottatt dato.
+  const { papirsøknad } = useTypedRouteLoaderData("routes/$soknadId");
+  const referansedato = papirsøknad ? parseISO(papirsøknad.mottattDato) : new Date();
+  const dinSituasjonKomponenter = lagDinSituasjonKomponenter(t, referansedato);
 
   const form = useForm({
     method: "PUT",

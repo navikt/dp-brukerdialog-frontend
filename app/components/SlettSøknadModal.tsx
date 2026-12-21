@@ -4,10 +4,23 @@ import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { getEnv } from "~/utils/env.utils";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 
 interface IProps {
   søknadId?: string;
 }
+
+// Saksbehandlertekster er bare på norsk bokmål, som ellers i saksbehandlermodus.
+const saksbehandlerTekster = {
+  bekreftelseTittel: "Slett registreringen?",
+  bekreftelseBeskrivelse:
+    "Alt som er registrert for denne papirsøknaden, blir slettet. Papirsøknaden i Gosys påvirkes ikke.",
+  slettKnapp: "Slett registreringen",
+  avbrytKnapp: "Nei, ikke slett registreringen",
+  slettetTittel: "Registreringen er slettet",
+  slettetBeskrivelse: "Alt som var registrert for denne papirsøknaden, er slettet.",
+  startNySøknadKnapp: "Registrer ny papirsøknad",
+};
 
 export function SlettSøknadModal({ søknadId }: IProps) {
   const sletteSøknadSpørsmålModal = useRef<HTMLDialogElement>(null);
@@ -15,6 +28,17 @@ export function SlettSøknadModal({ søknadId }: IProps) {
   const navigate = useNavigate();
   const { t } = useTranslation("felles");
   const [laster, setLaster] = useState(false);
+  const tekster = erSaksbehandlermodus()
+    ? saksbehandlerTekster
+    : {
+        bekreftelseTittel: t("slettSøknadModal.bekreftelseTittel"),
+        bekreftelseBeskrivelse: t("slettSøknadModal.bekreftelseBeskrivelse"),
+        slettKnapp: t("slettSøknadModal.slettKnapp"),
+        avbrytKnapp: t("slettSøknadModal.avbrytKnapp"),
+        slettetTittel: t("slettSøknadModal.slettetTittel"),
+        slettetBeskrivelse: t("slettSøknadModal.slettetBeskrivelse"),
+        startNySøknadKnapp: t("slettSøknadModal.startNySøknadKnapp"),
+      };
 
   async function slettSøknad() {
     try {
@@ -43,35 +67,29 @@ export function SlettSøknadModal({ søknadId }: IProps) {
       >
         {t("footer.slettSøknadKnapp")}
       </Button>
-      <Modal
-        ref={sletteSøknadSpørsmålModal}
-        header={{ heading: t("slettSøknadModal.bekreftelseTittel") }}
-      >
+      <Modal ref={sletteSøknadSpørsmålModal} header={{ heading: tekster.bekreftelseTittel }}>
         <Modal.Body>
           <VStack gap="space-24">
-            <BodyLong>{t("slettSøknadModal.bekreftelseBeskrivelse")}</BodyLong>
+            <BodyLong>{tekster.bekreftelseBeskrivelse}</BodyLong>
             <HStack gap="space-32">
               <Button variant="danger" type="button" onClick={() => slettSøknad()}>
-                {t("slettSøknadModal.slettKnapp")}
+                {tekster.slettKnapp}
               </Button>
               <Button
                 type="button"
                 variant="tertiary"
                 onClick={() => sletteSøknadSpørsmålModal.current?.close()}
               >
-                {t("slettSøknadModal.avbrytKnapp")}
+                {tekster.avbrytKnapp}
               </Button>
             </HStack>
           </VStack>
         </Modal.Body>
       </Modal>
-      <Modal
-        ref={slettetSøknadBekreftelseModal}
-        header={{ heading: t("slettSøknadModal.slettetTittel") }}
-      >
+      <Modal ref={slettetSøknadBekreftelseModal} header={{ heading: tekster.slettetTittel }}>
         <Modal.Body>
           <VStack gap="space-24">
-            <BodyLong>{t("slettSøknadModal.slettetBeskrivelse")}</BodyLong>
+            <BodyLong>{tekster.slettetBeskrivelse}</BodyLong>
             <HStack gap="space-32">
               <Button
                 variant="primary"
@@ -79,6 +97,9 @@ export function SlettSøknadModal({ søknadId }: IProps) {
                 loading={laster}
                 onClick={() => {
                   setLaster(true);
+                  if (erSaksbehandlermodus()) {
+                    return navigate("/saksbehandler");
+                  }
                   window.location.href = `${getEnv("DP_MINE_DAGPENGER_URL")}`;
                 }}
               >
@@ -89,10 +110,10 @@ export function SlettSøknadModal({ søknadId }: IProps) {
                 variant="tertiary"
                 onClick={() => {
                   slettetSøknadBekreftelseModal.current?.close();
-                  return navigate("/arbeidssoker");
+                  return navigate(erSaksbehandlermodus() ? "/saksbehandler" : "/arbeidssoker");
                 }}
               >
-                {t("slettSøknadModal.startNySøknadKnapp")}
+                {tekster.startNySøknadKnapp}
               </Button>
             </HStack>
           </VStack>

@@ -1,6 +1,7 @@
 import { type Faro, getWebInstrumentations, initializeFaro } from "@grafana/faro-web-sdk";
 import { TracingInstrumentation } from "@grafana/faro-web-tracing";
 import { getEnv } from "~/utils/env.utils";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 
 let faro: Faro | null = null;
 
@@ -10,6 +11,11 @@ export function initFaro() {
   }
 
   if (getEnv("IS_LOCALHOST") === "true") {
+    return;
+  }
+
+  // Saksbehandlerflaten skal ikke sende telemetri inn i innbyggerappens Faro-app.
+  if (erSaksbehandlermodus()) {
     return;
   }
 
