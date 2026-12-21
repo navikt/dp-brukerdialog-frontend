@@ -126,6 +126,9 @@
 		"dekkerLønnsgarantiordningenKravet": {
 			"label": "Dekker midlar frå den statlege garantiordninga ved konkurs lønnskravet ditt?"
 		},
+		"harDuFåttUtbetaltLønn": {
+			"label": "Har du fått utbetalt lønn for dager etter datoen arbeidsgiveren din gikk konkurs eller ble tvangsavviklet?"
+		},
 		"ønskerDuÅSøkeOmForskudd": {
 			"label": "Ønskjer du å søkje om forskot på lønnsgarantimidlar?"
 		},
