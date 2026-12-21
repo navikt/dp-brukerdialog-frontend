@@ -122,9 +122,9 @@
 				}
 			},
 			"varSykepengeneSvangerskapsrelatert": {
-				"label": "Var sykepengene svangerskaps-relaterte?",
+				"label": "Var sykepengene svangerskapsrelaterte?",
 				"options": {
-					"ja": "Ja, jeg mottok svangerskaps-relaterte sykepenger",
+					"ja": "Ja, jeg mottok svangerskapsrelaterte sykepenger",
 					"nei": "Nei, sykepengene var ikke svangerskaps-relaterte"
 				}
 			},

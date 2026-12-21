@@ -11,27 +11,27 @@
 		}
 	},
 	"norge": {
-		"manglerFeilmelding": "Du må leggje til pengestøtte frå Noreg",
+		"manglerFeilmelding": "Du må leggje til pengestønad frå Noreg",
 		"modal": {
 			"informasjonskort": {
-				"description": "Viss du har søkt om ei pengestøtte, men ikkje fått søknaden behandla ferdig, må du informere oss så snart du har fått svar. ",
+				"description": "Viss du har søkt om ein pengestønad, men ikkje fått søknaden behandla ferdig, må du informere oss så snart du har fått svar. ",
 				"label": "Informasjon"
 			},
 			"hvilken": {
-				"label": "Kva pengestøtte frå andre enn Nav mottek du?",
+				"label": "Kva pengestønad frå andre enn Nav mottek du?",
 				"options": {
 					"dagpenger": "Dagpengar under arbeidsløyse eller garantilott frå Garantikassen for fiskere (GFF)",
 					"pensjon": "Pensjon frå andre enn Nav"
 				}
 			},
 			"hvemUtbetaler": {
-				"label": "Kven utbetaler pengestøtten?"
+				"label": "Kven utbetaler pengestønaden?"
 			},
 			"heading": "Pengestøtte frå Noreg",
 			"periode": {
 				"fraDato": "Frå dato",
 				"tilDatoDescription": "Viss du ikkje veit kor lenge du skal motta pengestønaden, legg du ikkje til ein dato her",
-				"periodeLabel": "I kva periode har du motteke pengestøtta?",
+				"periodeLabel": "I kva periode har du motteke pengestønaden?",
 				"tilDato": "Til dato"
 			},
 			"dokumentasjonskrav": {
@@ -39,9 +39,9 @@
 				"gff": "Dokumentasjon av pengestøtte frå Garantikassen for fiskere"
 			}
 		},
-		"heading": "Pengestøtte frå Noreg",
-		"dokumentasjonskravTittel": "Pengestøtte frå Noreg{{støtteType}}{{hvem}}",
-		"leggTilKnapp": "Legg til pengestøtte frå Noreg"
+		"heading": "Pengestønad frå Noreg",
+		"dokumentasjonskravTittel": "Pengestønad frå Noreg{{støtteType}}{{hvem}}",
+		"leggTilKnapp": "Legg til pengestønad frå Noreg"
 	},
 	"eøs": {
 		"heading": "Pengestøtte frå andre EØS-land",
@@ -80,19 +80,19 @@
 			},
 			"periode": {
 				"fraDato": "Frå dato",
-				"periodeLabel": "I kva periode mottok du pengestøtta?",
+				"periodeLabel": "I kva periode mottok du pengestønaden?",
 				"tilDato": "Til dato"
 			}
 		},
 		"dokumentasjonskravTittel": "Pengestøtte frå andre EØS-land - {{støtteType}} ({{land}})",
 		"mottar": {
-			"forklarendeTekst": "Du må legge til alle pengestøttane<strong>Dine pengestøtter fra andre EØS-land</strong> du har motteke frå andre EØS-land, Sveits eller Storbritannia dei siset 36 månadane <br/>",
+			"forklarendeTekst": "Du må legge til alle pengestønadane <br/> <strong>Dine pengestønadar fra andre EØS-land</strong> du har motteke frå andre EØS-land, Sveits eller Storbritannia dei siset 36 månadane <br/>",
 			"lesMer": {
 				"description": "Viss du mottek desse pengestønadane frå utlandet, kan det påverke retten din til dagpengar. ",
 				"label": "Grunnen til at vi spør om dette"
 			},
 			"description": "<p><ul><li>Sjukepengarr</li><li>Foreldrepengar eller svangerskapspengar</li><li>Dagpenger / arbeidsløysetrygd</li><li>Pleiepengar, omsorgspengar eller opplæringspengar</li></ul></p>",
-			"label": "Har du dei siste 36 månadane motteke eller søkt om pengestøtte frå EØS-land, Sveits eller Storbritannia som liknar på:"
+			"label": "Har du dei siste 36 månadane motteke eller søkt om pengestønad frå EØS-land, Sveits eller Storbritannia som liknar på:"
 		}
 	},
 	"detaljer": {
