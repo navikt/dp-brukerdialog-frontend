@@ -95,6 +95,9 @@
 		}
 	},
 	"permittert": {
+		"nårErDuPermittert": {
+			"periodeLabel": "Når er du permittert?"
+		},
 		"nårStartetArbeidsforholdet": "Når starta du i dette arbeidsforholdet?"
 	},
 	"lesMerOmArbeidstidLesMer": {
