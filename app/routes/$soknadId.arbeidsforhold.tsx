@@ -91,7 +91,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
   const formData = await request.formData();
   const seksjonsvar = formData.get("seksjonsvar");
   const pdfGrunnlag = formData.get("pdfGrunnlag");
-  const versjon = Number(formData.get("versjon"));
+  const versjon = formData.get("versjon");
   const handling = seksjonshandlingSchema.parse(formData.get("handling"));
   const dokumentasjonskrav = formData.get("dokumentasjonskrav") as string;
 
@@ -99,7 +99,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
     seksjon: JSON.stringify({
       seksjonId,
       seksjonsvar: normaliserFormData(JSON.parse(seksjonsvar as string)),
-      versjon,
+      versjon: Number(versjon),
     }),
     dokumentasjonskrav: dokumentasjonskrav === "null" ? null : dokumentasjonskrav,
     pdfGrunnlag: pdfGrunnlag,

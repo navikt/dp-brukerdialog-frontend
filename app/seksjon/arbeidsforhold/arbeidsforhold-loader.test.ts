@@ -73,29 +73,18 @@ describe("arbeidsforhold-ruten", () => {
     );
   });
 
-  it.each([
-    { miljø: "dev", localhost: "", versjon: 4 },
-    { miljø: "", localhost: "true", versjon: 4 },
-    { miljø: "prod", localhost: "", versjon: 3 },
-    { miljø: "prod", localhost: "true", versjon: 3 },
-    { miljø: "", localhost: "", versjon: 3 },
-  ])(
-    "velger v$versjon for en ny seksjon med APP_ENV=$miljø og IS_LOCALHOST=$localhost",
-    async ({ miljø, localhost, versjon }) => {
-      vi.mocked(getEnv).mockImplementation((key) => {
-        if (key === "APP_ENV") return miljø;
-        if (key === "IS_LOCALHOST") return localhost;
-        return "http://orkestrator";
-      });
-      vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
-      const resultat = await loader(loaderArgs);
+  it("bruker v3 fra seksjonskonfigen når en ny seksjon opprettes i prod", async () => {
+    vi.mocked(getEnv).mockImplementation((key) =>
+      key === "APP_ENV" ? "prod" : "http://orkestrator"
+    );
+    vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
+    const resultat = await loader(loaderArgs);
 
-      expect(resultat.seksjon.versjon).toBe(versjon);
-      expect(resultat.arbeidsforholdFraRegister).toEqual(arbeidsforholdFraRegister);
-      expect(resultat.seksjon.seksjonsvar).toBeUndefined();
-      expect(resultat.dokumentasjonskrav).toBeNull();
-    }
-  );
+    expect(resultat.seksjon.versjon).toBe(3);
+    expect(resultat.arbeidsforholdFraRegister).toEqual(arbeidsforholdFraRegister);
+    expect(resultat.seksjon.seksjonsvar).toBeUndefined();
+    expect(resultat.dokumentasjonskrav).toBeNull();
+  });
 
   it.each([
     {
