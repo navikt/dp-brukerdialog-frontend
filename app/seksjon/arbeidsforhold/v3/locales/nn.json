@@ -84,7 +84,8 @@
 	},
 	"oppgiSisteArbeidsperiode": {
 		"fraLabel": "Frå dato",
-		"periodeLabel": "Oppgi den siste arbeidsperioden du hadde i den siste rotasjonen din"
+		"periodeLabel": "Oppgi den siste arbeidsperioden du hadde i den siste rotasjonen din",
+		"tilLabel": "Til dato"
 	},
 	"harDuJobbetSkiftTurnusEllerRotasjon": {
 		"description": "<p>Skift eller turnus vere når du har har avtale om å arbeide ulike tider i ulike veker, som for eksempel dagtid ei veke og kveldstid ei veke, eller du har fri kvar tredje helg.</p> ",
