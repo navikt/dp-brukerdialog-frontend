@@ -21,6 +21,7 @@
 		"label": "Vel det alternativet som passer best med korleis du har jobba"
 	},
 	"felles": {
+		"varighetPåArbeidsforholdet": "Varigheit på arbeidsforholdet",
 		"tilDato": "Til dato",
 		"arbeidsavtale": "Arbeidsavtale",
 		"fraDato": "Frå dato"
