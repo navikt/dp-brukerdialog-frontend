@@ -23,6 +23,9 @@
 	"side": {
 		"overskrift": "Arbeidsforhold"
 	},
+	"dineArbeidsforhold": {
+		"overskrift": "<h3>Arbeidsforholda dine</h3>"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Ja",
