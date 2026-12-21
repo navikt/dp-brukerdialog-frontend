@@ -96,7 +96,8 @@
 	},
 	"permittert": {
 		"nårErDuPermittert": {
-			"periodeLabel": "Når er du permittert?"
+			"periodeLabel": "Når er du permittert?",
+			"description": "Viss du har hatt fleire permitteringsperiodar skal du oppgi datoen for den siste permitteringa."
 		},
 		"nårStartetArbeidsforholdet": "Når starta du i dette arbeidsforholdet?"
 	},
