@@ -1,1 +1,53 @@
-{}
+{
+	"personalia": {
+		"hilsen": "Hei, {{navn}}!",
+		"lenkeTekst": "Her kan du lese om du har rett til dagpengar. ",
+		"tekst": "Dagpengar er ei pengestøtte når du er arbeidsledig eller permittert. For å ha rett til dagpengar, må du fylle nokre krav."
+	},
+	"vilkår": {
+		"bekreftelse": "Eg vil svare så godt eg kan på spørsmåla i søknaden. "
+	},
+	"riktigeOpplysninger": {
+		"overskrift": "Vi treng riktige opplysningar for å vurdere om du har rett til dagpengar",
+		"lenkeTekst": "Les meir om viktigheita av å gi riktige opplysningar.",
+		"tekst": "Det er viktig at du gir oss riktige opplysningar slik at vi kan behandle saken din. "
+	},
+	"lesMer": {
+		"lagreUnderveis": {
+			"tekst": "Viss du blir avbrutt medan du fyller ut søknaden, kan du fortsette seinare. Vi lagrar den påbegynte søknaden i 7 dagar.",
+			"tittel": "Vi lagrar svar undervegs"
+		},
+		"informasjonenViHenterOgDelerOmDeg": {
+			"tittel": "Informasjonen vi hentar og deler om deg"
+		},
+		"slikBehandlerViPersonopplysningeneDine": {
+			"delerMed": "Vi deler informasjon om dagpengar med",
+			"annenBruk": "Vi kan og bruke opplysningane dine i andre samanhengar i Nav viss det er relevant og nødvendig.",
+			"deler": {
+				"ssb": "Statistisk sentralbyrå",
+				"lånekassen": "Statens lånekasse for utdanning",
+				"pensjonskasser": "Offentlege pensjonskassar",
+				"skatteetaten": "Skatteetaten"
+			},
+			"personvernLenkeTekst": "Les meir om korleis vi behandlar personopplysningar."
+		},
+		"automatiskSaksbehandling": {
+			"tittel": "Automatisk saksbehandling",
+			"tekst": "Nokre søknadar blir behandla automatisk. Det betyr at du får svar på søknaden utan at ein saksbehandlar ser på saken din. Viss du er ueinig i svaret du får på søknaden, kan du klage.",
+			"rettigheterLenkeTekst": "Les meir om automatisk behandling og dine rettigheiter."
+		}
+	},
+	"krav": {
+		"overskrift": "Dette må du vite",
+		"liste": {
+			"dokumentasjon": "Nokre av opplysningane du gir i søknaden må du dokumentere. Du får beskjed undervegs i søknaden om kva dokumentasjon du må sende inn",
+			"saksbehandlingstid": "Det tek omtrent 7 veker å behandle søknaden din hvis vi har mottatt all informasjonen vi treng frå deg",
+			"søkeFørLønnOpphører": "Du bør søke 14 dagar før den siste dagen du har krav på løn",
+			"oppholdINorge": "Du må som hovudregel opphalde deg i Noreg for å ha rett til dagpengar",
+			"tidsbruk": "Det tek omtrent 20-30 minutt å fylle ut søknaden",
+			"meldekort": "Du må sende meldekort kvar 14. dag, også medan du ventar på svar på søknaden",
+			"dagpengerFraSøknadsdato": "Du kan tidlegast få dagpengar frå den dagen du sender inn søknaden om dagpengar, og du er registrert som arbeidssøkar"
+		}
+	},
+	"startSøknadKnapp": "Start søknad"
+}

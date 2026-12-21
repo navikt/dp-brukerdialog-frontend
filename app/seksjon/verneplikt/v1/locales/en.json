@@ -3,6 +3,9 @@
 		"tittel": "Application for unemployment benefit: Military service",
 		"overskrift": "Military service"
 	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
 	"envalg": {
 		"svar": {
 			"ja": "Yes",
@@ -18,5 +21,8 @@
 	},
 	"dokumentasjonskrav": {
 		"tjenestebevis": "Certificate of military service"
+	},
+	"oppsummering": {
+		"ingenSvar": "You have not answered all the questions in this section"
 	}
 }
