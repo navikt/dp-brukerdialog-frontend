@@ -135,6 +135,9 @@
 			"label": "Ønskjer du å søkje om dagpengar i tillegg til forskot på lønnsgarantimidlar?"
 		},
 		"harDuSøktOmLønnsgarantimidler": {
+			"svar": {
+				"neiMenSkalSøke": "Nei, men jeg skal søke om midlar frå den statlege garantiordninga ved konkurs"
+			},
 			"description": "For å ha rett til forskot på lønnsgarantimidlar må du søkje lønnsgarantiordninga om lønnsgarantimidlar. Dette kan bustyraren i konkursbuet hjelpe deg med.",
 			"label": "Har du søkt om midlar frå den statlege garantiordninga ved konkurs?"
 		}
