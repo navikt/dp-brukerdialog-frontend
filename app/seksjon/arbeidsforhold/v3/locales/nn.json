@@ -83,6 +83,7 @@
 		"label": "Har du jobba i eit anna EØS-land, Sveits eller Storbritannia i løpet av dei siste 36 månadane?"
 	},
 	"oppgiSisteArbeidsperiode": {
+		"fraLabel": "Frå dato",
 		"periodeLabel": "Oppgi den siste arbeidsperioden du hadde i den siste rotasjonen din"
 	},
 	"harDuJobbetSkiftTurnusEllerRotasjon": {
