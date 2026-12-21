@@ -8,7 +8,7 @@ import {
   arbeidsgiverenMinHarSagtMegOpp,
   arbeidsgiverErKonkurs,
   arbeidstidenErRedusert,
-  harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene,
+  hvorHarDuJobbet,
   harDuJobbetSkiftTurnusEllerRotasjon,
   hvordanHarDetteArbeidsforholdetEndretSeg,
   jegErPermittert,
@@ -168,7 +168,7 @@ export function lagDokumentasjonskrav(
     const eøsArbeidsforholdDokumentasjonskrav = {
       id: crypto.randomUUID(),
       seksjonId: "arbeidsforhold",
-      spørsmålId: harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene,
+      spørsmålId: hvorHarDuJobbet,
       skjemakode: "T7",
       tittel: t("dokumentasjonskrav.arbeidsavtaleAnnetEØSLand", { land: landNavn }),
       type: DokumentasjonskravType.ArbeidsforholdAnnetEØSLand,

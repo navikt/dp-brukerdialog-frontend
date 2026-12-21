@@ -1,4 +1,3 @@
-import { FormApi } from "@rvf/react-router";
 import React, { createContext, useContext, useState } from "react";
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
 import { Arbeidsforhold } from "./arbeidsforhold.komponenter";
@@ -9,7 +8,6 @@ export enum ModalOperasjon {
 }
 
 type ModalData = {
-  form?: FormApi<any>;
   operasjon: ModalOperasjon;
   arbeidsforhold?: Arbeidsforhold;
 };

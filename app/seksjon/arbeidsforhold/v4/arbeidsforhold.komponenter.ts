@@ -1,5 +1,6 @@
 import type { TFunction } from "i18next";
 import { KomponentType } from "~/components/Komponent.types";
+import { EØS_LANDKODER, FLERE_LANDKODER } from "~/utils/land.utils";
 import {
   jegErOppsagtHarDuFåttTilbudOmÅFortsetteHosArbeidsgiverenDinIAnnenStillingEllerEtAnnetStedINorge,
   jegErOppsagtHvaErGrunnenTilAtDuIkkeHarTattImotTilbudet,
@@ -76,8 +77,12 @@ export const varierendeArbeidstidDeSiste12Månedene = "varierendeArbeidstidDeSis
 export const jobbetMerIGjennomsnittDeSiste36MånedeneEnnDeSiste12Månedene =
   "jobbetMerIGjennomsnittDeSiste36MånedeneEnnDeSiste12Månedene";
 export const harIkkeJobbetDeSiste36Månedene = "harIkkeJobbetDeSiste36Månedene";
-export const harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene =
-  "harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene";
+export const hvorHarDuJobbet = "hvorHarDuJobbet";
+export const hvorHarDuJobbetSvaralternativer = [
+  "norge",
+  "eøsSveitsStorbritannia",
+  "utenforEøs",
+] as const;
 export const navnetPåBedriften = "navnetPåBedriften";
 export const hvilketLandJobbetDuI = "hvilketLandJobbetDuI";
 export const oppgiPersonnummeretPinDuHaddeIDetteLandet =
@@ -175,12 +180,31 @@ export type ArbeidsforholdSvar = {
     | typeof varierendeArbeidstidDeSiste12Månedene
     | typeof jobbetMerIGjennomsnittDeSiste36MånedeneEnnDeSiste12Månedene
     | typeof harIkkeJobbetDeSiste36Månedene;
-  [harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene]?: "ja" | "nei";
+  [hvorHarDuJobbet]?: (typeof hvorHarDuJobbetSvaralternativer)[number][];
 };
 
 export type ArbeidsforholdResponse = ArbeidsforholdSvar & {
   registrerteArbeidsforhold?: ArbeidsforholdModalSvar[];
 };
+
+export function finnOmråderUtenArbeidsforhold(
+  valgteOmråder: ArbeidsforholdSvar[typeof hvorHarDuJobbet],
+  arbeidsforhold: Pick<ArbeidsforholdModalSvar, typeof hvilketLandJobbetDuI>[]
+) {
+  const registrerteOmråder = new Set<(typeof hvorHarDuJobbetSvaralternativer)[number]>();
+  for (const forhold of arbeidsforhold) {
+    const land = forhold[hvilketLandJobbetDuI];
+    if (land === "NOR") {
+      registrerteOmråder.add("norge");
+    } else if (land && EØS_LANDKODER.includes(land)) {
+      registrerteOmråder.add("eøsSveitsStorbritannia");
+    } else if (land && FLERE_LANDKODER.includes(land)) {
+      registrerteOmråder.add("utenforEøs");
+    }
+  }
+
+  return (valgteOmråder ?? []).filter((område) => !registrerteOmråder.has(område));
+}
 
 export function lagArbeidsforholdKomponenter(t: TFunction): KomponentType[] {
   return [
@@ -220,23 +244,23 @@ export function lagArbeidsforholdKomponenter(t: TFunction): KomponentType[] {
       description: t("lesMerOmArbeidstidLesMer.description"),
     },
     {
-      id: harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene,
-      type: "envalg",
-      label: t("harDuJobbetIEøs.label"),
-      description: t("harDuJobbetIEøs.description"),
-      options: [
-        { value: "ja", label: t("envalg.svar.ja") },
-        { value: "nei", label: t("envalg.svar.nei") },
-      ],
+      id: hvorHarDuJobbet,
+      type: "flervalg",
+      label: t("hvorHarDuJobbet.label"),
+      description: t("hvorHarDuJobbet.description"),
+      options: hvorHarDuJobbetSvaralternativer.map((value) => ({
+        value,
+        label: t(`hvorHarDuJobbet.svar.${value}`),
+      })),
       visHvis: (svar: ArbeidsforholdSvar) =>
         (svar[hvordanHarDuJobbet] && svar[hvordanHarDuJobbet] !== harIkkeJobbetDeSiste36Månedene) ||
         false,
     },
     {
-      id: "harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36MånedeneLesMer",
+      id: "hvorHarDuJobbetLesMer",
       type: "lesMer",
-      label: t("harDuJobbetIEøsLesMer.label"),
-      description: t("harDuJobbetIEøsLesMer.description"),
+      label: t("hvorHarDuJobbetLesMer.label"),
+      description: t("hvorHarDuJobbetLesMer.description"),
       visHvis: (svar: ArbeidsforholdSvar) =>
         (svar[hvordanHarDuJobbet] && svar[hvordanHarDuJobbet] !== harIkkeJobbetDeSiste36Månedene) ||
         false,
@@ -249,80 +273,6 @@ export function lagArbeidsforholdKomponenter(t: TFunction): KomponentType[] {
       description: t("harIkkeJobbetDeSiste36MånedeneInformasjonskort.description"),
       visHvis: (svar: ArbeidsforholdSvar) =>
         svar[hvordanHarDuJobbet] === harIkkeJobbetDeSiste36Månedene,
-    },
-  ];
-}
-
-export function lagArbeidsforholdForklarendeTekstKomponenter(t: TFunction): KomponentType[] {
-  const overskrift = t("dineArbeidsforhold.overskrift");
-  const ingenDokumentasjon = t("dineArbeidsforhold.ingenDokumentasjon");
-
-  return [
-    {
-      id: "harJobbetIEøsOgFastArbeidstidIMindreEnn6MånederForklarendeTekst",
-      type: "forklarendeTekst",
-      description: overskrift + t("dineArbeidsforhold.eøs12Måneder") + ingenDokumentasjon,
-      visHvis: (svar: ArbeidsforholdSvar) =>
-        svar[harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene] ===
-          "ja" && svar[hvordanHarDuJobbet] === fastArbeidstidIMindreEnn6Måneder,
-    },
-    {
-      id: "harJobbetIEøsOgFastArbeidstidI6MånederEllerMerForklarendeTekst",
-      type: "forklarendeTekst",
-      description: overskrift + t("dineArbeidsforhold.eøs6Måneder") + ingenDokumentasjon,
-      visHvis: (svar: ArbeidsforholdSvar) =>
-        svar[harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene] ===
-          "ja" && svar[hvordanHarDuJobbet] === fastArbeidstidI6MånederEllerMer,
-    },
-    {
-      id: "harJobbetIEøsOgVarierendeArbeidstidDeSiste12MånedeneForklarendeTekst",
-      type: "forklarendeTekst",
-      description: overskrift + t("dineArbeidsforhold.eøs12Måneder") + ingenDokumentasjon,
-      visHvis: (svar: ArbeidsforholdSvar) =>
-        svar[harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene] ===
-          "ja" && svar[hvordanHarDuJobbet] === varierendeArbeidstidDeSiste12Månedene,
-    },
-    {
-      id: "harJobbetIEøsOgJobbetMerIGjennomsnittDeSiste36MånedeneEnnDeSiste12MånedeneForklarendeTekst",
-      type: "forklarendeTekst",
-      description: overskrift + t("dineArbeidsforhold.eøs36Måneder") + ingenDokumentasjon,
-      visHvis: (svar: ArbeidsforholdSvar) =>
-        svar[harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene] ===
-          "ja" &&
-        svar[hvordanHarDuJobbet] === jobbetMerIGjennomsnittDeSiste36MånedeneEnnDeSiste12Månedene,
-    },
-    {
-      id: "harIkkeJobbetIEøsOgfastArbeidstidIMindreEnn6MånederForklarendeTekst",
-      type: "forklarendeTekst",
-      description: overskrift + t("dineArbeidsforhold.norge12Måneder") + ingenDokumentasjon,
-      visHvis: (svar: ArbeidsforholdSvar) =>
-        svar[harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene] ===
-          "nei" && svar[hvordanHarDuJobbet] === fastArbeidstidIMindreEnn6Måneder,
-    },
-    {
-      id: "harIkkeJobbetIEøsOgfastArbeidstidI6MånederEllerMerForklarendeTekst",
-      type: "forklarendeTekst",
-      description: overskrift + t("dineArbeidsforhold.norge6Måneder") + ingenDokumentasjon,
-      visHvis: (svar: ArbeidsforholdSvar) =>
-        svar[harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene] ===
-          "nei" && svar[hvordanHarDuJobbet] === fastArbeidstidI6MånederEllerMer,
-    },
-    {
-      id: "harIkkeJobbetIEøsOgVarierendeArbeidstidDeSiste12MånedeneForklarendeTekst",
-      type: "forklarendeTekst",
-      description: overskrift + t("dineArbeidsforhold.norge12Måneder") + ingenDokumentasjon,
-      visHvis: (svar: ArbeidsforholdSvar) =>
-        svar[harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene] ===
-          "nei" && svar[hvordanHarDuJobbet] === varierendeArbeidstidDeSiste12Månedene,
-    },
-    {
-      id: "harIkkeJobbetIEøsOgJobbetMerIGjennomsnittDeSiste36MånedeneEnnDeSiste12MånedeneForklarendeTekst",
-      type: "forklarendeTekst",
-      description: overskrift + t("dineArbeidsforhold.norge36Måneder") + ingenDokumentasjon,
-      visHvis: (svar: ArbeidsforholdSvar) =>
-        svar[harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene] ===
-          "nei" &&
-        svar[hvordanHarDuJobbet] === jobbetMerIGjennomsnittDeSiste36MånedeneEnnDeSiste12Månedene,
     },
   ];
 }

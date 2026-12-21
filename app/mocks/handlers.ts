@@ -1,7 +1,6 @@
 import { delay, http, HttpResponse } from "msw";
 import { mockArbeidssøkerperioder } from "./mock-data/mock-arbeidssøkerperioder";
 import { mockAnnenPengestøtte } from "~/mocks/mock-data/mock-annen-pengestøtte";
-import { mockArbeidsforhold } from "~/mocks/mock-data/mock-arbeidsforhold";
 import { mockArbeidsforholdFraRegister } from "~/mocks/mock-data/mock-arbeidsforhold-fra-register";
 import { mockEgenNæring } from "~/mocks/mock-data/mock-egen-næring";
 import { mockOppsummering } from "~/mocks/mock-data/mock-oppsummering";
@@ -46,7 +45,7 @@ export const handlers = [
     return HttpResponse.json({ versjon: 1, seksjon: mockPersonalia });
   }),
   http.get(`${getEnv("DP_SOKNAD_ORKESTRATOR_URL")}/seksjon/:soknadId/arbeidsforhold`, () => {
-    return HttpResponse.json({ versjon: 1, seksjon: mockArbeidsforhold });
+    return new HttpResponse(null, { status: 404 });
   }),
   http.get(`${getEnv("DP_SOKNAD_ORKESTRATOR_URL")}/seksjon/:soknadId/annen-pengestotte`, () => {
     return HttpResponse.json({ versjon: 1, seksjon: mockAnnenPengestøtte });

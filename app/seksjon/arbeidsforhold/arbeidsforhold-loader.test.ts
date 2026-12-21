@@ -1,10 +1,11 @@
 import { RouterContextProvider, type LoaderFunctionArgs } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hentSeksjon } from "~/models/hent-seksjon.server";
+import { lagreSeksjon } from "~/models/lagre-seksjon.server";
 import { hentSoknadOrkestratorOboToken } from "~/utils/auth.utils.server";
 import { getEnv } from "~/utils/env.utils";
 import { logger } from "~/utils/logger.utils";
-import { loader } from "~/routes/$soknadId.arbeidsforhold";
+import { action, loader } from "~/routes/$soknadId.arbeidsforhold";
 
 vi.mock("~/models/hent-seksjon.server");
 vi.mock("~/models/lagre-seksjon.server");
@@ -32,11 +33,15 @@ const arbeidsforholdFraRegister = [
   },
 ];
 
-describe("arbeidsforhold loader", () => {
+describe("arbeidsforhold-ruten", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(arbeidsforholdFraRegister)));
-    vi.mocked(getEnv).mockReturnValue("http://orkestrator");
+    vi.mocked(getEnv).mockImplementation((key) => {
+      if (key === "APP_ENV") return "dev";
+      if (key === "IS_LOCALHOST") return "";
+      return "http://orkestrator";
+    });
     vi.mocked(hentSoknadOrkestratorOboToken).mockResolvedValue("test-token");
   });
 
@@ -68,15 +73,71 @@ describe("arbeidsforhold loader", () => {
     );
   });
 
-  it("returnerer registerdata uten å forhåndsutfylle en ny seksjon", async () => {
-    vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
+  it.each([
+    { miljø: "dev", localhost: "", versjon: 4 },
+    { miljø: "", localhost: "true", versjon: 4 },
+    { miljø: "prod", localhost: "", versjon: 3 },
+    { miljø: "prod", localhost: "true", versjon: 3 },
+    { miljø: "", localhost: "", versjon: 3 },
+  ])(
+    "velger v$versjon for en ny seksjon med APP_ENV=$miljø og IS_LOCALHOST=$localhost",
+    async ({ miljø, localhost, versjon }) => {
+      vi.mocked(getEnv).mockImplementation((key) => {
+        if (key === "APP_ENV") return miljø;
+        if (key === "IS_LOCALHOST") return localhost;
+        return "http://orkestrator";
+      });
+      vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
+      const resultat = await loader(loaderArgs);
 
-    const resultat = await loader(loaderArgs);
+      expect(resultat.seksjon.versjon).toBe(versjon);
+      expect(resultat.arbeidsforholdFraRegister).toEqual(arbeidsforholdFraRegister);
+      expect(resultat.seksjon.seksjonsvar).toBeUndefined();
+      expect(resultat.dokumentasjonskrav).toBeNull();
+    }
+  );
 
-    expect(resultat.arbeidsforholdFraRegister).toEqual(arbeidsforholdFraRegister);
-    expect(resultat.seksjon.seksjonsvar).toBeUndefined();
-    expect(resultat.dokumentasjonskrav).toBeNull();
-  });
+  it.each([
+    {
+      versjon: 3,
+      seksjonsvar: {
+        harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene: "ja",
+      },
+    },
+    {
+      versjon: 4,
+      seksjonsvar: { hvorHarDuJobbet: ["norge", "eøsSveitsStorbritannia", "utenforEøs"] },
+    },
+  ])(
+    "sender v$versjon-svar uendret til orkestrator og går til neste seksjon",
+    async ({ versjon, seksjonsvar }) => {
+      vi.mocked(lagreSeksjon).mockResolvedValue(new Response(null, { status: 200 }));
+      const request = new Request(loaderArgs.url, {
+        method: "POST",
+        body: new URLSearchParams({
+          versjon: String(versjon),
+          seksjonsvar: JSON.stringify(seksjonsvar),
+          handling: "neste",
+          dokumentasjonskrav: "null",
+        }),
+      });
+
+      const resultat = await action({ ...loaderArgs, request });
+
+      expect(lagreSeksjon).toHaveBeenCalledExactlyOnceWith(
+        request,
+        "soknad",
+        "arbeidsforhold",
+        expect.objectContaining({
+          seksjon: JSON.stringify({ seksjonId: "arbeidsforhold", seksjonsvar, versjon }),
+        })
+      );
+      expect(resultat).toMatchObject({ status: 302 });
+      expect(resultat instanceof Response && resultat.headers.get("Location")).toBe(
+        "/soknad/annen-pengestotte"
+      );
+    }
+  );
 
   it("returnerer en tom liste når brukeren ikke har arbeidsforhold", async () => {
     vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));

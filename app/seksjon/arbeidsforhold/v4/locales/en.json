@@ -15,9 +15,16 @@
 		}
 	},
 	"varsel": {
-		"manglerArbeidsforhold": "You must add a work situation"
+		"manglerArbeidsforhold": "Based on your answers on this page, some employment details are missing. You must add them before you can continue."
 	},
 	"arbeidsforhold": {
+		"overskrift": "Your employment",
+		"beskrivelse": "Add all your missing employment details.",
+		"påminnelse": {
+			"norge": "Remember to add your employment in Norway.",
+			"eøsSveitsStorbritannia": "Remember to add your employment in another EEA country, Switzerland or the United Kingdom.",
+			"utenforEøs": "Remember to add your employment outside the EEA, Switzerland and the United Kingdom."
+		},
 		"leggTilArbeidsforholdKnapp": "Add work situation",
 		"endreSvar": "Edit",
 		"fjern": "Delete"
@@ -63,27 +70,22 @@
 		"label": "Read more about working hours",
 		"description": "<p>When we evaluate if you are entitled to unemployment benefit, we look at how much you have worked, and if your working hours are reduced by at least 50 percent.</p><p><ul><li><strong>Regular working hours</strong> means that you have an employment contract with regular employment percentage, or a regular number of working hours.</li><li><strong>Varying working hours</strong> means that your working hours vary per week or per month. For example, you may have had several short-term employments, worked as a substitute or extra help.</li></ul></p>"
 	},
-	"harDuJobbetIEøs": {
-		"label": "Have you worked in another EEA country, Switzerland or Great Britain within the last 36 months?",
-		"description": "<p>If you have only worked in Norway, you answer <b>No</b> to this question.</p><p>Other countries in the EEA: Austria, Belgium, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden.</p>"
+	"hvorHarDuJobbet": {
+		"label": "Where have you worked?",
+		"description": "<p>Select all the places where you have worked.</p>",
+		"svar": {
+			"norge": "I have worked in Norway in the last 12 months.",
+			"eøsSveitsStorbritannia": "I have worked in another EEA country, Switzerland or the United Kingdom in the last 36 months.",
+			"utenforEøs": "I have worked abroad outside the EEA, Switzerland and the United Kingdom in the last 12 months."
+		}
 	},
-	"harDuJobbetIEøsLesMer": {
-		"label": "The reason we ask about this",
-		"description": "If you have worked in another EEA country, Switzerland or Great Britain, you may be entitled to transfer the income you have had in that country. This way, your income abroad will be included in the consideration of your entitlement to unemployment benefit in Norway."
+	"hvorHarDuJobbetLesMer": {
+		"label": "Other EEA countries",
+		"description": "Austria, Belgium, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain and Sweden."
 	},
 	"harIkkeJobbetDeSiste36MånedeneInformasjonskort": {
 		"label": "Your application may be rejected",
 		"description": "<p>If you have not worked, in principle you do not have the right to receive unemployment benefit. You must therefore expect your application to be rejected.</p><p>The exception is if you have served compulsory military service for a minimum of three of the last 12 months. You can provide documentation that you have served compulsory military service later in the application.</p>"
-	},
-	"dineArbeidsforhold": {
-		"overskrift": "<h3>Your work situations</h3>",
-		"ingenDokumentasjon": "<p>You do not need to add documentation you have already sent in a previous application for unemployment benefit.</p>",
-		"eøs12Måneder": "<p>You must add all work situations you have had in an EEA country, Switzerland or Great Britain in the last 36 months. You must also add all work situations you have had in Norway in the last 12 months.</p>",
-		"eøs6Måneder": "<p>You must add all work situations you have had in an EEA country, Switzerland or Great Britain in the last 36 months. You must also add all work situations you have had in Norway in the last 6 months.</p>",
-		"eøs36Måneder": "<p>You must add all work situations you have had in an EEA country, Switzerland, Great Britain and Norway in the last 36 months.</p>",
-		"norge12Måneder": "<p>You must add all work situations you have had in the last 12 months.</p>",
-		"norge6Måneder": "<p>You must add all work situations you have had in the last 6 months.</p>",
-		"norge36Måneder": "<p>You must add all work situations you have had in the last 36 months.</p>"
 	},
 	"navnetPåBedriften": {
 		"label": "Name of business"

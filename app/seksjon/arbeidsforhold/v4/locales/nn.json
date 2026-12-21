@@ -1,10 +1,28 @@
 {
-	"varsel": {
-		"manglerArbeidsforhold": "Du må leggje til eit arbeidsforhold"
+	"arbeidsforhold": {
+		"overskrift": "Arbeidsforholda dine",
+		"beskrivelse": "Legg til alle arbeidsforholda dine som manglar.",
+		"påminnelse": {
+			"norge": "Hugs å leggje til arbeidsforhold i Noreg.",
+			"eøsSveitsStorbritannia": "Hugs å leggje til arbeidsforhold i eit anna EØS-land, Sveits eller Storbritannia.",
+			"utenforEøs": "Hugs å leggje til arbeidsforhold i utlandet utanfor EØS-land, Sveits eller Storbritannia."
+		}
 	},
-	"harDuJobbetIEøsLesMer": {
-		"label": "Grunnen til at vi spør om dette",
-		"description": "Viss du har jobba i eit anna EØS-land, Sveits eller Storbritannia, kan du ha rett til å få overført arbeidsinntekta du har hatt der. Ho vil då bli rekna med i vurderinga av retten til dagpengar i Noreg."
+	"varsel": {
+		"manglerArbeidsforhold": "Ut frå det du har svart på denne sida, manglar det nokre arbeidsforhold. Du må leggje til desse før du kan gå vidare."
+	},
+	"hvorHarDuJobbet": {
+		"label": "Kvar har du jobba?",
+		"description": "<p>Vel alle stadene du har jobba.</p>",
+		"svar": {
+			"norge": "Eg har jobba i Noreg i løpet av dei siste 12 månadene.",
+			"eøsSveitsStorbritannia": "Eg har jobba i eit anna EØS-land, Sveits eller Storbritannia dei siste 36 månadene.",
+			"utenforEøs": "Eg har jobba i utlandet utanfor EØS-land, Sveits eller Storbritannia dei siste 12 månadene."
+		}
+	},
+	"hvorHarDuJobbetLesMer": {
+		"label": "Andre land i EØS",
+		"description": "Belgia, Bulgaria, Danmark, Estland, Finland, Frankrike, Hellas, Irland, Island, Italia, Kroatia, Kypros, Latvia, Liechtenstein, Litauen, Luxembourg, Malta, Nederland, Polen, Portugal, Romania, Slovakia, Slovenia, Spania, Sverige, Tsjekkia, Tyskland, Ungarn og Østerrike."
 	},
 	"harIkkeJobbetDeSiste36MånedeneInformasjonskort": {
 		"label": "Du kan få avslag på søknaden",

@@ -80,13 +80,14 @@ import {
   fastArbeidstidI6MånederEllerMer,
   fastArbeidstidIMindreEnn6Måneder,
   handling,
-  harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene,
   harDuJobbetSkiftTurnusEllerRotasjon,
   harIkkeJobbetDeSiste36Månedene,
   hvilkenTypeRotasjonsordningJobbetDu,
   hvilketLandJobbetDuI,
   hvordanHarDetteArbeidsforholdetEndretSeg,
   hvordanHarDuJobbet,
+  hvorHarDuJobbet,
+  hvorHarDuJobbetSvaralternativer,
   jobbetMerIGjennomsnittDeSiste36MånedeneEnnDeSiste12Månedene,
   lagArbeidsforholdKomponenter,
   lagArbeidsforholdModalKomponenter,
@@ -135,9 +136,7 @@ export const arbeidsforholdSchema = z
         harIkkeJobbetDeSiste36Månedene,
       ])
       .optional(),
-    [harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene]: z
-      .enum(["ja", "nei"])
-      .optional(),
+    [hvorHarDuJobbet]: z.array(z.enum(hvorHarDuJobbetSvaralternativer)).optional(),
     dokumentasjonskrav: z.string().optional(),
     versjon: z.number().optional(),
   })

@@ -1,8 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 
 describe("hentSeksjonKonfig", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
   it("returnerer config for alle seksjoner", () => {
+    vi.stubEnv("APP_ENV", "prod");
     expect(hentSeksjonKonfig("personalia")).toEqual({
       seksjonId: "personalia",
       nyesteVersjon: 1,

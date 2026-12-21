@@ -7,9 +7,9 @@ import { SeksjonProps } from "~/seksjon/oppsummering/oppsummering.types";
 import { erInformasjonsFelt } from "~/utils/oppsummering.utils";
 import {
   ArbeidsforholdResponse,
-  harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene,
   harIkkeJobbetDeSiste36Månedene,
   hvordanHarDuJobbet,
+  hvorHarDuJobbet,
   lagArbeidsforholdKomponenter,
   lagArbeidsforholdModalKomponenter,
   lagArbeidsforholdModalSkiftTurnusRotasjonKomponenter,
@@ -40,11 +40,8 @@ export function ArbeidsforholdOppsummeringV4({
 
   const hvordanHarDuJobbetSpørsmål = finnSpørsmål(arbeidsforholdKomponenter, hvordanHarDuJobbet);
 
-  const harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36MånedeneSpørsmål =
-    finnSpørsmål(
-      arbeidsforholdKomponenter,
-      harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene
-    );
+  const hvorHarDuJobbetSpørsmål = finnSpørsmål(arbeidsforholdKomponenter, hvorHarDuJobbet);
+  const arbeidssteder = data[hvorHarDuJobbet];
 
   const alleArbeidsforholdModalSpørsmål = lagArbeidsforholdModalKomponenter(t)
     .concat(lagArbeidsforholdModalArbeidsgiverenMinHarSagtMegOppKomponenter(t))
@@ -70,22 +67,14 @@ export function ArbeidsforholdOppsummeringV4({
             svar={data[hvordanHarDuJobbet] ?? t("oppsummering.ubesvart")}
           />
         </FormSummary.Answer>
-        {data[hvordanHarDuJobbet] !== harIkkeJobbetDeSiste36Månedene && (
+        {data[hvordanHarDuJobbet] !== harIkkeJobbetDeSiste36Månedene && hvorHarDuJobbetSpørsmål && (
           <FormSummary.Answer>
-            <FormSummary.Label>
-              {
-                harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36MånedeneSpørsmål?.label
-              }
-            </FormSummary.Label>
-            <OppsummeringsSvar
-              spørsmål={
-                harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36MånedeneSpørsmål!
-              }
-              svar={
-                data[harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene] ??
-                t("oppsummering.ubesvart")
-              }
-            />
+            <FormSummary.Label>{hvorHarDuJobbetSpørsmål.label}</FormSummary.Label>
+            {arbeidssteder?.length ? (
+              <OppsummeringsSvar spørsmål={hvorHarDuJobbetSpørsmål} svar={arbeidssteder} />
+            ) : (
+              <FormSummary.Value>{t("oppsummering.ubesvart")}</FormSummary.Value>
+            )}
           </FormSummary.Answer>
         )}
 

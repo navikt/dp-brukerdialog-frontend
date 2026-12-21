@@ -17,6 +17,10 @@ import { ArbeidsforholdViewV2 } from "~/seksjon/arbeidsforhold/v2/Arbeidsforhold
 import { ArbeidsforholdProviderV3 } from "~/seksjon/arbeidsforhold/v3/arbeidsforhold.context";
 import { ArbeidsforholdViewV3 } from "~/seksjon/arbeidsforhold/v3/ArbeidsforholdViewV3";
 import { ArbeidsforholdProviderV4 } from "~/seksjon/arbeidsforhold/v4/arbeidsforhold.context";
+import type {
+  Arbeidsforhold as ArbeidsforholdV4,
+  ArbeidsforholdSvar as ArbeidsforholdSvarV4,
+} from "~/seksjon/arbeidsforhold/v4/arbeidsforhold.komponenter";
 import { ArbeidsforholdViewV4 } from "~/seksjon/arbeidsforhold/v4/ArbeidsforholdViewV4";
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
@@ -27,19 +31,21 @@ export type SeksjonSvar = ArbeidsforholdSvar & {
   registrerteArbeidsforhold?: Arbeidsforhold[];
 };
 
+export type ArbeidsforholdSeksjonV4 = {
+  seksjonId: string;
+  versjon: 4;
+  seksjonsvar?: ArbeidsforholdSvarV4 & { registrerteArbeidsforhold?: ArbeidsforholdV4[] };
+};
+
 export type ArbeidsforholdSeksjon = {
-  seksjon: {
-    seksjonId: string;
-    versjon: number;
-    seksjonsvar?: SeksjonSvar;
-  };
+  seksjon:
+    { seksjonId: string; versjon: 1 | 2 | 3; seksjonsvar?: SeksjonSvar } | ArbeidsforholdSeksjonV4;
   dokumentasjonskrav: Dokumentasjonskrav[] | null;
   // null betyr at oppslaget feilet, ikke at brukeren mangler arbeidsforhold
   arbeidsforholdFraRegister: ArbeidsforholdFraRegister[] | null;
 };
 
-const { seksjonId, nyesteVersjon, nesteSeksjonId, forrigeSeksjonId } =
-  hentSeksjonKonfig("arbeidsforhold");
+const { seksjonId, nesteSeksjonId, forrigeSeksjonId } = hentSeksjonKonfig("arbeidsforhold");
 
 export async function loader({
   request,
@@ -53,6 +59,12 @@ export async function loader({
   ]);
 
   if (!seksjonResponse.ok) {
+    const { nyesteVersjon } = hentSeksjonKonfig("arbeidsforhold");
+    invariant(
+      nyesteVersjon === 3 || nyesteVersjon === 4,
+      "Ugyldig nyeste versjon for arbeidsforhold"
+    );
+
     return {
       seksjon: {
         seksjonId,
@@ -64,7 +76,8 @@ export async function loader({
     };
   }
 
-  const seksjonsdata = await seksjonResponse.json();
+  const seksjonsdata: Omit<ArbeidsforholdSeksjon, "arbeidsforholdFraRegister"> =
+    await seksjonResponse.json();
 
   return {
     ...seksjonsdata,
@@ -78,7 +91,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
   const formData = await request.formData();
   const seksjonsvar = formData.get("seksjonsvar");
   const pdfGrunnlag = formData.get("pdfGrunnlag");
-  const versjon = formData.get("versjon");
+  const versjon = Number(formData.get("versjon"));
   const handling = seksjonshandlingSchema.parse(formData.get("handling"));
   const dokumentasjonskrav = formData.get("dokumentasjonskrav") as string;
 
@@ -86,7 +99,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
     seksjon: JSON.stringify({
       seksjonId,
       seksjonsvar: normaliserFormData(JSON.parse(seksjonsvar as string)),
-      versjon: Number(versjon),
+      versjon,
     }),
     dokumentasjonskrav: dokumentasjonskrav === "null" ? null : dokumentasjonskrav,
     pdfGrunnlag: pdfGrunnlag,
@@ -110,8 +123,10 @@ export default function ArbeidsforholdSeksjon() {
   const loaderData = useLoaderData<typeof loader>();
   const { seksjon } = loaderData;
   const { soknadId } = useParams();
+  const { seksjonId: lagretSeksjonId, versjon, seksjonsvar } = seksjon;
+  const registrerteArbeidsforhold = seksjonsvar?.registrerteArbeidsforhold ?? [];
 
-  switch (seksjon?.versjon ?? nyesteVersjon) {
+  switch (versjon) {
     case 1:
       return (
         <ArbeidsforholdProvider
@@ -145,16 +160,16 @@ export default function ArbeidsforholdSeksjon() {
           registrerteArbeidsforhold={seksjon?.seksjonsvar?.registrerteArbeidsforhold ?? []}
           dokumentasjonskrav={loaderData.dokumentasjonskrav ?? []}
         >
-          <ArbeidsforholdViewV4 />
+          <ArbeidsforholdViewV4 seksjon={seksjon} />
         </ArbeidsforholdProviderV4>
       );
     default:
       console.error(
-        `Ukjent versjonsnummer: ${seksjon?.versjon} for søknadId: ${soknadId} i seksjonId: ${seksjon?.seksjonId}`
+        `Ukjent versjonsnummer: ${versjon} for søknadId: ${soknadId} i seksjonId: ${lagretSeksjonId}`
       );
       return (
         <ArbeidsforholdProviderV3
-          registrerteArbeidsforhold={seksjon?.seksjonsvar?.registrerteArbeidsforhold ?? []}
+          registrerteArbeidsforhold={registrerteArbeidsforhold}
           dokumentasjonskrav={loaderData.dokumentasjonskrav ?? []}
         >
           <ArbeidsforholdViewV3 />

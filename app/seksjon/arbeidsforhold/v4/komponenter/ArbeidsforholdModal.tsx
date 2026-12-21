@@ -11,11 +11,9 @@ import { ModalOperasjon, useArbeidsforholdContext } from "../arbeidsforhold.cont
 import { lagDokumentasjonskrav } from "../arbeidsforhold.dokumentasjonskrav.utils";
 import {
   ArbeidsforholdModalSvar,
-  ArbeidsforholdSvar,
   harDuJobbetSkiftTurnusEllerRotasjon,
   hvilketLandJobbetDuI,
   hvordanHarDetteArbeidsforholdetEndretSeg,
-  lagArbeidsforholdForklarendeTekstKomponenter,
   lagArbeidsforholdModalKomponenter,
   lagArbeidsforholdModalSkiftTurnusRotasjonKomponenter,
   navnetPåBedriften,
@@ -47,8 +45,6 @@ export function ArbeidsforholdModal({ ref }: IProps) {
     dokumentasjonskrav,
   } = useArbeidsforholdContext();
   const { t } = useTranslation("arbeidsforhold/v4");
-
-  const arbeidsforholdForklarendeTekstKomponenter = lagArbeidsforholdForklarendeTekstKomponenter(t);
 
   const alleModalKomponenter = lagArbeidsforholdModalKomponenter(t)
     .concat(lagArbeidsforholdModalArbeidsgiverenMinHarSagtMegOppKomponenter(t))
@@ -183,23 +179,6 @@ export function ArbeidsforholdModal({ ref }: IProps) {
           </Heading>
         </Modal.Header>
         <Modal.Body>
-          {modalData?.form &&
-            arbeidsforholdForklarendeTekstKomponenter.map((komponent) => {
-              if (komponent.visHvis && !komponent.visHvis(modalData.form?.value())) {
-                return null;
-              }
-
-              if (modalData?.form) {
-                return (
-                  <Komponent
-                    key={komponent.id}
-                    props={komponent}
-                    formValues={formValues}
-                    formScope={modalData.form.scope(komponent.id as keyof ArbeidsforholdSvar)}
-                  />
-                );
-              }
-            })}
           <Form id={formId} action={formAction}>
             <VStack gap="space-24" className="mt-16">
               {alleModalKomponenter.map((komponent) => {
