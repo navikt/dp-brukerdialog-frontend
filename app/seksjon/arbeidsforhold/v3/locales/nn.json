@@ -23,6 +23,11 @@
 	"side": {
 		"overskrift": "Arbeidsforhold"
 	},
+	"envalg": {
+		"svar": {
+			"ja": "Ja"
+		}
+	},
 	"lesMerOmArbeidstidLesMer": {
 		"label": "Les meir om arbeidstid"
 	},
