@@ -79,6 +79,7 @@
 		"label": "Har du jobba skift, turnus eller rotasjon?",
 		"svar": {
 			"rotasjon": "Ja, eg har jobba rotason",
+			"hverken": "Nei, ingen av delene.",
 			"skiftEllerTurnus": "Ja, eg har jobba skift eller turnus"
 		}
 	},
