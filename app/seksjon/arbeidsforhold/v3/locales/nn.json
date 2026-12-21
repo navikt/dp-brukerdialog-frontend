@@ -25,6 +25,7 @@
 		"svar": {
 			"jegHarSagtOppSelv": "Eg har sagt opp sjølv",
 			"kontraktenErUtgått": "Kontrakten har gått ut",
+			"arbeidstidenErRedusert": "Arbeidstida er redusert ",
 			"arbeidsgiverenMinHarSagtMegOpp": "Arbeidsgivaren min har sagt meg opp",
 			"jegHarFåttAvskjed": "Eg har fått avskjed"
 		}
