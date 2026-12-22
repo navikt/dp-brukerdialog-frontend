@@ -127,7 +127,7 @@
 				"description": "Viss du mottek desse pengestønadane frå utlandet, kan det påverke retten din til dagpengar. ",
 				"label": "Grunnen til at vi spør om dette"
 			},
-			"description": "<p><ul><li>Sjukepengarr</li><li>Foreldrepengar eller svangerskapspengar</li><li>Dagpenger / arbeidsløysetrygd</li><li>Pleiepengar, omsorgspengar eller opplæringspengar</li></ul></p>",
+			"description": "<p><ul><li>Sjukepengar</li><li>Foreldrepengar eller svangerskapspengar</li><li>Dagpenger / arbeidsløysetrygd</li><li>Pleiepengar, omsorgspengar eller opplæringspengar</li></ul></p>",
 			"label": "Har du dei siste 36 månadane motteke eller søkt om pengestønad frå EØS-land, Sveits eller Storbritannia som liknar på:"
 		}
 	},
