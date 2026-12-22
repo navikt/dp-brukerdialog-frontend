@@ -204,6 +204,9 @@
 			},
 			"description": "For å ha rett til forskot på lønnsgarantimidlar må du søkje lønnsgarantiordninga om lønnsgarantimidlar. Dette kan bustyraren i konkursbuet hjelpe deg med.",
 			"label": "Har du søkt om midlar frå den statlege garantiordninga ved konkurs?"
+		},
+		"godtarDuTrekkFraLønnsgarantiordningenInformasjonskort": {
+			"description": "<p>Viss du svarer \"nei\" vil du avslag på sønaden om forskott på midlar frå den statlege garantiordninga ved konkurs.</p><p>Vi må trekke forskottet frå midlane frå den statlege garantiordninga for å hindre at du får utbetalt dobbelt den første månaden. </p>"
 		}
 	},
 	"jegHarFåttAvskjed": {
