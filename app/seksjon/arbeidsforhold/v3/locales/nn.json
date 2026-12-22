@@ -208,7 +208,7 @@
 	},
 	"jegHarFåttAvskjed": {
 		"hvaVarÅrsaken": "Kva var årsaka til at du vart avskjediga?",
-		"informasjonskort": "<p>Viss du har fått avskjed fra arbeidsgivaren, må vi vite kvifor. \nAvskjed betyr at du må slutte i jobben din umiddelbart, utan oppseiingstid. \nDu må dokumentere eller besrkive grunnen og datoen for avskjeden. Dette kan til dømes stå i avskjedsbrevet eller i møtereferat\nHar du fått avskjed vil du normalt ikkje få utbetalt dagpengar i 18 veker.\n\nDet er Nav som vurderer om grunnen til at du har slutta får betydning for utbetalinga di.\nDu må vere regristrert som arbeidssøkar og sende meldekort i ventetida.</p>"
+		"informasjonskort": "<p>Viss du har fått avskjed fra arbeidsgivaren, må vi vite kvifor. </p>\n<p>Avskjed betyr at du må slutte i jobben din umiddelbart, utan oppseiingstid. </p>\n<p>Du må dokumentere eller besrkive grunnen og datoen for avskjeden. Dette kan til dømes stå i avskjedsbrevet eller i møtereferat.</p>\n<p>Har du fått avskjed vil du normalt ikkje få utbetalt dagpengar i 18 veker.</p>\n\n<p>Det er Nav som vurderer om grunnen til at du har slutta får betydning for utbetalinga di.</p>\n<p>Du må vere regristrert som arbeidssøkar og sende meldekort i ventetida.</p>"
 	},
 	"arbeidstidenErRedusert": {
 		"tilDatoDescription": "Når blei arbeidstida di redusert?",
