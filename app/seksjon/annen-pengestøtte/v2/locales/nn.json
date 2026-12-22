@@ -13,8 +13,13 @@
 	"norge": {
 		"manglerFeilmelding": "Du må leggje til pengestønad frå Noreg",
 		"mottar": {
-			"forklarendeTekst": "Dine pen<strong>Dine pengestøtter fra Norge</strong>gestøtter frå Noreg<br/>",
-			"description": "<p><ul><li>Pensjon frå andre enn Nav </li> <li> Dagpengar for fiskarar eller garantilott fra Garantikassen for fiskere (GFF)</li></p>"
+			"forklarendeTekst": "<strong>Dine pengestøtter frå Noreg</strong> <br/> Du må legge til alle pengestøttene du mottek som ikkje er frå Nav.",
+			"description": "<p><ul><li>Pensjon frå andre enn Nav </li> <li> Dagpengar for fiskarar eller garantilott fra Garantikassen for fiskere (GFF)</li></p>",
+			"lesMer": {
+				"description": "Viss du mottek pengestøtte frå andre enn Nav, kan det påverke retten din til dagpengar.",
+				"label": "Grunnen til at vi spør om dette"
+			},
+			"label": "Mottek du pengestøtte frå andre enn Nav?"
 		},
 		"modal": {
 			"informasjonskort": {
@@ -34,8 +39,8 @@
 			"heading": "Pengestøtte frå Noreg",
 			"periode": {
 				"fraDato": "Frå dato",
-				"tilDatoDescription": "Viss du ikkje veit kor lenge du skal motta pengestønaden, legg du ikkje til ein dato her",
-				"periodeLabel": "I kva periode har du motteke pengestønaden?",
+				"tilDatoDescription": "Viss du ikkje veit kor lenge du skal motta pengestøtta, legg du ikkje til ein dato her",
+				"periodeLabel": "I kva periode har du motteke pengestøtta?",
 				"tilDato": "Til dato"
 			},
 			"dokumentasjonskrav": {
@@ -115,5 +120,8 @@
 			"ja": "Ja",
 			"nei": "Nei"
 		}
+	},
+	"oppsummering": {
+		"eøsNr": "Pengesøtte frå EØS-land{{nr}}"
 	}
 }
