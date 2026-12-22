@@ -219,7 +219,7 @@
 	},
 	"jegErOppsagt": {
 		"hvaVarÅrsaken": "Kva var årsaka til at du vart sagd opp?",
-		"informasjonskort": "<p>Dersom du har blitt sagd opp av arbeidsgivaren din, må vi vite når og kvifor.\nDersom du sjølv har skuld i oppseiinga, vil du ikkje få utbetalt dagpengar dei første 18 vekene av dagpengeperioden din. Det er viktig at du ikkje ventar med å søkje om dagpengar.\nDet er Nav som vurderer om årsaka til oppseiinga får konsekvensar for utbetalinga di.\nDu må vere registrert som arbeidssøkjar og sende meldekort medan du ventar.</p>"
+		"informasjonskort": "<p>Dersom du har blitt sagd opp av arbeidsgivaren din, må vi vite når og kvifor.</p>\n<p>Dersom du sjølv har skuld i oppseiinga, vil du ikkje få utbetalt dagpengar dei første 18 vekene av dagpengeperioden din. Det er viktig at du ikkje ventar med å søkje om dagpengar.</p>\n<p>Det er Nav som vurderer om årsaka til oppseiinga får konsekvensar for utbetalinga di.</p>\n<p>Du må vere registrert som arbeidssøkjar og sende meldekort medan du ventar.</p>"
 	},
 	"harDuJobbetIEøs": {
 		"description": "<p>Hvis du bare har jobba i Noreg, skal du svare Nei på dette spørsmålet. Andre land i EØS: Belgia, Bulgaria, Danmark, Estland, Finland, Frankrike, Hellas, Irland, Island, Italia, Kroatia, Kypros, Latvia, Liechtenstein, Litauen, Luxembourg, Malta, Nederland, Polen, Portugal, Romania, Slovakia, Slovenia, Spania, Sverige, Tsjekkia, Tyskland, Ungarn og Østerrike.</p>",
