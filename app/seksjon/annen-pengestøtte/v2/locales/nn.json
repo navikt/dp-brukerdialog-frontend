@@ -23,7 +23,13 @@
 			}
 		},
 		"mottar": {
-			"description": "Du må gi oss beskjed viss du får løn, etterløn, sluttvederlag, eller tilsvarande økonomiske godar frå arbeidsgivaren. Du treng ikkje å opplyse om løn i oppseingstida eller feriepengar. "
+			"lesMer": {
+				"label": "Grunnen til at vi spør om dette",
+				"description": "Viss du mottek utbetalingar eller økonomiske godar frå ein tidlegare arbeidsgier, kan det påverker retten din til dagpengar. "
+			},
+			"description": "Du må gi oss beskjed viss du får løn, etterløn, sluttvederlag, eller tilsvarande økonomiske godar frå arbeidsgivaren. Du treng ikkje å opplyse om løn i oppseingstida eller feriepengar. ",
+			"forklarendeTekst": "<strong>Dine utbetalingar og økonomiske godar frå den tidlegare arbeidsgivaren</strong><br/>Du må legge til utbetalingar og økonomiske godar du har fått frå den tidlegare arbeidsgiveren din.",
+			"label": "Mottek du andre utbetalingar eller økonomiske godar enn vanleg løn frå den tidlegare arbeidsgivaren din?"
 		},
 		"dokumentasjonskravTittel": "Dokumentasjon av sluttvederlag, etterløn eller andre økonomiske godar frå arbeidsgivaren{{navn}}",
 		"leggTilKnapp": "Legg til utbetalingar eller godar"
