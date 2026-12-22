@@ -14,8 +14,8 @@ Brukerdialog er et frontend-applikasjon for dagpengersøknad.
 
 For å starte utviklingsserveren, kjør `pnpm run dev`
 
-Nye arbeidsforhold-seksjoner bruker v4 i dev (`APP_ENV=dev`) og lokalt med
-`IS_LOCALHOST=true`. I prod (`APP_ENV=prod`) bruker nye seksjoner v3.
+Nye arbeidsforhold-seksjoner bruker v4 når Unleash-flagget
+`dp-brukerdialog-frontend.preutfylle-arbeidsforhold` er på, og ellers v3.
 Lagrede seksjoner beholder versjonen de ble opprettet med.
 
 ## Kjøre localhost med dev-backend

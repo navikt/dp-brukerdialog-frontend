@@ -20,6 +20,7 @@ import { ArbeidsforholdProviderV4 } from "~/seksjon/arbeidsforhold/v4/arbeidsfor
 import { ArbeidsforholdViewV4 } from "~/seksjon/arbeidsforhold/v4/ArbeidsforholdViewV4";
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
+import { unleash } from "~/unleash";
 import { navigerEtterLagring, normaliserFormData } from "~/utils/action.utils.server";
 import { seksjonshandlingSchema } from "~/utils/Seksjonshandling";
 
@@ -38,7 +39,8 @@ export type ArbeidsforholdSeksjon = {
   arbeidsforholdFraRegister: ArbeidsforholdFraRegister[] | null;
 };
 
-const { seksjonId, nesteSeksjonId, forrigeSeksjonId } = hentSeksjonKonfig("arbeidsforhold");
+const { seksjonId, nyesteVersjon, nesteSeksjonId, forrigeSeksjonId } =
+  hentSeksjonKonfig("arbeidsforhold");
 
 export async function loader({
   request,
@@ -52,10 +54,12 @@ export async function loader({
   ]);
 
   if (!seksjonResponse.ok) {
+    const preutfylling = unleash.isEnabled("dp-brukerdialog-frontend.preutfylle-arbeidsforhold");
+
     return {
       seksjon: {
         seksjonId,
-        versjon: hentSeksjonKonfig("arbeidsforhold").nyesteVersjon,
+        versjon: preutfylling ? 4 : nyesteVersjon,
         seksjonsvar: undefined,
       },
       dokumentasjonskrav: null,
@@ -110,7 +114,7 @@ export default function ArbeidsforholdSeksjon() {
   const { seksjon } = loaderData;
   const { soknadId } = useParams();
 
-  switch (seksjon?.versjon ?? hentSeksjonKonfig("arbeidsforhold").nyesteVersjon) {
+  switch (seksjon?.versjon ?? nyesteVersjon) {
     case 1:
       return (
         <ArbeidsforholdProvider

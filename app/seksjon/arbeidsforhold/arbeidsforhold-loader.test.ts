@@ -1,6 +1,7 @@
 import { RouterContextProvider, type LoaderFunctionArgs } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hentSeksjon } from "~/models/hent-seksjon.server";
+import { unleash } from "~/unleash";
 import { hentSoknadOrkestratorOboToken } from "~/utils/auth.utils.server";
 import { getEnv } from "~/utils/env.utils";
 import { logger } from "~/utils/logger.utils";
@@ -8,6 +9,7 @@ import { loader } from "~/routes/$soknadId.arbeidsforhold";
 
 vi.mock("~/models/hent-seksjon.server");
 vi.mock("~/models/lagre-seksjon.server");
+vi.mock("~/unleash", () => ({ unleash: { isEnabled: vi.fn() } }));
 vi.mock("~/utils/auth.utils.server");
 vi.mock("~/utils/env.utils");
 vi.mock("~/utils/logger.utils", () => ({
@@ -37,6 +39,7 @@ describe("arbeidsforhold loader", () => {
     vi.clearAllMocks();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(arbeidsforholdFraRegister)));
     vi.mocked(getEnv).mockReturnValue("http://orkestrator");
+    vi.mocked(unleash.isEnabled).mockReturnValue(false);
     vi.mocked(hentSoknadOrkestratorOboToken).mockResolvedValue("test-token");
   });
 
@@ -45,6 +48,7 @@ describe("arbeidsforhold loader", () => {
   });
 
   it("henter registerdata med OBO-token og bevarer lagrede svar", async () => {
+    vi.mocked(unleash.isEnabled).mockReturnValue(true);
     const lagretSeksjon = {
       seksjon: {
         seksjonId: "arbeidsforhold",
@@ -58,6 +62,7 @@ describe("arbeidsforhold loader", () => {
     const resultat = await loader(loaderArgs);
 
     expect(resultat).toEqual({ ...lagretSeksjon, arbeidsforholdFraRegister });
+    expect(unleash.isEnabled).not.toHaveBeenCalled();
     expect(hentSoknadOrkestratorOboToken).toHaveBeenCalledWith(request);
     expect(fetch).toHaveBeenCalledWith(
       "http://orkestrator/arbeidsforhold",
@@ -68,15 +73,26 @@ describe("arbeidsforhold loader", () => {
     );
   });
 
-  it("returnerer registerdata uten å forhåndsutfylle en ny seksjon", async () => {
-    vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
+  it.each([
+    { preutfylling: false, versjon: 3 },
+    { preutfylling: true, versjon: 4 },
+  ])(
+    "velger v$versjon for en ny seksjon når Unleash-flagget er $preutfylling",
+    async ({ preutfylling, versjon }) => {
+      vi.mocked(unleash.isEnabled).mockReturnValue(preutfylling);
+      vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
 
-    const resultat = await loader(loaderArgs);
+      const resultat = await loader(loaderArgs);
 
-    expect(resultat.arbeidsforholdFraRegister).toEqual(arbeidsforholdFraRegister);
-    expect(resultat.seksjon.seksjonsvar).toBeUndefined();
-    expect(resultat.dokumentasjonskrav).toBeNull();
-  });
+      expect(unleash.isEnabled).toHaveBeenCalledWith(
+        "dp-brukerdialog-frontend.preutfylle-arbeidsforhold"
+      );
+      expect(resultat.seksjon.versjon).toBe(versjon);
+      expect(resultat.arbeidsforholdFraRegister).toEqual(arbeidsforholdFraRegister);
+      expect(resultat.seksjon.seksjonsvar).toBeUndefined();
+      expect(resultat.dokumentasjonskrav).toBeNull();
+    }
+  );
 
   it("returnerer en tom liste når brukeren ikke har arbeidsforhold", async () => {
     vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));

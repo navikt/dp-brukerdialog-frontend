@@ -1,26 +1,8 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 
 describe("hentSeksjonKonfig", () => {
-  afterEach(() => vi.unstubAllEnvs());
-
-  it.each([
-    { miljø: "dev", localhost: "", versjon: 4 },
-    { miljø: "", localhost: "true", versjon: 4 },
-    { miljø: "prod", localhost: "true", versjon: 3 },
-    { miljø: "", localhost: "", versjon: 3 },
-  ])(
-    "velger v$versjon for arbeidsforhold med APP_ENV=$miljø og IS_LOCALHOST=$localhost",
-    ({ miljø, localhost, versjon }) => {
-      vi.stubEnv("APP_ENV", miljø);
-      vi.stubEnv("IS_LOCALHOST", localhost);
-
-      expect(hentSeksjonKonfig("arbeidsforhold").nyesteVersjon).toBe(versjon);
-    }
-  );
-
   it("returnerer config for alle seksjoner", () => {
-    vi.stubEnv("APP_ENV", "prod");
     expect(hentSeksjonKonfig("personalia")).toEqual({
       seksjonId: "personalia",
       nyesteVersjon: 1,
