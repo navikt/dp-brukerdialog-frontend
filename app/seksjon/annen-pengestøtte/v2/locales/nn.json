@@ -122,7 +122,7 @@
 		},
 		"dokumentasjonskravTittel": "Pengestøtte frå andre EØS-land - {{støtteType}} ({{land}})",
 		"mottar": {
-			"forklarendeTekst": "Du må legge til alle pengestønadane <br/> <strong>Dine pengestønadar fra andre EØS-land</strong> du har motteke frå andre EØS-land, Sveits eller Storbritannia dei siset 36 månadane <br/>",
+			"forklarendeTekst": "<strong>Dine pengestønadar fra andre EØS-land</strong><br/>Du må legge til alle pengestøttene  du har motteke frå andre EØS-land, Sveits eller Storbritannia dei siset 36 månadane",
 			"lesMer": {
 				"description": "Viss du mottek desse pengestønadane frå utlandet, kan det påverke retten din til dagpengar. ",
 				"label": "Grunnen til at vi spør om dette"
