@@ -174,7 +174,8 @@
 			"label": "Har du fått utbetalt lønn for dager etter datoen arbeidsgiveren din gikk konkurs eller ble tvangsavviklet?"
 		},
 		"ønskerDuÅSøkeOmForskudd": {
-			"label": "Ønskjer du å søkje om forskot på lønnsgarantimidlar?"
+			"label": "Ønskjer du å søkje om forskot på lønnsgarantimidlar?",
+			"description": "Midlar frå den statlege garantiordninga ved konkurs erstatter løn som du ikkje har fått utbetalt fordi arbeidsgivaren din går konkurs. Er du usikker på om du har rett til midlar frå den statlege garantiordninga ved konkurs, tilrår vi at du søker om forskott her."
 		},
 		"oppgiSluttdato": {
 			"label": "Oppgi den avtalefesta sluttdatoen for dette arbeidsforholdet"
