@@ -122,7 +122,8 @@
 		},
 		"nårStartetArbeidsforholdet": "Når starta du i dette arbeidsforholdet?",
 		"vetDuNårLønnspliktperiodenEr": {
-			"label": "Veit du når lønnspliktperioden til arbeidsgivaren din er?"
+			"label": "Veit du når lønnspliktperioden til arbeidsgivaren din er?",
+			"description": "Du finn informasjon om lønnspliktperioden til arbeidsgivaren din i permitteringsvarselet. Frå-datoen er den første dagen du ikkje arbeider som normalt fordi du er permittert."
 		},
 		"hvorMangeProsentErDuPermittert": {
 			"label": "Hvor mange prosent er du permittert?"
