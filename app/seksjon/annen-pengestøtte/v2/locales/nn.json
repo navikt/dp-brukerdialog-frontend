@@ -9,7 +9,8 @@
 		"modal": {
 			"heading": "utbetalingar eller økonomiske godar frå tidlegare arbeidsgivar",
 			"lesMer": {
-				"description": "<p><strong>Utbetalinger</strong><br/>Med utbetalinger meiner vi for eksempel:</p><p><ul><li>Sluttvederlag</li><li>Etterløn</li><li>Andre utbetalingar som erstatter løn</li></ul></p><p>Du skal ikkje oppgi utbetalingar som er løn i oppsigelsestida eller feriepengar.</p><p><strong>Økonomiske godar</strong><br/>Med økonomiske godar meiner vi for eksempel:</p><p><ul><li>Bil</li><li>Abonnement</li><li>Andre godar med stor verdi</li></ul></p><p>Du skal kun oppgi økonomiske godar du beheld etter at arbeidsforholdet er avslutta.</p>"
+				"description": "<p><strong>Utbetalinger</strong><br/>Med utbetalinger meiner vi for eksempel:</p><p><ul><li>Sluttvederlag</li><li>Etterløn</li><li>Andre utbetalingar som erstatter løn</li></ul></p><p>Du skal ikkje oppgi utbetalingar som er løn i oppsigelsestida eller feriepengar.</p><p><strong>Økonomiske godar</strong><br/>Med økonomiske godar meiner vi for eksempel:</p><p><ul><li>Bil</li><li>Abonnement</li><li>Andre godar med stor verdi</li></ul></p><p>Du skal kun oppgi økonomiske godar du beheld etter at arbeidsforholdet er avslutta.</p>",
+				"label": "Dette meiner vi med utbetalingar og godar"
 			},
 			"hvemMottar": {
 				"label": "Kven mottek du utbetalingar eller økonomiske godar frå?"
@@ -20,6 +21,9 @@
 			"hvaFår": {
 				"label": "Skriv inn kva du får eller beheld"
 			}
+		},
+		"mottar": {
+			"description": "Du må gi oss beskjed viss du får løn, etterløn, sluttvederlag, eller tilsvarande økonomiske godar frå arbeidsgivaren. Du treng ikkje å opplyse om løn i oppseingstida eller feriepengar. "
 		},
 		"dokumentasjonskravTittel": "Dokumentasjon av sluttvederlag, etterløn eller andre økonomiske godar frå arbeidsgivaren{{navn}}",
 		"leggTilKnapp": "Legg til utbetalingar eller godar"
