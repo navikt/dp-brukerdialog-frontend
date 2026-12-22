@@ -137,7 +137,7 @@
 	},
 	"lesMerOmArbeidstidLesMer": {
 		"label": "Les meir om arbeidstid",
-		"description": "Når vi vurderer om du har rett til dagpengar ser vi på kor mykje du har jobba, og om arbeidstida di er redusert med minst 50 prosent. \n\nFast arbeidstid betyr at du har ein arbeidsavtale med fast stillingsprosent eller fast antall arbeidstimar.\nVarierande arbeidstid betyr at arbeidstida di varierer per veke eller per månad. Du kan for eksempel ha hatt fleire korte arbeidsforhold eller jobbet som vikar eller ekstrahjelp.<p><ul>Når vi vurderer om du har rett til dagpenger ser vi på hvor mye du har jobbet, og om arbeidstiden din er redusert med minst 50 prosent.</ul><li>Fast arbeidstid betyr at du har en arbeidsavtale med fast stillingsprosent eller fast antall arbeidstimer.</li></p>"
+		"description": "<p>Når vi vurderer om du har rett til dagpengar ser vi på kor mykje du har jobba, og om arbeidstida di er redusert med minst 50 prosent. </p>\n<p><strong><li><ul>Fast arbeidstid</strong> betyr at du har ein arbeidsavtale med fast stillingsprosent eller fast antall arbeidstimar.</li></p>\n<strong><p><li>Varierande arbeidstid</strong> betyr at arbeidstida di varierer per veke eller per månad. Du kan for eksempel ha hatt fleire korte arbeidsforhold eller jobbet som vikar eller ekstrahjelp</li>.</p></ul>"
 	},
 	"arbeidsforhold": {
 		"leggTilArbeidsforholdKnapp": "Legg til arbeidsforhold",
