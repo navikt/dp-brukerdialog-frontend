@@ -10,6 +10,13 @@
 		"label": "Du kan få avslag på søknaden",
 		"description": "<p>Viss du ikkje har vore i arbeid, har du i utgangspunktet ikkje rett til dagpengar. Du må derfor rekne med å få avslag på søknaden din.</p><p>Unntaket er viss du har avtjent verneplikt i minst tre av dei siste tolv månadene. Du legg ved dokumentasjon på at du har avtjent verneplikt seinare i søknaden.</p>"
 	},
+	"detaljer": {
+		"varteFra": "Arbeidsforholdet varte frå {{dato}}",
+		"arbeidstidenBleRedusert": "Arbeidstida blei redusert {{dato}}",
+		"permittertTil": "til {{dato}}",
+		"startet": "Arbeidsforholdet starta {{dato}}",
+		"permittertFra": "{{prosent}}% permittert frå {{dato}}"
+	},
 	"hvordanHarDuJobbet": {
 		"svar": {
 			"harIkkeJobbetDeSiste36Månedene": "Eg har ikkje vore i jobb dei siste 36 månadane",
@@ -73,6 +80,7 @@
 		}
 	},
 	"annenRotasjonBeskrivelse": {
+		"label": "Annan rotasjon",
 		"description": "Beskriv kort den avtalte rotasjonsordninga di"
 	},
 	"navnetPåBedriften": {
@@ -85,10 +93,10 @@
 	"dineArbeidsforhold": {
 		"norge6Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt dei siste 6 månadane.</p> ",
 		"ingenDokumentasjon": "<p>Du treng ikkje legge ved dokumenter du har sendt inn i forbindelse med ein tidlegare søknad om dagpengar. </p>",
-		"eøs36Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt i EØS-land, Sveits eller Storbritannia og Norge dei siste 36 månadane.</p>",
-		"eøs12Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt i EØS-land, Sveits eller Storbritannia dei siste 36 månadane og alle arbeidsforhold du har hatt i Noreg dei siste 12 månadane.</p> \n",
+		"eøs36Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt i EØS-land, Sveits, Storbritannia og Noreg dei siste 36 månadane.</p>",
+		"eøs12Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt i EØS-land, Sveits eller Storbritannia dei siste 36 månadane og alle arbeidsforhold du har hatt i Noreg dei siste 12 månadane.</p>",
 		"overskrift": "<h3>Arbeidsforholda dine</h3>",
-		"eøs6Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt i EØS-land, Sveits eller Storbritannia dei siste 36 månadane og alle arbeidsforhold du har hatt i Noreg dei siste 12 månadane.</p> ",
+		"eøs6Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt i EØS-land, Sveits eller Storbritannia dei siste 36 månadane og alle arbeidsforhold du har hatt i Noreg dei siste 6 månadane.</p>",
 		"norge12Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt dei siste 12 månadane.</p>",
 		"norge36Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt dei siste 36 månadane. </p>"
 	},
@@ -130,7 +138,9 @@
 		"label": "Les meir om arbeidstid"
 	},
 	"arbeidsforhold": {
-		"leggTilArbeidsforholdKnapp": "Legg til arbeidsforhold"
+		"leggTilArbeidsforholdKnapp": "Legg til arbeidsforhold",
+		"endreSvar": "Endre svar",
+		"fjern": "Fjern"
 	},
 	"modal": {
 		"lagreOgLukk": "Lagre og lukk"
@@ -199,9 +209,10 @@
 		"informasjonskort": "<p>Viss du har fått avskjed fra arbeidsgivaren, må vi vite kvifor. \nAvskjed betyr at du må slutte i jobben din umiddelbart, utan oppseiingstid. \nDu må dokumentere eller besrkive grunnen og datoen for avskjeden. Dette kan til dømes stå i avskjedsbrevet eller i møtereferat\nHar du fått avskjed vil du normalt ikkje få utbetalt dagpengar i 18 veker.\n\nDet er Nav som vurderer om grunnen til at du har slutta får betydning for utbetalinga di.\nDu må vere regristrert som arbeidssøkar og sende meldekort i ventetida.</p>"
 	},
 	"arbeidstidenErRedusert": {
-		"tilDatoDescription": "Når vart arbeidstida di redusert?",
-		"hvaErÅrsaken": "Kva er årsaka til at arbeidstida di vart redusert?",
+		"tilDatoDescription": "Når blei arbeidstida di redusert?",
+		"hvaErÅrsaken": "Kva er årsaken til at arbeidstida di blei redusert?",
 		"fraDatoDescription": "Når starta du i dette arbeidsforholdet?",
+		"dokumentasjonskravindikator": "Dokumentasjon av redusert arbeidstid",
 		"informasjonskort": "Viss arbeidstida di er redusert med minst 50 prosent, kan du søke om dagpengar for den reduserte arbeidstida. "
 	},
 	"jegErOppsagt": {
