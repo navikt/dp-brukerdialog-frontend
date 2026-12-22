@@ -12,6 +12,10 @@
 	},
 	"norge": {
 		"manglerFeilmelding": "Du må leggje til pengestønad frå Noreg",
+		"mottar": {
+			"forklarendeTekst": "Dine pen<strong>Dine pengestøtter fra Norge</strong>gestøtter frå Noreg<br/>",
+			"description": "<p><ul><li>Pensjon frå andre enn Nav </li> <li> Dagpengar for fiskarar eller garantilott fra Garantikassen for fiskere (GFF)</li></p>"
+		},
 		"modal": {
 			"informasjonskort": {
 				"description": "Viss du har søkt om ein pengestønad, men ikkje fått søknaden behandla ferdig, må du informere oss så snart du har fått svar. ",
