@@ -9,5 +9,241 @@
 	"harIkkeJobbetDeSiste36MånedeneInformasjonskort": {
 		"label": "Du kan få avslag på søknaden",
 		"description": "<p>Viss du ikkje har vore i arbeid, har du i utgangspunktet ikkje rett til dagpengar. Du må derfor rekne med å få avslag på søknaden din.</p><p>Unntaket er viss du har avtjent verneplikt i minst tre av dei siste tolv månadene. Du legg ved dokumentasjon på at du har avtjent verneplikt seinare i søknaden.</p>"
+	},
+	"detaljer": {
+		"varteFra": "Arbeidsforholdet varte frå {{dato}}",
+		"arbeidstidenBleRedusert": "Arbeidstida blei redusert {{dato}}",
+		"permittertTil": "til {{dato}}",
+		"startet": "Arbeidsforholdet starta {{dato}}",
+		"permittertFra": "{{prosent}}% permittert frå {{dato}}"
+	},
+	"hvordanHarDuJobbet": {
+		"svar": {
+			"harIkkeJobbetDeSiste36Månedene": "Eg har ikkje vore i jobb dei siste 36 månadane",
+			"fastArbeidstidIMindreEnn6Måneder": "Eg har hatt fast arbeidstid i mindre enn seks månadar",
+			"jobbetMerIGjennomsnittDeSiste36MånedeneEnnDeSiste12Månedene": "Eg har jobba meir i gjennomsnitt dei siste 36 månadene enn dei siste 12 månadene",
+			"fastArbeidstidI6MånederEllerMer": "Eg har hatt fast arbeidstid i seks månader eller meir",
+			"varierendeArbeidstidDeSiste12Månedene": "Eg har hatt varierande arbeidstid dei siste 12 månadane"
+		},
+		"label": "Vel det alternativet som passer best med korleis du har jobba"
+	},
+	"felles": {
+		"hvaErÅrsakenTilAtDuIkkeHarTattImotTilbudet": "Kva er årsaka til at du ikkje har teke imot tilbodet?",
+		"varighetPåArbeidsforholdet": "Varigheit på arbeidsforholdet",
+		"avslåttTilbudInformasjonskort": "<p>Dersom du har svart nei til eit tilbod om å halde fram hos arbeidsgivaren din, vil du ikkje få utbetalt dagpengar dei første 18 vekene av dagpengeperioden din.\n\nDet er viktig at du ikkje ventar med å søkje om dagpengar.\n\nDu må vere registrert som arbeidssøkjar og sende meldekort medan du ventar.</p>",
+		"tilDato": "Til dato",
+		"fraOgMedDato": "Frå og med dato",
+		"arbeidsavtale": "Arbeidsavtale",
+		"arbeidsinntektFraAnnetEØSLand": "Dokumentasjon på arbeidsinntekt og arbeidstimar frå eit anna EØS-land",
+		"informasjon": "Informasjon",
+		"fraDato": "Frå dato",
+		"harDuFåttTilbudOmÅFortsette": "Har du fått tilbod om å fortsette hos arbeidsgjevaren din i en anna stilling eller ein annan stad i Noreg?",
+		"tilOgMedDato": "Til og med dato",
+		"hvaHarDuSvartPåTilbudet": "Hva har du svart på tilbodet?"
+	},
+	"ikkeEndret": {
+		"harDuTilleggsopplysninger": {
+			"label": "Har du andre opplysningar om arbeidsforholdet?"
+		},
+		"nårStartetArbeidsforholdet": "Når starta du i dette arbeidsforholdet?",
+		"tilleggsopplysninger": {
+			"label": "Tilleggsopplysningar"
+		}
+	},
+	"hvordanHarDetteArbeidsforholdetEndretSeg": {
+		"label": "Korleis har dette arbeidsforholdet endra seg?",
+		"svar": {
+			"jegHarSagtOppSelv": "Eg har sagt opp sjølv",
+			"kontraktenErUtgått": "Kontrakten har gått ut",
+			"arbeidstidenErRedusert": "Arbeidstida er redusert ",
+			"arbeidsgiverenMinHarSagtMegOpp": "Arbeidsgivaren min har sagt meg opp",
+			"arbeidsforholdetErIkkeEndret": "Arbeidsforholdet er ikkje endra",
+			"jegHarFåttAvskjed": "Eg har fått avskjed",
+			"jegErPermittert": "Eg er permittert",
+			"arbeidsgiverErKonkurs": "Arbeidsgivaren er konkurs."
+		}
+	},
+	"side": {
+		"overskrift": "Arbeidsforhold"
+	},
+	"jegHarSagtOpp": {
+		"hvaVarÅrsaken": "Kva er årsaka til at du har sagt opp?",
+		"informasjonskort": "<p>Viss du har sagt opp sjølv, må vi vite når og kvifor. Difor må du dokumentere grunnen og datoen du sa opp. Det kan for eksempel stå i oppseiinga som du legg ved søknaden. \n\nViss du ikkje hadde rimeleg grunn til å seie opp jobben din, får du ikkje utbetalt dagpenger i 18 veker av dagpengeperioden din.\nViss du hadde rimeleg grunn til å seie opp jobben din, får du utbetaling frå føreste dag du har rett til dagpengar. Rimeleg grunn kan vere at du ikkje kan fortsete i jobben din på grunn av utfordringar med helsa, mobbing, eller fordi arbeidsgivaren nedbemannar. Dette må du dokumentere. \nDet er Nav som vurderer om grunnen til at du har slutta får betydning for utbetalinga di.\nDu må vere regristrert som arbeidssøkar og sende meldekort i ventetida.</p>"
+	},
+	"hvilkenTypeRotasjonsordningJobbetDu": {
+		"label": "Kva type rotasjonsordning hadde du?",
+		"svar": {
+			"annenRotasjon": "Anna rotasjonsordning",
+			"toTre": "2:3",
+			"enEn": "1:1",
+			"toFire": "2:4"
+		}
+	},
+	"annenRotasjonBeskrivelse": {
+		"label": "Annan rotasjon",
+		"description": "Beskriv kort den avtalte rotasjonsordninga di"
+	},
+	"navnetPåBedriften": {
+		"label": "Namnet på bedrifta"
+	},
+	"harDuJobbetSkiftTurnusEllerRotasjonLesMer": {
+		"description": "<p>Vi må vite kva slags arbeidstidsordning du har, for å kunne gi deg dagpengar frå rett dato.</p>",
+		"label": "Grunnen til at vi spør om dette"
+	},
+	"dineArbeidsforhold": {
+		"norge6Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt dei siste 6 månadane.</p> ",
+		"ingenDokumentasjon": "<p>Du treng ikkje legge ved dokumenter du har sendt inn i forbindelse med ein tidlegare søknad om dagpengar. </p>",
+		"eøs36Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt i EØS-land, Sveits, Storbritannia og Noreg dei siste 36 månadane.</p>",
+		"eøs12Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt i EØS-land, Sveits eller Storbritannia dei siste 36 månadane og alle arbeidsforhold du har hatt i Noreg dei siste 12 månadane.</p>",
+		"overskrift": "<h3>Arbeidsforholda dine</h3>",
+		"eøs6Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt i EØS-land, Sveits eller Storbritannia dei siste 36 månadane og alle arbeidsforhold du har hatt i Noreg dei siste 6 månadane.</p>",
+		"norge12Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt dei siste 12 månadane.</p>",
+		"norge36Måneder": "<p>Du må legge til alle arbeidsforholda du har hatt dei siste 36 månadane. </p>"
+	},
+	"envalg": {
+		"svar": {
+			"harIkkeSvart": "Har ikkje svart.",
+			"vetIkke": "Eg veit ikkje",
+			"ja": "Ja",
+			"nei": "Nei"
+		}
+	},
+	"permittert": {
+		"informasjonskort": "For å ha rett til dagpengar under permittering, må arbeidstida di vere redusert med minst 50 prosent. Grunnen til permitteringa må vere manlande arbeid eller andre høve som arbeidsgivaren ikkje kan påverke.",
+		"erDuPermittertFraFiskeindustrien": {
+			"label": "Er du permittert fra fiskeforedlings- eller fiskeoljeindustrien?"
+		},
+		"oppgiSluttdato": {
+			"label": "Oppgi sluttdatoen i kontrakten din."
+		},
+		"nårErDuPermittert": {
+			"periodeLabel": "Når er du permittert?",
+			"description": "Viss du har hatt fleire permitteringsperiodar skal du oppgi datoen for den siste permitteringa."
+		},
+		"nårStartetArbeidsforholdet": "Når starta du i dette arbeidsforholdet?",
+		"vetDuNårLønnspliktperiodenEr": {
+			"label": "Veit du når lønnspliktperioden til arbeidsgivaren din er?"
+		},
+		"hvorMangeProsentErDuPermittert": {
+			"label": "Hvor mange prosent er du permittert?"
+		},
+		"lønnspliktperiode": {
+			"periodeLabel": "Fyll inn lønnspliktperioden"
+		},
+		"erDuMidlertidigAnsatt": {
+			"label": "Er du ansatt midlertidig, og har ein kontrakt med ein sluttdato?"
+		}
+	},
+	"lesMerOmArbeidstidLesMer": {
+		"label": "Les meir om arbeidstid"
+	},
+	"arbeidsforhold": {
+		"leggTilArbeidsforholdKnapp": "Legg til arbeidsforhold",
+		"endreSvar": "Endre svar",
+		"fjern": "Fjern"
+	},
+	"modal": {
+		"lagreOgLukk": "Lagre og lukk"
+	},
+	"konkurs": {
+		"ønskerDuÅSøkeOmForskuddLesMer": {
+			"label": "Les meir om kven som bør søkje om forskot på lønnsgarantimidlar.",
+			"description": "<p>Når arbeidsgivaren din går konkurs, kan du i tillegg til dagpengar søke om:\n\nMidlar frå den statlege garantiordninga for løn ved konkurs. \n\nMidlane frå den statlege garantiordninga for løn ved konkurs skal sikre at du som arbeidstakar får utbetalt løn, feriepengar, og anna vederlag for arbeid som du har til gode når arbeidsgivaren din går konkurs. Send søknad om midlar frå den statlege garantiordninga for løn ved konkurs via bustyrar i konkursbuet. \n\n2. Forskott på midlar frå den statlege garantiordninga for løn ved konkurs. \nDu kan få forskott på midlar frå den statlege garantiordninga for løn i form av dagpengar for den første månaden etter at arbeidsgivaren din er konkurs. Det er fordi det kan ta lang ti d å få svar på søknaden om midlar frå den statlege garantiordninga for løn ved konkurs. Du søker om forskott ved å svare \"ja\" på spørsmålet over\" \n\n Er du usikker på om du har rett til å få midlar frå den statlige garantiordninga for løn, tilråder vi at du søker om forskott. Da må du og sende ein eigen søknad om midlar frå den statlege garantiordninga for løn. Det kan bustyrar hjelpe deg med.</p> "
+		},
+		"godtarDuTrekkFraLønnsgarantiordningen": {
+			"label": "Godtek du at Nav trekkjer forskotet på lønnsgarantimidlar direkte frå lønnsgarantiordninga?",
+			"description": "<p>Forskottet skal dekke den første månaden du venter på svar på søknaden din om midlar frå den statlege garantiordninga. Når du får utbetalinga frå den statlege garantiordninga, trekker vi forskottet frå utbetalinga.</p> "
+		},
+		"godtarDuTrekkFraKonkursboetLesMer": {
+			"label": "Les om kvifor vi vil trekkje pengar.",
+			"description": "<p>Når arbeidsgivaren din går konkurs, kan du ha krav på å få dekt tapt lønn i oppseiingstida frå konkursbuet (dividende). Dette kan vere full lønn eller delar av lønna for ein kortare eller lengre periode. Fram til buet er gjort opp, er det usikkert kor mykje pengar du har krav på. Har du krav på lønn, har du ikkje samtidig krav på dagpengar.\n\nFår du innvilga dagpengar for ein periode som du seinare får dekt lønn for, har du derfor fått dagpengar du eigentleg ikkje har rett til. For at du skal sleppe å betale tilbake dagpengane til Nav, vil vi trekkje for mykje utbetalte dagpengar direkte frå konkursbuet. Samla sett taper du ikkje pengar på dette.\n\nFor at vi skal kunne trekkje pengane direkte frå buet, treng vi godkjenning frå deg.</p>"
+		},
+		"erDetteEtMidlertidigArbeidsforhold": {
+			"description": "Vi må vite om du hadde ein midlertidig arbeidskontrakt med ein fast sluttdato, til dømes eit vikariat. Svar ja viss kontrakten din hadde ein sluttdato og nei viss du vavr fast ansatt utan ein sluttdato.",
+			"label": "Er dette eit midlertidig arbeidsforhold med ein kontraktfesta sluttdato?"
+		},
+		"godtarDuTrekkFraKonkursboet": {
+			"description": "Dersom du får innvilga dagpengar for ein periode som du seinare får dekt lønn for, har du fått dagpengar du eigentleg ikkje har rett til. For at du skal sleppe å betale tilbake dagpengane til Nav, vil vi trekkje for mykje utbetalte dagpengar direkte frå konkursbuet.",
+			"label": "Godtek du at Nav trekkjer pengar direkte frå konkursbuet?"
+		},
+		"dekkerLønnsgarantiordningenKravet": {
+			"label": "Dekker midlar frå den statlege garantiordninga ved konkurs lønnskravet ditt?"
+		},
+		"harDuFåttUtbetaltLønn": {
+			"label": "Har du fått utbetalt lønn for dager etter datoen arbeidsgiveren din gikk konkurs eller ble tvangsavviklet?"
+		},
+		"ønskerDuÅSøkeOmForskudd": {
+			"label": "Ønskjer du å søkje om forskot på lønnsgarantimidlar?"
+		},
+		"oppgiSluttdato": {
+			"label": "Oppgi den avtalefesta sluttdatoen for dette arbeidsforholdet"
+		},
+		"godtarDuTrekkFraKonkursboetInformasjonskort": {
+			"description": "Dersom du ikkje godtek at Nav trekkjer pengar direkte frå konkursbuet, kan du få krav om tilbakebetaling.",
+			"label": "Du kan få krav om tilbakebetaling"
+		},
+		"ønskerDuÅSøkeOmForskuddVarselmelding": {
+			"description": "<p>Det er viktig at du i tillegg til denne søknaden sender ein eigen søknad om lønnsgarantimidlar. Dette kan du få hjelp til av bustyraren i konkursbuet.</p>"
+		},
+		"ønskerDuÅSøkeOmDagpengerITillegg": {
+			"description": "<p>Forskott på midlar frå den statlege garantiordnnga ved konkurs blir utbetalt i inntil ein månad. \n\nViss du er utan arbeid etter at du har fått forskott på midlar frå den statlege garantiordninga ved konkurs, kan du ha rett til dagpengar. Det kan du søke om ved å svare ja på dette spørsmålet. </p>",
+			"label": "Ønskjer du å søkje om dagpengar i tillegg til forskot på lønnsgarantimidlar?"
+		},
+		"harDuSøktOmLønnsgarantimidlerInformasjonskort": {
+			"label": "Du kan få avslag på søknaden",
+			"description": "Dersom du ikkje søkjer om lønnsgarantimidlar, har du ikkje rett til forskot, og du vil få avslag på søknaden din om forskot på lønnsgarantimidlar."
+		},
+		"sisteDagMedLønn": {
+			"label": "Vel den siste dagen du har fått utbetalt lønn for."
+		},
+		"harDuSøktOmLønnsgarantimidler": {
+			"svar": {
+				"neiMenSkalSøke": "Nei, men jeg skal søke om midlar frå den statlege garantiordninga ved konkurs"
+			},
+			"description": "For å ha rett til forskot på lønnsgarantimidlar må du søkje lønnsgarantiordninga om lønnsgarantimidlar. Dette kan bustyraren i konkursbuet hjelpe deg med.",
+			"label": "Har du søkt om midlar frå den statlege garantiordninga ved konkurs?"
+		}
+	},
+	"jegHarFåttAvskjed": {
+		"hvaVarÅrsaken": "Kva var årsaka til at du vart avskjediga?",
+		"informasjonskort": "<p>Viss du har fått avskjed fra arbeidsgivaren, må vi vite kvifor. \nAvskjed betyr at du må slutte i jobben din umiddelbart, utan oppseiingstid. \nDu må dokumentere eller besrkive grunnen og datoen for avskjeden. Dette kan til dømes stå i avskjedsbrevet eller i møtereferat\nHar du fått avskjed vil du normalt ikkje få utbetalt dagpengar i 18 veker.\n\nDet er Nav som vurderer om grunnen til at du har slutta får betydning for utbetalinga di.\nDu må vere regristrert som arbeidssøkar og sende meldekort i ventetida.</p>"
+	},
+	"arbeidstidenErRedusert": {
+		"tilDatoDescription": "Når blei arbeidstida di redusert?",
+		"hvaErÅrsaken": "Kva er årsaken til at arbeidstida di blei redusert?",
+		"fraDatoDescription": "Når starta du i dette arbeidsforholdet?",
+		"dokumentasjonskravindikator": "Dokumentasjon av redusert arbeidstid",
+		"informasjonskort": "Viss arbeidstida di er redusert med minst 50 prosent, kan du søke om dagpengar for den reduserte arbeidstida. "
+	},
+	"jegErOppsagt": {
+		"hvaVarÅrsaken": "Kva var årsaka til at du vart sagd opp?",
+		"informasjonskort": "<p>Dersom du har blitt sagd opp av arbeidsgivaren din, må vi vite når og kvifor.\nDersom du sjølv har skuld i oppseiinga, vil du ikkje få utbetalt dagpengar dei første 18 vekene av dagpengeperioden din. Det er viktig at du ikkje ventar med å søkje om dagpengar.\nDet er Nav som vurderer om årsaka til oppseiinga får konsekvensar for utbetalinga di.\nDu må vere registrert som arbeidssøkjar og sende meldekort medan du ventar.</p>"
+	},
+	"harDuJobbetIEøs": {
+		"description": "<p>Hvis du bare har jobba i Noreg, skal du svare Nei på dette spørsmålet. Andre land i EØS: Belgia, Bulgaria, Danmark, Estland, Finland, Frankrike, Hellas, Irland, Island, Italia, Kroatia, Kypros, Latvia, Liechtenstein, Litauen, Luxembourg, Malta, Nederland, Polen, Portugal, Romania, Slovakia, Slovenia, Spania, Sverige, Tsjekkia, Tyskland, Ungarn og Østerrike.</p>",
+		"label": "Har du jobba i eit anna EØS-land, Sveits eller Storbritannia i løpet av dei siste 36 månadane?"
+	},
+	"oppgiSisteArbeidsperiode": {
+		"fraLabel": "Frå dato",
+		"periodeLabel": "Oppgi den siste arbeidsperioden du hadde i den siste rotasjonen din",
+		"tilLabel": "Til dato"
+	},
+	"kontraktenErUtgått": {
+		"harDuFåttTilbudOmForlengelse": "Har du fått tilbod om å forlengje arbeidskontrakten eller tilbod om ei anna stilling hos arbeidsgivaren din?"
+	},
+	"oppgiPersonnummeretPinDuHaddeIDetteLandet": {
+		"label": "Oppgi personnummeret (PIN) som du hadde i dette landet"
+	},
+	"harDuJobbetSkiftTurnusEllerRotasjon": {
+		"description": "<p>Skift eller turnus vere når du har har avtale om å arbeide ulike tider i ulike veker, som for eksempel dagtid ei veke og kveldstid ei veke, eller du har fri kvar tredje helg.</p> ",
+		"label": "Har du jobba skift, turnus eller rotasjon?",
+		"svar": {
+			"rotasjon": "Ja, eg har jobba rotason",
+			"hverken": "Nei, ingen av delene.",
+			"skiftEllerTurnus": "Ja, eg har jobba skift eller turnus"
+		}
+	},
+	"hvilketLandJobbetDuI": {
+		"label": "Kva land jobba du i?"
 	}
 }
