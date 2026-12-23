@@ -22,7 +22,8 @@
 			"henterFra": {
 				"folkeregisteret": "Folkeregisteret om bustad og familieforhold"
 			},
-			"tekst": "For å vurdere om du har rett til dagpengar etter folketrygdlova kapittel 4, må vi hente informasjon om deg. "
+			"tekst": "For å vurdere om du har rett til dagpengar etter folketrygdlova kapittel 4, må vi hente informasjon om deg. ",
+			"viKanOgsåHenteOpplysninger": "Vi kan også hente inn opplysningar du har gitt oss tidligare, eller opplysninger du gir oss i andre samanhengar, viss det er relevant og nødvendig."
 		},
 		"slikBehandlerViPersonopplysningeneDine": {
 			"delerMed": "Vi deler informasjon om dagpengar med",
