@@ -1,0 +1,291 @@
+{
+	"side": {
+		"tittel": "Application for unemployment benefit: Employment",
+		"overskrift": "Employment"
+	},
+	"tekniskFeil": {
+		"tittel": "There is a technical error"
+	},
+	"envalg": {
+		"svar": {
+			"ja": "Yes",
+			"nei": "No",
+			"vetIkke": "I do not know",
+			"harIkkeSvart": "Have not answered"
+		}
+	},
+	"varsel": {
+		"arbeidsforholdTilUtfylling": "Some of your employment records are only partially completed. You must fill in the missing information or delete records that should not be included before you can continue.",
+		"manglerArbeidsforhold": "Based on your answers on this page, some employment details are missing. You must add them before you can continue."
+	},
+	"arbeidsforhold": {
+		"utenArbeidsgivernavn": "Employment without an employer name",
+		"delvisUtfylt": "Partially completed",
+		"hentetFraAaRegisteret": "Retrieved from the Aa Register",
+		"fyllUt": "Complete",
+		"overskrift": "Your employment",
+		"beskrivelse": "Add all your missing employment details.",
+		"påminnelse": {
+			"norge": "Remember to add your employment in Norway.",
+			"eøsSveitsStorbritannia": "Remember to add your employment in another EEA country, Switzerland or the United Kingdom.",
+			"utenforEøs": "Remember to add your employment outside the EEA, Switzerland and the United Kingdom."
+		},
+		"leggTilArbeidsforholdKnapp": "Add work situation",
+		"endreSvar": "Edit",
+		"fjern": "Delete"
+	},
+	"modal": {
+		"leggTil": "Add work situation",
+		"rediger": "Edit work situation",
+		"lagreOgLukk": "Save and close"
+	},
+	"detaljer": {
+		"varteFra": "The work situation lasted from {{dato}}",
+		"til": " to {{dato}}",
+		"startet": "The work situation started {{dato}}",
+		"arbeidstidenBleRedusert": "Your work hours were reduced {{dato}}",
+		"permittertFra": "{{prosent}}% temporarily laid off from {{dato}}",
+		"permittertTil": "to {{dato}}"
+	},
+	"oppsummering": {
+		"overskrift": "Employment",
+		"ubesvart": "Not answered"
+	},
+	"dokumentasjonskrav": {
+		"arbeidsavtale": "Employment contract - {{bedrift}}",
+		"arbeidsavtaleAnnetEØSLand": "Income and work hours from another EEA country - {{land}}",
+		"oppsigelse": "Resignation/termination - {{bedrift}}",
+		"avskjedigelse": "Dismissal notice - {{bedrift}}",
+		"redusertArbeidstid": "Reduced work hours - {{bedrift}}",
+		"oppsigelseFraBostyrer": "Documentation from the administrator of the bankruptcy estate - {{bedrift}}",
+		"permitteringsvarsel": "Notice of temporary lay-off - {{bedrift}}",
+		"rotasjonsordning": "Documentation of the work rotation system - {{bedrift}}"
+	},
+	"hvordanHarDuJobbet": {
+		"label": "Which of the following alternatives best describes your employment?",
+		"svar": {
+			"fastArbeidstidIMindreEnn6Måneder": "I have been permanently employed for less than six months",
+			"fastArbeidstidI6MånederEllerMer": "I have had permanent employment for six months or more",
+			"varierendeArbeidstidDeSiste12Månedene": "I have had varying working hours for the last 12 months",
+			"jobbetMerIGjennomsnittDeSiste36MånedeneEnnDeSiste12Månedene": "On average, I have worked more for the last 36 months, than for the last 12 months",
+			"harIkkeJobbetDeSiste36Månedene": "I have not been working for the last 36 months"
+		}
+	},
+	"lesMerOmArbeidstidLesMer": {
+		"label": "Read more about working hours",
+		"description": "<p>When we evaluate if you are entitled to unemployment benefit, we look at how much you have worked, and if your working hours are reduced by at least 50 percent.</p><p><ul><li><strong>Regular working hours</strong> means that you have an employment contract with regular employment percentage, or a regular number of working hours.</li><li><strong>Varying working hours</strong> means that your working hours vary per week or per month. For example, you may have had several short-term employments, worked as a substitute or extra help.</li></ul></p>"
+	},
+	"hvorHarDuJobbet": {
+		"label": "Where have you worked?",
+		"description": "<p>Select all the places where you have worked.</p>",
+		"svar": {
+			"norge": "I have worked in Norway in the last 12 months.",
+			"eøsSveitsStorbritannia": "I have worked in another EEA country, Switzerland or the United Kingdom in the last 36 months.",
+			"utenforEøs": "I have worked abroad outside the EEA, Switzerland and the United Kingdom in the last 12 months."
+		}
+	},
+	"hvorHarDuJobbetLesMer": {
+		"label": "Other EEA countries",
+		"description": "Austria, Belgium, Bulgaria, Croatia, Cyprus, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Ireland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain and Sweden."
+	},
+	"harIkkeJobbetDeSiste36MånedeneInformasjonskort": {
+		"label": "Your application may be rejected",
+		"description": "<p>If you have not worked, in principle you do not have the right to receive unemployment benefit. You must therefore expect your application to be rejected.</p><p>The exception is if you have served compulsory military service for a minimum of three of the last 12 months. You can provide documentation that you have served compulsory military service later in the application.</p>"
+	},
+	"navnetPåBedriften": {
+		"label": "Name of business"
+	},
+	"hvilketLandJobbetDuI": {
+		"label": "In which country did you work?"
+	},
+	"oppgiPersonnummeretPinDuHaddeIDetteLandet": {
+		"label": "What was your National identity number (PIN) when working in this country?"
+	},
+	"hvordanHarDetteArbeidsforholdetEndretSeg": {
+		"label": "How has this work situation changed?",
+		"svar": {
+			"arbeidsgiverenMinHarSagtMegOpp": "My employer has terminated me",
+			"jegHarSagtOppSelv": "I have resigned",
+			"jegHarFåttAvskjed": "I am dismissed",
+			"kontraktenErUtgått": "My contract has ended",
+			"arbeidstidenErRedusert": "My work hours are reduced",
+			"arbeidsgiverErKonkurs": "My employer is bankrupt",
+			"jegErPermittert": "I am temporarily laid off",
+			"arbeidsforholdetErIkkeEndret": "My work situation has not changed"
+		}
+	},
+	"harDuJobbetSkiftTurnusEllerRotasjon": {
+		"label": "Did you work shifts, on rota or job rotation system?",
+		"description": "<p>Working shifts or on rota could be when it is agreed that you will work different times over different weeks. For example, day shifts one week and night shifts another week or be off every third weekend.</p><p>An example of job rotation could be that you work for two weeks and are off for two weeks.</p>",
+		"svar": {
+			"skiftEllerTurnus": "Yes, I worked shifts or on rota",
+			"rotasjon": "Yes, I worked on a job rotation system",
+			"hverken": "No, neither of those"
+		}
+	},
+	"harDuJobbetSkiftTurnusEllerRotasjonLesMer": {
+		"label": "The reason we ask about this",
+		"description": "<p>To give you unemployment benefit from the right date, we need to know what kind of work hours you had.</p>"
+	},
+	"jegHarJobbetRotasjonDokumentasjonskravindikator": {
+		"label": "Documentation of the job rotation system and your last working period"
+	},
+	"hvilkenTypeRotasjonsordningJobbetDu": {
+		"label": "What type of job rotation system did you have?",
+		"svar": {
+			"toFire": "2:4",
+			"toTre": "2:3",
+			"enEn": "1:1",
+			"annenRotasjon": "Other rotation system"
+		}
+	},
+	"annenRotasjonBeskrivelse": {
+		"label": "Other rotation system",
+		"description": "Write a short description of your job rotation system"
+	},
+	"oppgiSisteArbeidsperiode": {
+		"periodeLabel": "State your last work period in your last job rotation system",
+		"fraLabel": "From date",
+		"tilLabel": "To date"
+	},
+	"felles": {
+		"varighetPåArbeidsforholdet": "Duration of work situation",
+		"fraDato": "From date",
+		"tilDato": "To date",
+		"fraOgMedDato": "From date",
+		"tilOgMedDato": "To date",
+		"informasjon": "Information",
+		"arbeidsavtale": "Employment contract",
+		"arbeidsinntektFraAnnetEØSLand": "Documentation of income and work hours from another EEA country",
+		"oppsigelse": "Resignation/termination",
+		"hvaHarDuSvartPåTilbudet": "What was your answer to this offer?",
+		"hvaErÅrsakenTilAtDuIkkeHarTattImotTilbudet": "What was the reason you said no to the offer?",
+		"avslåttTilbudInformasjonskort": "<p>If you said no to an offer to stay on with your employer, you will not get unemployment benefit payments for the first 18 weeks of your unemployment benefit period.</p><p>It is important that you do not wait to apply for unemployment benefit.</p><p>You must be registered as a job seeker and submit employment status forms while you wait.</p>",
+		"harDuFåttTilbudOmÅFortsette": "Have you been offered to stay on with the same employer in a different position or a different location in Norway?"
+	},
+	"jegErOppsagt": {
+		"informasjonskort": "<p>If your employer has terminated you, we need to know why.</p><p>If you were to blame for the termination, you will not get unemployment benefit payments for the first 18 weeks of your unemployment benefit period. It is important that you do not wait to apply for unemployment benefit.</p><p>Nav will determine if the reason for your termination will affect your payment.</p><p>You must be registered as a job seeker and submit employment status forms while you wait.</p>",
+		"hvaVarÅrsaken": "What was the reason for your termination?"
+	},
+	"jegHarSagtOpp": {
+		"informasjonskort": "<p>If you have resigned, we need to know why.</p><p>Therefore, you must document the date and reason for your resignation. This can, for example, be included in your resignation document that you attach.</p><p>If you <strong>did not have a reasonable cause</strong> to resign, you will not get unemployment benefit payments for the first 18 weeks of your unemployment benefit period.</p><p>If you had <strong>reasonable cause</strong> to resign, you will receive payment from the first day you are entitled to unemployment benefit. Reasonable cause could be that you were unable to continue your job because of health issues, bullying, or because of downsizing. You must document this.</p><p>It is important that you do not wait to apply for unemployment benefit.</p><p>Nav will determine if the reason for your resignation will affect your payment.</p><p>You must be registered as a job seeker and submit employment status forms while you wait.</p>",
+		"hvaVarÅrsaken": "What was the reason for your resignation?"
+	},
+	"jegHarFåttAvskjed": {
+		"informasjonskort": "<p>If you have been dismissed, we need to know why.</p><p>Being dismissed means having to leave your job immediately without a notice period.</p><p>You must document or describe the date and reason for your dismissal. This can, for example, be included in your dismissal notice or in a meeting summary.</p><p>If you have been dismissed, you will usually not get unemployment benefit payments for the first 18 weeks of your unemployment benefit period.</p><p>It is important that you do not wait to apply for unemployment benefit.</p><p>Nav will determine if the reason for your dismissal will affect your payment.</p><p>You must be registered as a job seeker and submit employment status forms while you wait.</p>",
+		"avskjedigelse": "Dismissal notice",
+		"hvaVarÅrsaken": "What was the reason for your dismissal?"
+	},
+	"kontraktenErUtgått": {
+		"harDuFåttTilbudOmForlengelse": "Have you been offered to extend your contract or to continue in a different position with the same employer?"
+	},
+	"arbeidstidenErRedusert": {
+		"fraDatoDescription": "When did this work situation start?",
+		"tilDatoDescription": "When were your work hours reduced?",
+		"informasjonskort": "If your work hours are reduced by at least 50 percent, you can apply for unemployment benefit to compensate for your reduced work hours.",
+		"dokumentasjonskravindikator": "Documentation of reduced work hours",
+		"hvaErÅrsaken": "What was the reason for the reduction in your work hours?"
+	},
+	"konkurs": {
+		"oppsigelseDokumentasjonskravindikator": "Documentation from the administrator of the bankruptcy estate",
+		"erDetteEtMidlertidigArbeidsforhold": {
+			"label": "Was this a temporary position with a predetermined end date?",
+			"description": "We need to know if you had a temporary position with a predetermined end date, for example a substitute position. Answer yes if you had an end date, and no if you had a permanent position without an end date."
+		},
+		"oppgiSluttdato": {
+			"label": "State your predetermined end date for this work situation"
+		},
+		"ønskerDuÅSøkeOmForskudd": {
+			"label": "Do you want to apply for an advance on wage guarantee funds?",
+			"description": "Wage guarantee funds replaces the salary you were meant to get from your employer who is now bankrupt. If you are unsure if you are entitled to wage guarantee funds, we recommend you apply for an advance here."
+		},
+		"ønskerDuÅSøkeOmForskuddLesMer": {
+			"label": "Read more about who should apply for an advance on wage guarantee funds",
+			"description": "<p>When your employer goes bankrupt, you can apply for the following in addition to unemployment benefit:</p><ol><li><strong>Wage guarantee funds</strong><br/>The wage guarantee scheme is meant to ensure that you as an employee is paid a salary, holiday pay and other remunerations that your employer still owes you when they go bankrupt. <a href=\"https://www.nav.no/soknader#lonnsgaranti\" target=\"_blank\" rel=\"noopener noreferrer\">Apply for wage guarantee funds</a> through the administrator of the bankruptcy estate.</li><li><strong>Advance on wage guarantee funds in the form of unemployment benefit</strong><br/>You may get an advance on wage guarantee funds in the form of unemployment benefit for the first month after your employer goes bankrupt. This is because it may take a long time to process your application for wage guarantee funds. You apply for an advance by answering yes to the question above.</li></ol><p>Are you unsure if you are entitled to wage guarantee funds, we recommend you apply for an advance. You also need to send a separate application for wage guarantee funds. The administrator of the bankruptcy estate can help you with this.</p>"
+		},
+		"ønskerDuÅSøkeOmForskuddVarselmelding": {
+			"description": "<p>It is important that you send a separate <a href=\"https://www.nav.no/soknader#lonnsgaranti\" target=\"_blank\" rel=\"noopener noreferrer\">application for wage guarantee funds</a>, in addition to this application. The administrator of the bankruptcy estate can help you with this.</p>"
+		},
+		"ønskerDuÅSøkeOmDagpengerITillegg": {
+			"label": "Do you want to apply for unemployment benefit as well as wage guarantee funds?",
+			"description": "<p>An advance on wage guarantee funds is paid for up to one month.</p><p>If you are without work after the period with an advance on wage guarantee funds is over, you may be entitled to unemployment benefit. You can apply for unemployment benefit by answering yes to this question.</p>"
+		},
+		"godtarDuTrekkFraKonkursboet": {
+			"label": "Do you accept that Nav withdraw money directly from the bankruptcy estate?",
+			"description": "If you get unemployment benefit for a period that you later get paid a salary for, you have gotten unemployment benefit that you are not actually entitled to. For you to avoid paying back the overpaid amount to Nav, we will instead withdraw the overpaid amount directly from the bankruptcy estate."
+		},
+		"godtarDuTrekkFraKonkursboetLesMer": {
+			"label": "Read about why we will withdraw money",
+			"description": "<p>When your employer is bankrupt, you may be entitled to have your salary covered in the resignation period by the bankruptcy estate. This may be your full salary, or part of your salary for a shorter or longer period. Until the estate is settled, it is uncertain how much money you are entitled to. If you are entitled to a salary, you are not entitled to unemployment benefit.</p><p>If you get unemployment benefit for a period that you later receive a salary for, you have received unemployment benefit you are not actually entitled to. Instead of having you pay back the unemployment benefit to Nav, we will withdraw this amount from the bankruptcy estate. Overall, you will not lose any money on this.</p><p>For us to withdraw directly from the estate, we need your approval.</p>"
+		},
+		"godtarDuTrekkFraKonkursboetInformasjonskort": {
+			"label": "You may have to pay back",
+			"description": "If you do not accept that Nav withdraw money directly from the bankruptcy estate, you may get a claim to pay back the overpaid amount."
+		},
+		"godtarDuTrekkFraLønnsgarantiordningen": {
+			"label": "Do you accept that Nav withdraws the advance on your wage guarantee funds from the wage guarantee scheme?",
+			"description": "<p>The advance is meant to cover the first month you are waiting for an answer to your application for wage guarantee funds. When you receive wage guarantee funds, we will withdraw the advance from your payment.</p><p>You will not lose any money by answering “Yes”.</p>"
+		},
+		"godtarDuTrekkFraLønnsgarantiordningenInformasjonskort": {
+			"label": "Your application may be rejected",
+			"description": "<p>If you answer “No”, your application for an advance on wage guarantee funds will be rejected.</p><p>To avoid paying you double for the first month, we need to withdraw the advance from your wage guarantee funds.</p>"
+		},
+		"harDuSøktOmLønnsgarantimidler": {
+			"label": "Have you applied for wage guarantee funds?",
+			"description": "To be entitled to an advance on wage guarantee funds, you must apply for wage guarantee funds from the wage guarantee scheme. This is something the administrator of the bankruptcy estate can help you with.",
+			"svar": {
+				"neiMenSkalSøke": "No, but I will apply for wage guarantee funds"
+			}
+		},
+		"harDuSøktOmLønnsgarantimidlerInformasjonskort": {
+			"label": "Your application may be rejected",
+			"description": "If you do not apply for wage guarantee funds, you are not entitled to advance payment, and your application for an advance on wage guarantee funds will be rejected."
+		},
+		"dekkerLønnsgarantiordningenKravet": {
+			"label": "Do the wage guarantee funds cover your salary claim?"
+		},
+		"harDuFåttUtbetaltLønn": {
+			"label": "Have you received a salary for any days following your employer’s bankruptcy or the company’s forced liquidation?"
+		},
+		"sisteDagMedLønn": {
+			"label": "Choose the last day you were paid a salary"
+		}
+	},
+	"permittert": {
+		"nårStartetArbeidsforholdet": "When did this work situation start?",
+		"nårErDuPermittert": {
+			"periodeLabel": "For what time are you temporarily laid off?",
+			"description": "If you have had several periods of being temporarily laid off, you must add the date for the last period."
+		},
+		"informasjonskort": "To be entitled to unemployment benefit while being temporarily laid off, your working hours must be reduced by at least 50 percent. The reason for the lay-off has to be a lack of work or other conditions your employer has no control over.",
+		"permitteringsvarsel": "Notice of temporary lay-off",
+		"erDuMidlertidigAnsatt": {
+			"label": "Do you have a temporary position with a predetermined end date?"
+		},
+		"oppgiSluttdato": {
+			"label": "State your predetermined end date for this work situation"
+		},
+		"erDuPermittertFraFiskeindustrien": {
+			"label": "Are you temporarily laid off from the fishery or fish oil industry?"
+		},
+		"hvorMangeProsentErDuPermittert": {
+			"label": "How many percentages are you temporarily laid off?"
+		},
+		"vetDuNårLønnspliktperiodenEr": {
+			"label": "Do you know when your employer’s obligation to pay salary is?",
+			"description": "You find information about your employer’s obligation to pay salary in your notice of temporary lay-off. The from date is considered the first day you do not work as normal because of your lay-off."
+		},
+		"lønnspliktperiode": {
+			"periodeLabel": "State the date for the obligation to pay salary"
+		}
+	},
+	"ikkeEndret": {
+		"nårStartetArbeidsforholdet": "When did you start this work situation/position?",
+		"harDuTilleggsopplysninger": {
+			"label": "Do you have additional details about this work situation?"
+		},
+		"tilleggsopplysninger": {
+			"label": "Additional details"
+		}
+	}
+}

@@ -1,0 +1,38 @@
+{
+	"arbeidsforhold": {
+		"utenArbeidsgivernavn": "Arbeidsforhold utan arbeidsgivarnamn",
+		"delvisUtfylt": "Delvis utfylt",
+		"hentetFraAaRegisteret": "Henta frå Aa-registeret",
+		"fyllUt": "Fyll ut",
+		"endreSvar": "Endre",
+		"fjern": "Slett",
+		"overskrift": "Arbeidsforholda dine",
+		"beskrivelse": "Legg til alle arbeidsforholda dine som manglar.",
+		"påminnelse": {
+			"norge": "Hugs å leggje til arbeidsforhold i Noreg.",
+			"eøsSveitsStorbritannia": "Hugs å leggje til arbeidsforhold i eit anna EØS-land, Sveits eller Storbritannia.",
+			"utenforEøs": "Hugs å leggje til arbeidsforhold i utlandet utanfor EØS-land, Sveits eller Storbritannia."
+		}
+	},
+	"varsel": {
+		"arbeidsforholdTilUtfylling": "Nokre av arbeidsforholda dine er berre delvis utfylte. Du må fylle ut det som manglar, eller slette arbeidsforhold som ikkje skal vere med, før du kan gå vidare.",
+		"manglerArbeidsforhold": "Ut frå det du har svart på denne sida, manglar det nokre arbeidsforhold. Du må leggje til desse før du kan gå vidare."
+	},
+	"hvorHarDuJobbet": {
+		"label": "Kvar har du jobba?",
+		"description": "<p>Vel alle stadene du har jobba.</p>",
+		"svar": {
+			"norge": "Eg har jobba i Noreg i løpet av dei siste 12 månadene.",
+			"eøsSveitsStorbritannia": "Eg har jobba i eit anna EØS-land, Sveits eller Storbritannia dei siste 36 månadene.",
+			"utenforEøs": "Eg har jobba i utlandet utanfor EØS-land, Sveits eller Storbritannia dei siste 12 månadene."
+		}
+	},
+	"hvorHarDuJobbetLesMer": {
+		"label": "Andre land i EØS",
+		"description": "Belgia, Bulgaria, Danmark, Estland, Finland, Frankrike, Hellas, Irland, Island, Italia, Kroatia, Kypros, Latvia, Liechtenstein, Litauen, Luxembourg, Malta, Nederland, Polen, Portugal, Romania, Slovakia, Slovenia, Spania, Sverige, Tsjekkia, Tyskland, Ungarn og Østerrike."
+	},
+	"harIkkeJobbetDeSiste36MånedeneInformasjonskort": {
+		"label": "Du kan få avslag på søknaden",
+		"description": "<p>Viss du ikkje har vore i arbeid, har du i utgangspunktet ikkje rett til dagpengar. Du må derfor rekne med å få avslag på søknaden din.</p><p>Unntaket er viss du har avtjent verneplikt i minst tre av dei siste tolv månadene. Du legg ved dokumentasjon på at du har avtjent verneplikt seinare i søknaden.</p>"
+	}
+}

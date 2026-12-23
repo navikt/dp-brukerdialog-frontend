@@ -17,7 +17,7 @@ describe("hentSeksjonKonfig", () => {
     });
     expect(hentSeksjonKonfig("arbeidsforhold")).toEqual({
       seksjonId: "arbeidsforhold",
-      nyesteVersjon: 3,
+      nyesteVersjon: 4,
       forrigeSeksjonId: "din-situasjon",
       nesteSeksjonId: "annen-pengestotte",
     });

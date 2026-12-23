@@ -1,10 +1,11 @@
 import { RouterContextProvider, type LoaderFunctionArgs } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hentSeksjon } from "~/models/hent-seksjon.server";
+import { lagreSeksjon } from "~/models/lagre-seksjon.server";
 import { hentSoknadOrkestratorOboToken } from "~/utils/auth.utils.server";
 import { getEnv } from "~/utils/env.utils";
 import { logger } from "~/utils/logger.utils";
-import { loader } from "~/routes/$soknadId.arbeidsforhold";
+import { action, loader } from "~/routes/$soknadId.arbeidsforhold";
 
 vi.mock("~/models/hent-seksjon.server");
 vi.mock("~/models/lagre-seksjon.server");
@@ -32,7 +33,7 @@ const arbeidsforholdFraRegister = [
   },
 ];
 
-describe("arbeidsforhold loader", () => {
+describe("arbeidsforhold-ruten", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(arbeidsforholdFraRegister)));
@@ -68,15 +69,57 @@ describe("arbeidsforhold loader", () => {
     );
   });
 
-  it("returnerer registerdata uten å forhåndsutfylle en ny seksjon", async () => {
+  it("bruker v4 fra seksjonskonfigen når en ny seksjon opprettes", async () => {
     vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
-
     const resultat = await loader(loaderArgs);
 
+    expect(resultat.seksjon.versjon).toBe(4);
     expect(resultat.arbeidsforholdFraRegister).toEqual(arbeidsforholdFraRegister);
     expect(resultat.seksjon.seksjonsvar).toBeUndefined();
     expect(resultat.dokumentasjonskrav).toBeNull();
   });
+
+  it.each([
+    {
+      versjon: 3,
+      seksjonsvar: {
+        harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene: "ja",
+      },
+    },
+    {
+      versjon: 4,
+      seksjonsvar: { hvorHarDuJobbet: ["norge", "eøsSveitsStorbritannia", "utenforEøs"] },
+    },
+  ])(
+    "sender v$versjon-svar uendret til orkestrator og går til neste seksjon",
+    async ({ versjon, seksjonsvar }) => {
+      vi.mocked(lagreSeksjon).mockResolvedValue(new Response(null, { status: 200 }));
+      const request = new Request(loaderArgs.url, {
+        method: "POST",
+        body: new URLSearchParams({
+          versjon: String(versjon),
+          seksjonsvar: JSON.stringify(seksjonsvar),
+          handling: "neste",
+          dokumentasjonskrav: "null",
+        }),
+      });
+
+      const resultat = await action({ ...loaderArgs, request });
+
+      expect(lagreSeksjon).toHaveBeenCalledExactlyOnceWith(
+        request,
+        "soknad",
+        "arbeidsforhold",
+        expect.objectContaining({
+          seksjon: JSON.stringify({ seksjonId: "arbeidsforhold", seksjonsvar, versjon }),
+        })
+      );
+      expect(resultat).toMatchObject({ status: 302 });
+      expect(resultat instanceof Response && resultat.headers.get("Location")).toBe(
+        "/soknad/annen-pengestotte"
+      );
+    }
+  );
 
   it("returnerer en tom liste når brukeren ikke har arbeidsforhold", async () => {
     vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));

@@ -59,19 +59,21 @@ Pluginen `plugin.inlang.i18next` kobler visningsnavn i Fink til JSON-filene gjen
 `pathPattern`.
 
 Når vi oppretter en ny seksjon eller en ny versjon, må konfigurasjonen oppdateres
-slik at Fink peker til riktig mappe. For Arbeidsforhold v3 er oppføringen:
+slik at Fink peker til riktig mappe. Arbeidsforhold v3 og v4 har hver sin oppføring:
 
 ```json
-"#Arbeidsforhold": "./app/seksjon/arbeidsforhold/v3/locales/{locale}.json"
+{
+  "#Arbeidsforhold": "./app/seksjon/arbeidsforhold/v3/locales/{locale}.json",
+  "#ArbeidsforholdV4": "./app/seksjon/arbeidsforhold/v4/locales/{locale}.json"
+}
 ```
 
 `{locale}` erstattes med `nb`, `nn` eller `en`. Tekstendringer under
-`#Arbeidsforhold` i Fink gjelder dermed bare v3. Tekstene i v2 og tidligere
-versjoner forblir uendret.
+`#Arbeidsforhold` gjelder bare v3, og tekstendringer under `#ArbeidsforholdV4`
+gjelder bare v4.
 
-Visningsnavnet `#Arbeidsforhold` i Fink er ikke det samme som namespacet
-`arbeidsforhold/v3` i koden. Koblingen til versjon styres av filstien i
-konfigurasjonen.
+Visningsnavnene i Fink bestemmer ikke hvilken versjon søkeren ser. Appen henter
+tekstene fra `arbeidsforhold/v3` eller `arbeidsforhold/v4` ut fra seksjonens versjon.
 
 ## Tilgang
 
