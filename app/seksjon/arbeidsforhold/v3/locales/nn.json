@@ -236,7 +236,7 @@
 		"label": "Oppgi personnummeret (PIN) som du hadde i dette landet"
 	},
 	"harDuJobbetSkiftTurnusEllerRotasjon": {
-		"description": "<p>Skift eller turnus vere når du har har avtale om å arbeide ulike tider i ulike veker, som for eksempel dagtid ei veke og kveldstid ei veke, eller du har fri kvar tredje helg.</p> ",
+		"description": "<p>Skift eller turnus kan vere når du har har avtale om å arbeide ulike tider i ulike veker, som for eksempel dagtid ei veke og kveldstid ei veke, eller du har fri kvar tredje helg.</p> ",
 		"label": "Har du jobba skift, turnus eller rotasjon?",
 		"svar": {
 			"rotasjon": "Ja, eg har jobba rotason",
