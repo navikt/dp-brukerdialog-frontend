@@ -18,7 +18,8 @@
 			"tittel": "Vi lagrar svar undervegs"
 		},
 		"informasjonenViHenterOgDelerOmDeg": {
-			"tittel": "Informasjonen vi hentar og deler om deg"
+			"tittel": "Informasjonen vi hentar og deler om deg",
+			"tekst": "For å vurdere om du har rett til dagpengar etter folketrygdlova kapittel 4, må vi hente informasjon om deg. "
 		},
 		"slikBehandlerViPersonopplysningeneDine": {
 			"delerMed": "Vi deler informasjon om dagpengar med",
