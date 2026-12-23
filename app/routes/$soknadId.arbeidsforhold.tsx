@@ -45,7 +45,8 @@ export type ArbeidsforholdSeksjon = {
   arbeidsforholdFraRegister: ArbeidsforholdFraRegister[] | null;
 };
 
-const { seksjonId, nesteSeksjonId, forrigeSeksjonId } = hentSeksjonKonfig("arbeidsforhold");
+const { seksjonId, nyesteVersjon, nesteSeksjonId, forrigeSeksjonId } =
+  hentSeksjonKonfig("arbeidsforhold");
 
 export async function loader({
   request,
@@ -59,12 +60,6 @@ export async function loader({
   ]);
 
   if (!seksjonResponse.ok) {
-    const { nyesteVersjon } = hentSeksjonKonfig("arbeidsforhold");
-    invariant(
-      nyesteVersjon === 3 || nyesteVersjon === 4,
-      "Ugyldig nyeste versjon for arbeidsforhold"
-    );
-
     return {
       seksjon: {
         seksjonId,
@@ -123,7 +118,7 @@ export default function ArbeidsforholdSeksjon() {
   const loaderData = useLoaderData<typeof loader>();
   const { seksjon } = loaderData;
   const { soknadId } = useParams();
-  const { seksjonId: lagretSeksjonId, versjon, seksjonsvar } = seksjon;
+  const { seksjonId, versjon, seksjonsvar } = seksjon;
   const registrerteArbeidsforhold = seksjonsvar?.registrerteArbeidsforhold ?? [];
 
   switch (versjon) {
@@ -178,7 +173,7 @@ export default function ArbeidsforholdSeksjon() {
       );
     default:
       console.error(
-        `Ukjent versjonsnummer: ${versjon} for søknadId: ${soknadId} i seksjonId: ${lagretSeksjonId}`
+        `Ukjent versjonsnummer: ${versjon} for søknadId: ${soknadId} i seksjonId: ${seksjonId}`
       );
       return (
         <ArbeidsforholdProviderV3

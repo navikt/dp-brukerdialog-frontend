@@ -55,6 +55,10 @@ export function ArbeidsforholdDetaljer({ arbeidsforhold }: IProps) {
   const { t } = useTranslation("arbeidsforhold/v4");
   const arbeidsforholdModalKomponenter = lagArbeidsforholdModalKomponenter(t);
   const registerperiode = arbeidsforhold.registerperiodeTilUtfylling;
+  const arbeidsgivernavn =
+    arbeidsforhold[navnetPåBedriften] ?? t("arbeidsforhold.utenArbeidsgivernavn");
+  const redigerTekst = t(registerperiode ? "arbeidsforhold.fyllUt" : "arbeidsforhold.endreSvar");
+  const slettTekst = t("arbeidsforhold.fjern");
   const hentetFraRegister = !!registerperiode || arbeidsforhold.kilde === "aa-registeret";
   const endring = arbeidsforhold[hvordanHarDetteArbeidsforholdetEndretSeg];
   const {
@@ -80,14 +84,14 @@ export function ArbeidsforholdDetaljer({ arbeidsforhold }: IProps) {
       <VStack gap="space-12">
         <HStack gap="space-8" justify="space-between" align="start" wrap>
           <Heading level="4" size="small">
-            {arbeidsforhold[navnetPåBedriften] ?? t("arbeidsforhold.utenArbeidsgivernavn")}
+            {arbeidsgivernavn}
           </Heading>
           {hentetFraRegister && (
             <HStack gap="space-8" wrap>
               {registerperiode && (
                 <Tag
-                  size="small"
-                  variant="moderate"
+                  size="medium"
+                  variant="outline"
                   data-color="warning"
                   icon={<ExclamationmarkTriangleIcon aria-hidden />}
                 >
@@ -95,8 +99,8 @@ export function ArbeidsforholdDetaljer({ arbeidsforhold }: IProps) {
                 </Tag>
               )}
               <Tag
-                size="small"
-                variant="moderate"
+                size="medium"
+                variant="outline"
                 data-color="info"
                 icon={<InformationSquareIcon aria-hidden />}
               >
@@ -294,6 +298,7 @@ export function ArbeidsforholdDetaljer({ arbeidsforhold }: IProps) {
             type="button"
             variant="secondary"
             size="small"
+            aria-label={`${redigerTekst}: ${arbeidsgivernavn}`}
             icon={<PencilIcon aria-hidden />}
             onClick={() => {
               setModalData({
@@ -302,16 +307,17 @@ export function ArbeidsforholdDetaljer({ arbeidsforhold }: IProps) {
               });
             }}
           >
-            {t(registerperiode ? "arbeidsforhold.fyllUt" : "arbeidsforhold.endreSvar")}
+            {redigerTekst}
           </Button>
           <Button
             type="button"
             variant="tertiary"
             size="small"
+            aria-label={`${slettTekst}: ${arbeidsgivernavn}`}
             onClick={fjernArbeidsforhold}
             icon={<TrashIcon aria-hidden />}
           >
-            {t("arbeidsforhold.fjern")}
+            {slettTekst}
           </Button>
         </HStack>
       </VStack>

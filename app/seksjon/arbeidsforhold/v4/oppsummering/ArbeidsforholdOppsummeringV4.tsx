@@ -81,7 +81,6 @@ export function ArbeidsforholdOppsummeringV4({
         {data.registrerteArbeidsforhold?.map((arbeidsforholdModalSvar, index) => (
           <FormSummary.Answer key={index}>
             <FormSummary.Label>
-              {" "}
               {t("oppsummering.arbeidsforhold", { nummer: index + 1 })}
             </FormSummary.Label>
             <FormSummary.Value>

@@ -14,9 +14,8 @@ Brukerdialog er et frontend-applikasjon for dagpengersøknad.
 
 For å starte utviklingsserveren, kjør `pnpm run dev`
 
-Nye arbeidsforhold-seksjoner bruker v4 i dev (`APP_ENV=dev`) og lokalt med
-`IS_LOCALHOST=true`. I prod (`APP_ENV=prod`) bruker nye seksjoner v3.
-Lagrede seksjoner beholder versjonen de ble opprettet med.
+Nye arbeidsforholdsseksjoner bruker v4. Lagrede seksjoner beholder versjonen de
+ble opprettet med.
 
 I v4 vises hentede arbeidsforhold etter at søkeren har svart på spørsmålene
 om arbeidstid og arbeidssted. De må fylles ut eller fjernes før søkeren kan

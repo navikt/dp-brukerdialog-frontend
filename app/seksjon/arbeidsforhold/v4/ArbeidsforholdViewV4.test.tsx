@@ -125,7 +125,11 @@ describe("Neste i arbeidsforhold v4", () => {
     onTestFinished(() => {
       Reflect.deleteProperty(HTMLDialogElement.prototype, "showModal");
     });
-    await user.click(screen.getByRole("button", { name: "arbeidsforhold.fyllUt" }));
+    await user.click(
+      screen.getByRole("button", {
+        name: `arbeidsforhold.fyllUt: ${registeroppføring.arbeidsgiverNavn}`,
+      })
+    );
     expect(
       screen.getByRole<HTMLInputElement>("textbox", { name: "navnetPåBedriften.label" }).value
     ).toBe(registeroppføring.arbeidsgiverNavn);
@@ -157,7 +161,14 @@ describe("Neste i arbeidsforhold v4", () => {
     expect(screen.getByRole("heading", { name: "Eksempelbedrift AS" })).toBeDefined();
     expect(screen.getAllByText("arbeidsforhold.hentetFraAaRegisteret")).toHaveLength(1);
     expect(screen.queryByText("arbeidsforhold.delvisUtfylt")).toBeNull();
-    expect(screen.getAllByRole("button", { name: "arbeidsforhold.endreSvar" })).toHaveLength(2);
+    for (const arbeidsgiver of ["Manuelt AS", "Eksempelbedrift AS"]) {
+      expect(
+        screen.getByRole("button", { name: `arbeidsforhold.endreSvar: ${arbeidsgiver}` })
+      ).toBeDefined();
+      expect(
+        screen.getByRole("button", { name: `arbeidsforhold.fjern: ${arbeidsgiver}` })
+      ).toBeDefined();
+    }
   });
 
   it("mellomlagrer uferdige registeroppføringer separat fra utfylte arbeidsforhold", async () => {

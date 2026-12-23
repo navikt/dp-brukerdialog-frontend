@@ -1,5 +1,3 @@
-import { getEnv } from "~/utils/env.utils";
-
 export type SeksjonKonfig = {
   seksjonId: seksjonId;
   nyesteVersjon: number;
@@ -24,16 +22,10 @@ type seksjonId =
   | "oppsummering"
   | "kvittering";
 
-export const seksjonKonfig: SeksjonGrunnlag[] = [
+export const seksjonKonfig = [
   { seksjonId: "personalia", nyesteVersjon: 1 },
   { seksjonId: "din-situasjon", nyesteVersjon: 1 },
-  {
-    seksjonId: "arbeidsforhold",
-    get nyesteVersjon() {
-      const miljø = getEnv("APP_ENV");
-      return miljø === "dev" || (miljø !== "prod" && getEnv("IS_LOCALHOST") === "true") ? 4 : 3;
-    },
-  },
+  { seksjonId: "arbeidsforhold", nyesteVersjon: 4 },
   { seksjonId: "annen-pengestotte", nyesteVersjon: 2 },
   { seksjonId: "egen-naring", nyesteVersjon: 1 },
   { seksjonId: "verneplikt", nyesteVersjon: 1 },
@@ -44,17 +36,27 @@ export const seksjonKonfig: SeksjonGrunnlag[] = [
   { seksjonId: "dokumentasjon", nyesteVersjon: 1 },
   { seksjonId: "oppsummering", nyesteVersjon: 1 },
   { seksjonId: "kvittering", nyesteVersjon: 1 },
-];
+] as const satisfies readonly SeksjonGrunnlag[];
 
-export function hentSeksjonKonfig(seksjonId: seksjonId): SeksjonKonfig {
-  const indeks = seksjonKonfig.findIndex((seksjon) => seksjon.seksjonId === seksjonId);
+type KonfigurertSeksjon = (typeof seksjonKonfig)[number];
 
-  if (indeks === -1) {
+export function hentSeksjonKonfig<Id extends seksjonId>(
+  seksjonId: Id
+): Extract<KonfigurertSeksjon, { seksjonId: Id }> &
+  Pick<SeksjonKonfig, "forrigeSeksjonId" | "nesteSeksjonId"> {
+  const grunnlag = seksjonKonfig.find(
+    (seksjon): seksjon is Extract<KonfigurertSeksjon, { seksjonId: Id }> =>
+      seksjon.seksjonId === seksjonId
+  );
+
+  if (!grunnlag) {
     throw new Error(`Ukjent seksjon: ${seksjonId}`);
   }
 
+  const indeks = seksjonKonfig.indexOf(grunnlag);
+
   return {
-    ...seksjonKonfig[indeks],
+    ...grunnlag,
     forrigeSeksjonId: seksjonKonfig[indeks - 1]?.seksjonId ?? null,
     nesteSeksjonId: seksjonKonfig[indeks + 1]?.seksjonId ?? null,
   };

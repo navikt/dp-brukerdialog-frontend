@@ -37,11 +37,7 @@ describe("arbeidsforhold-ruten", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(arbeidsforholdFraRegister)));
-    vi.mocked(getEnv).mockImplementation((key) => {
-      if (key === "APP_ENV") return "dev";
-      if (key === "IS_LOCALHOST") return "";
-      return "http://orkestrator";
-    });
+    vi.mocked(getEnv).mockReturnValue("http://orkestrator");
     vi.mocked(hentSoknadOrkestratorOboToken).mockResolvedValue("test-token");
   });
 
@@ -73,14 +69,11 @@ describe("arbeidsforhold-ruten", () => {
     );
   });
 
-  it("bruker v3 fra seksjonskonfigen når en ny seksjon opprettes i prod", async () => {
-    vi.mocked(getEnv).mockImplementation((key) =>
-      key === "APP_ENV" ? "prod" : "http://orkestrator"
-    );
+  it("bruker v4 fra seksjonskonfigen når en ny seksjon opprettes", async () => {
     vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
     const resultat = await loader(loaderArgs);
 
-    expect(resultat.seksjon.versjon).toBe(3);
+    expect(resultat.seksjon.versjon).toBe(4);
     expect(resultat.arbeidsforholdFraRegister).toEqual(arbeidsforholdFraRegister);
     expect(resultat.seksjon.seksjonsvar).toBeUndefined();
     expect(resultat.dokumentasjonskrav).toBeNull();
