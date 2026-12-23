@@ -1,3 +1,5 @@
+import { getEnv } from "~/utils/env.utils";
+
 export type SeksjonKonfig = {
   seksjonId: seksjonId;
   nyesteVersjon: number;
@@ -25,7 +27,13 @@ type seksjonId =
 export const seksjonKonfig: SeksjonGrunnlag[] = [
   { seksjonId: "personalia", nyesteVersjon: 1 },
   { seksjonId: "din-situasjon", nyesteVersjon: 1 },
-  { seksjonId: "arbeidsforhold", nyesteVersjon: 3 },
+  {
+    seksjonId: "arbeidsforhold",
+    get nyesteVersjon() {
+      const miljø = getEnv("APP_ENV");
+      return miljø === "dev" || (miljø !== "prod" && getEnv("IS_LOCALHOST") === "true") ? 4 : 3;
+    },
+  },
   { seksjonId: "annen-pengestotte", nyesteVersjon: 2 },
   { seksjonId: "egen-naring", nyesteVersjon: 1 },
   { seksjonId: "verneplikt", nyesteVersjon: 1 },

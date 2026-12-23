@@ -15,12 +15,24 @@
 		}
 	},
 	"varsel": {
-		"manglerArbeidsforhold": "Du må legge til et arbeidsforhold"
+		"arbeidsforholdTilUtfylling": "Noen av arbeidsforholdene dine er bare delvis utfylt. Du må fylle ut det som mangler, eller slette arbeidsforhold som ikke skal være med, før du kan gå videre.",
+		"manglerArbeidsforhold": "Basert på hva du har svart på denne siden, mangler det noen arbeidsforhold. Du må legge til disse før du kan gå videre."
 	},
 	"arbeidsforhold": {
+		"utenArbeidsgivernavn": "Arbeidsforhold uten arbeidsgivernavn",
+		"delvisUtfylt": "Delvis utfylt",
+		"hentetFraAaRegisteret": "Hentet fra Aa-registeret",
+		"fyllUt": "Fyll ut",
+		"overskrift": "Dine arbeidsforhold",
+		"beskrivelse": "Legg til alle arbeidsforholdene dine som mangler.",
+		"påminnelse": {
+			"norge": "Husk å legge til arbeidsforhold i Norge.",
+			"eøsSveitsStorbritannia": "Husk å legge til arbeidsforhold i annet EØS-land, Sveits eller Storbritannia.",
+			"utenforEøs": "Husk å legge til arbeidsforhold i utlandet utenfor EØS-land, Sveits eller Storbritannia."
+		},
 		"leggTilArbeidsforholdKnapp": "Legg til arbeidsforhold",
-		"endreSvar": "Endre svar",
-		"fjern": "Fjern"
+		"endreSvar": "Endre",
+		"fjern": "Slett"
 	},
 	"modal": {
 		"leggTil": "Legg til arbeidsforhold",
@@ -53,8 +65,8 @@
 	"hvordanHarDuJobbet": {
 		"label": "Hvilke av de følgende alternativene passer best med hvordan du har jobbet?",
 		"svar": {
-			"fastArbeidstidIMindreEnn6Måneder": "Jeg har hatt fast arbeidstid i mindre enn seks måneder",
-			"fastArbeidstidI6MånederEllerMer": "Jeg har hatt fast arbeidstid i seks måneder eller mer",
+			"fastArbeidstidIMindreEnn6Måneder": "Jeg har hatt fast arbeidstid i mindre enn 6 måneder",
+			"fastArbeidstidI6MånederEllerMer": "Jeg har hatt fast arbeidstid i 6 måneder eller mer",
 			"varierendeArbeidstidDeSiste12Månedene": "Jeg har hatt varierende arbeidstid de siste 12 månedene",
 			"jobbetMerIGjennomsnittDeSiste36MånedeneEnnDeSiste12Månedene": "Jeg har jobbet mer i gjennomsnitt de siste 36 månedene enn de siste 12 månedene",
 			"harIkkeJobbetDeSiste36Månedene": "Jeg har ikke vært i jobb de siste 36 månedene"
@@ -64,27 +76,22 @@
 		"label": "Les mer om arbeidstid",
 		"description": "<p>Når vi vurderer om du har rett til dagpenger ser vi på hvor mye du har jobbet, og om arbeidstiden din er redusert med minst 50 prosent.</p><p><ul><li><strong>Fast arbeidstid</strong> betyr at du har en arbeidsavtale med fast stillingsprosent eller fast antall arbeidstimer.</li><li><strong>Varierende arbeidstid</strong> betyr at arbeidstiden din varierer per uke eller per måned. Du kan for eksempel ha hatt flere korte arbeidsforhold, jobbet som vikar eller ekstrahjelp.</li></ul></p>"
 	},
-	"harDuJobbetIEøs": {
-		"label": "Har du jobbet i et annet EØS-land, Sveits eller Storbritannia i løpet av de siste 36 månedene?",
-		"description": "<p>Hvis du bare har jobbet i Norge, skal du svare <b>Nei</b> på dette spørsmålet.</p><p>Andre land i EØS: Belgia, Bulgaria, Danmark, Estland, Finland, Frankrike, Hellas, Irland, Island, Italia, Kroatia, Kypros, Latvia, Liechtenstein, Litauen, Luxembourg, Malta, Nederland, Polen, Portugal, Romania, Slovakia, Slovenia, Spania, Sverige, Tsjekkia, Tyskland, Ungarn og Østerrike.</p>"
+	"hvorHarDuJobbet": {
+		"label": "Hvor har du jobbet?",
+		"description": "<p>Velg alle stedene du har jobbet.</p>",
+		"svar": {
+			"norge": "Jeg har jobbet i Norge i løpet av de siste 12 månedene.",
+			"eøsSveitsStorbritannia": "Jeg har jobbet i et annet EØS-land, Sveits eller Storbritannia de siste 36 månedene.",
+			"utenforEøs": "Jeg har jobbet i utlandet utenfor EØS-land, Sveits eller Storbritannia de siste 12 månedene."
+		}
 	},
-	"harDuJobbetIEøsLesMer": {
-		"label": "Grunnen til at vi spør om dette",
-		"description": "Hvis du har jobbet i et annet EØS-land, Sveits eller Storbritannia kan du ha rett til å få overført arbeidsinntekt du har hatt der. Da vil de regnes med i vurderingen av retten til dagpenger i Norge."
+	"hvorHarDuJobbetLesMer": {
+		"label": "Andre land i EØS",
+		"description": "Belgia, Bulgaria, Danmark, Estland, Finland, Frankrike, Hellas, Irland, Island, Italia, Kroatia, Kypros, Latvia, Liechtenstein, Litauen, Luxembourg, Malta, Nederland, Polen, Portugal, Romania, Slovakia, Slovenia, Spania, Sverige, Tsjekkia, Tyskland, Ungarn og Østerrike."
 	},
 	"harIkkeJobbetDeSiste36MånedeneInformasjonskort": {
 		"label": "Du kan få avslag på søknaden",
 		"description": "<p>Hvis du ikke har vært i arbeid, har du i utgangspunktet ikke rett til dagpenger. Du må derfor regne med å få avslag på søknaden din.</p><p>Unntaket er hvis du har avtjent verneplikt i minst tre av de siste tolv månedene. Du legger ved dokumentasjon på at du har avtjent verneplikt senere i søknaden.</p>"
-	},
-	"dineArbeidsforhold": {
-		"overskrift": "<h3>Dine arbeidsforhold</h3>",
-		"ingenDokumentasjon": "<p>Du trenger ikke å legge ved dokumentasjon du har sendt inn i forbindelse med en tidligere søknad om dagpenger.</p>",
-		"eøs12Måneder": "<p>Du må legge til alle arbeidsforholdene du har hatt i EØS-land, Sveits eller Storbritannia de siste 36 månedene og alle arbeidsforhold du har hatt i Norge de siste 12 månedene.</p>",
-		"eøs6Måneder": "<p>Du må legge til alle arbeidsforholdene du har hatt i EØS-land, Sveits eller Storbritannia de siste 36 månedene og alle arbeidsforhold du har hatt i Norge de siste 6 månedene.</p>",
-		"eøs36Måneder": "<p>Du må legge til alle arbeidsforholdene du har hatt i EØS-land, Sveits, Storbritannia og Norge de siste 36 månedene.</p>",
-		"norge12Måneder": "<p>Du må legge til alle arbeidsforholdene du har hatt de siste 12 månedene.</p>",
-		"norge6Måneder": "<p>Du må legge til alle arbeidsforholdene du har hatt de siste 6 månedene.</p>",
-		"norge36Måneder": "<p>Du må legge til alle arbeidsforhold du har hatt i løpet av de siste 36 månedene.</p>"
 	},
 	"navnetPåBedriften": {
 		"label": "Navnet på bedriften"

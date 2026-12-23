@@ -17,10 +17,13 @@ import { ArbeidsforholdViewV2 } from "~/seksjon/arbeidsforhold/v2/Arbeidsforhold
 import { ArbeidsforholdProviderV3 } from "~/seksjon/arbeidsforhold/v3/arbeidsforhold.context";
 import { ArbeidsforholdViewV3 } from "~/seksjon/arbeidsforhold/v3/ArbeidsforholdViewV3";
 import { ArbeidsforholdProviderV4 } from "~/seksjon/arbeidsforhold/v4/arbeidsforhold.context";
+import {
+  type ArbeidsforholdResponse,
+  navnetPåBedriften,
+} from "~/seksjon/arbeidsforhold/v4/arbeidsforhold.komponenter";
 import { ArbeidsforholdViewV4 } from "~/seksjon/arbeidsforhold/v4/ArbeidsforholdViewV4";
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
-import { unleash } from "~/unleash";
 import { navigerEtterLagring, normaliserFormData } from "~/utils/action.utils.server";
 import { seksjonshandlingSchema } from "~/utils/Seksjonshandling";
 
@@ -28,19 +31,21 @@ export type SeksjonSvar = ArbeidsforholdSvar & {
   registrerteArbeidsforhold?: Arbeidsforhold[];
 };
 
+export type ArbeidsforholdSeksjonV4 = {
+  seksjonId: string;
+  versjon: 4;
+  seksjonsvar?: ArbeidsforholdResponse;
+};
+
 export type ArbeidsforholdSeksjon = {
-  seksjon: {
-    seksjonId: string;
-    versjon: number;
-    seksjonsvar?: SeksjonSvar;
-  };
+  seksjon:
+    { seksjonId: string; versjon: 1 | 2 | 3; seksjonsvar?: SeksjonSvar } | ArbeidsforholdSeksjonV4;
   dokumentasjonskrav: Dokumentasjonskrav[] | null;
   // null betyr at oppslaget feilet, ikke at brukeren mangler arbeidsforhold
   arbeidsforholdFraRegister: ArbeidsforholdFraRegister[] | null;
 };
 
-const { seksjonId, nyesteVersjon, nesteSeksjonId, forrigeSeksjonId } =
-  hentSeksjonKonfig("arbeidsforhold");
+const { seksjonId, nesteSeksjonId, forrigeSeksjonId } = hentSeksjonKonfig("arbeidsforhold");
 
 export async function loader({
   request,
@@ -54,12 +59,16 @@ export async function loader({
   ]);
 
   if (!seksjonResponse.ok) {
-    const preutfylling = unleash.isEnabled("dp-brukerdialog-frontend.preutfylle-arbeidsforhold");
+    const { nyesteVersjon } = hentSeksjonKonfig("arbeidsforhold");
+    invariant(
+      nyesteVersjon === 3 || nyesteVersjon === 4,
+      "Ugyldig nyeste versjon for arbeidsforhold"
+    );
 
     return {
       seksjon: {
         seksjonId,
-        versjon: preutfylling ? 4 : nyesteVersjon,
+        versjon: nyesteVersjon,
         seksjonsvar: undefined,
       },
       dokumentasjonskrav: null,
@@ -67,7 +76,8 @@ export async function loader({
     };
   }
 
-  const seksjonsdata = await seksjonResponse.json();
+  const seksjonsdata: Omit<ArbeidsforholdSeksjon, "arbeidsforholdFraRegister"> =
+    await seksjonResponse.json();
 
   return {
     ...seksjonsdata,
@@ -113,8 +123,10 @@ export default function ArbeidsforholdSeksjon() {
   const loaderData = useLoaderData<typeof loader>();
   const { seksjon } = loaderData;
   const { soknadId } = useParams();
+  const { seksjonId: lagretSeksjonId, versjon, seksjonsvar } = seksjon;
+  const registrerteArbeidsforhold = seksjonsvar?.registrerteArbeidsforhold ?? [];
 
-  switch (seksjon?.versjon ?? nyesteVersjon) {
+  switch (versjon) {
     case 1:
       return (
         <ArbeidsforholdProvider
@@ -145,19 +157,32 @@ export default function ArbeidsforholdSeksjon() {
     case 4:
       return (
         <ArbeidsforholdProviderV4
-          registrerteArbeidsforhold={seksjon?.seksjonsvar?.registrerteArbeidsforhold ?? []}
+          registrerteArbeidsforhold={
+            seksjon.seksjonsvar
+              ? [
+                  ...(seksjon.seksjonsvar.registrerteArbeidsforhold ?? []),
+                  ...(seksjon.seksjonsvar.arbeidsforholdTilUtfylling ?? []),
+                ]
+              : (loaderData.arbeidsforholdFraRegister ?? []).map(
+                  ({ id, arbeidsgiverNavn, startdato, sluttdato }) => ({
+                    id,
+                    [navnetPåBedriften]: arbeidsgiverNavn ?? undefined,
+                    registerperiodeTilUtfylling: { startdato, sluttdato },
+                  })
+                )
+          }
           dokumentasjonskrav={loaderData.dokumentasjonskrav ?? []}
         >
-          <ArbeidsforholdViewV4 />
+          <ArbeidsforholdViewV4 seksjon={seksjon} />
         </ArbeidsforholdProviderV4>
       );
     default:
       console.error(
-        `Ukjent versjonsnummer: ${seksjon?.versjon} for søknadId: ${soknadId} i seksjonId: ${seksjon?.seksjonId}`
+        `Ukjent versjonsnummer: ${versjon} for søknadId: ${soknadId} i seksjonId: ${lagretSeksjonId}`
       );
       return (
         <ArbeidsforholdProviderV3
-          registrerteArbeidsforhold={seksjon?.seksjonsvar?.registrerteArbeidsforhold ?? []}
+          registrerteArbeidsforhold={registrerteArbeidsforhold}
           dokumentasjonskrav={loaderData.dokumentasjonskrav ?? []}
         >
           <ArbeidsforholdViewV3 />

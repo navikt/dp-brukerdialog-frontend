@@ -1,15 +1,23 @@
-import { BriefcaseIcon } from "@navikt/aksel-icons";
-import { Button, Heading, HStack, InlineMessage, VStack } from "@navikt/ds-react";
+import { BriefcaseIcon, InformationSquareIcon } from "@navikt/aksel-icons";
+import {
+  BodyLong,
+  Button,
+  Heading,
+  HStack,
+  InfoCard,
+  InlineMessage,
+  VStack,
+} from "@navikt/ds-react";
 import { useForm } from "@rvf/react-router";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Form, useActionData, useLoaderData, useNavigation } from "react-router";
+import { Form, useActionData, useNavigation } from "react-router";
 import { Komponent } from "~/components/Komponent";
 import { SeksjonNavigasjon } from "~/components/SeksjonNavigasjon";
 import { SeksjonTekniskFeil } from "~/components/SeksjonTekniskFeil";
 import { SøknadFooter } from "~/components/SøknadFooter";
 import { useNullstillSkjulteFelter } from "~/hooks/useNullstillSkjulteFelter";
-import { action, loader } from "~/routes/$soknadId.arbeidsforhold";
+import type { action, ArbeidsforholdSeksjonV4 } from "~/routes/$soknadId.arbeidsforhold";
 import { useSoknad } from "~/seksjon/soknad.context";
 import { Seksjonshandling } from "~/utils/Seksjonshandling";
 import { lagSeksjonPayload } from "~/utils/seksjon.utils";
@@ -19,11 +27,11 @@ import {
   Arbeidsforhold,
   ArbeidsforholdResponse,
   ArbeidsforholdSvar,
+  finnOmråderUtenArbeidsforhold,
   handling,
-  harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene,
   harIkkeJobbetDeSiste36Månedene,
   hvordanHarDuJobbet,
-  lagArbeidsforholdForklarendeTekstKomponenter,
+  hvorHarDuJobbet,
   lagArbeidsforholdKomponenter,
   lagArbeidsforholdModalKomponenter,
   lagArbeidsforholdModalSkiftTurnusRotasjonKomponenter,
@@ -42,38 +50,55 @@ import { arbeidsforholdSchema } from "./arbeidsforhold.schema";
 import { ArbeidsforholdDetaljer } from "./komponenter/ArbeidsforholdDetaljer";
 import { ArbeidsforholdModal } from "./komponenter/ArbeidsforholdModal";
 
-export function ArbeidsforholdViewV4() {
+export function ArbeidsforholdViewV4({ seksjon }: { seksjon: ArbeidsforholdSeksjonV4 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const feilmeldingRef = useRef<HTMLDivElement>(null);
   const { state } = useNavigation();
-  const loaderData = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
-  const [visManglerArbeidsforholdFeilmelding, setVisManglerArbeidsforholdFeilmelding] =
-    useState(false);
-  const {
-    registrerteArbeidsforhold,
-    setRegistrerteArbeidsforhold,
-    modalData,
-    setModalData,
-    setDokumentasjonskrav,
-    dokumentasjonskrav,
-  } = useArbeidsforholdContext();
+  const [antallAvvisteForsøk, setAntallAvvisteForsøk] = useState(0);
+  const { registrerteArbeidsforhold, modalData, setModalData, dokumentasjonskrav } =
+    useArbeidsforholdContext();
   const { setKomponentIdTilFokus, økeSubmitTeller } = useSoknad();
   const { t } = useTranslation("arbeidsforhold/v4");
 
   const arbeidsforholdKomponenter = lagArbeidsforholdKomponenter(t);
-  const arbeidsforholdForklarendeTekstKomponenter = lagArbeidsforholdForklarendeTekstKomponenter(t);
 
   const form = useForm({
     method: "PUT",
     submitSource: "state",
     schema: arbeidsforholdSchema,
-    defaultValues: { ...loaderData.seksjon.seksjonsvar, versjon: loaderData.seksjon.versjon },
+    defaultValues: { ...seksjon.seksjonsvar, versjon: seksjon.versjon },
   });
 
   const { formId, action: formAction } = form.formOptions;
   const formValues = form.value();
+  const harIkkeJobbet = formValues[hvordanHarDuJobbet] === harIkkeJobbetDeSiste36Månedene;
+  const harJobbet =
+    formValues[hvordanHarDuJobbet] &&
+    !harIkkeJobbet &&
+    (formValues[hvorHarDuJobbet]?.length ?? 0) > 0;
+  const arbeidsforholdTilUtfylling = registrerteArbeidsforhold.filter(
+    (forhold) => forhold.registerperiodeTilUtfylling !== undefined
+  );
+  const utfylteArbeidsforhold = harIkkeJobbet
+    ? []
+    : registrerteArbeidsforhold.filter(
+        (forhold) => forhold.registerperiodeTilUtfylling === undefined
+      );
+  const områderUtenArbeidsforhold = finnOmråderUtenArbeidsforhold(
+    formValues[hvorHarDuJobbet],
+    registrerteArbeidsforhold
+  );
+  const kanIkkeGåVidere =
+    arbeidsforholdTilUtfylling.length > 0 || områderUtenArbeidsforhold.length > 0;
 
   useNullstillSkjulteFelter<ArbeidsforholdSvar>(form, arbeidsforholdKomponenter);
+
+  useEffect(() => {
+    if (antallAvvisteForsøk > 0) {
+      feilmeldingRef.current?.focus();
+    }
+  }, [antallAvvisteForsøk]);
 
   useEffect(() => {
     if (modalData) {
@@ -81,25 +106,17 @@ export function ArbeidsforholdViewV4() {
     }
   }, [modalData]);
 
-  useEffect(() => {
-    setVisManglerArbeidsforholdFeilmelding(false);
-  }, [registrerteArbeidsforhold.length]);
-
-  useEffect(() => {
-    if (form.value(hvordanHarDuJobbet) === harIkkeJobbetDeSiste36Månedene) {
-      setRegistrerteArbeidsforhold([]);
-      setDokumentasjonskrav([]);
-    }
-  }, [form.value(hvordanHarDuJobbet)]);
-
-  function lagArbeidsforholdResponse(): ArbeidsforholdResponse {
+  function lagArbeidsforholdResponse(ønsketHandling: Seksjonshandling): ArbeidsforholdResponse {
     return {
       [hvordanHarDuJobbet]: form.transient.value(hvordanHarDuJobbet),
-      [harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene]:
-        form.transient.value(
-          harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene
-        ),
-      registrerteArbeidsforhold: registrerteArbeidsforhold,
+      [hvorHarDuJobbet]: harIkkeJobbet ? undefined : form.transient.value(hvorHarDuJobbet),
+      registrerteArbeidsforhold: utfylteArbeidsforhold,
+      arbeidsforholdTilUtfylling:
+        !harIkkeJobbet &&
+        ønsketHandling !== Seksjonshandling.neste &&
+        arbeidsforholdTilUtfylling.length > 0
+          ? arbeidsforholdTilUtfylling
+          : undefined,
     };
   }
 
@@ -108,8 +125,7 @@ export function ArbeidsforholdViewV4() {
       navn: t("side.overskrift"),
       spørsmål: [
         ...lagSeksjonPayload(arbeidsforholdKomponenter, form.transient.value()),
-        ...lagSeksjonPayload(arbeidsforholdForklarendeTekstKomponenter, form.transient.value()),
-        ...registrerteArbeidsforhold.map((etArbeidsforhold) =>
+        ...utfylteArbeidsforhold.map((etArbeidsforhold) =>
           lagSeksjonPayload(
             lagArbeidsforholdModalKomponenter(t)
               .concat(lagArbeidsforholdModalArbeidsgiverenMinHarSagtMegOppKomponenter(t))
@@ -131,11 +147,13 @@ export function ArbeidsforholdViewV4() {
   }
 
   function hentDokumentasjonskrav() {
-    return dokumentasjonskrav.length > 0 ? JSON.stringify(dokumentasjonskrav) : "null";
+    return !harIkkeJobbet && dokumentasjonskrav.length > 0
+      ? JSON.stringify(dokumentasjonskrav)
+      : "null";
   }
 
   function mellomlagreSvar(ønsketHandling: Seksjonshandling) {
-    const arbeidsforholdResponse = lagArbeidsforholdResponse();
+    const arbeidsforholdResponse = lagArbeidsforholdResponse(ønsketHandling);
 
     form.setValue(handling, ønsketHandling);
     form.setValue(pdfGrunnlag, genererPdfGrunnlag());
@@ -147,29 +165,15 @@ export function ArbeidsforholdViewV4() {
   async function lagreSvar() {
     const klarTilLagring = await validerSvar(form, økeSubmitTeller, setKomponentIdTilFokus);
 
-    const manglerArbeidsforhold =
-      form.value(hvordanHarDuJobbet) &&
-      form.value(hvordanHarDuJobbet) !== harIkkeJobbetDeSiste36Månedene &&
-      registrerteArbeidsforhold.length === 0;
-
-    if (manglerArbeidsforhold) {
-      setVisManglerArbeidsforholdFeilmelding(true);
+    if (klarTilLagring && harJobbet && kanIkkeGåVidere) {
+      setAntallAvvisteForsøk((antall) => antall + 1);
       return;
     }
 
     if (klarTilLagring) {
-      form.setValue(handling, Seksjonshandling.neste);
-      form.setValue(pdfGrunnlag, genererPdfGrunnlag());
-      form.setValue("dokumentasjonskrav", hentDokumentasjonskrav());
-      form.setValue(seksjonsvar, JSON.stringify(lagArbeidsforholdResponse()));
-      form.submit();
+      mellomlagreSvar(Seksjonshandling.neste);
     }
   }
-
-  const harJobbet =
-    form.value(hvordanHarDuJobbet) &&
-    form.value(hvordanHarDuJobbet) !== harIkkeJobbetDeSiste36Månedene &&
-    form.value(harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene);
 
   return (
     <div className="innhold">
@@ -180,7 +184,7 @@ export function ArbeidsforholdViewV4() {
             <Heading size="medium" level="2">
               {t("side.overskrift")}
             </Heading>
-            <input type="hidden" name="versjon" value={loaderData.seksjon.versjon} />
+            <input type="hidden" name="versjon" value={seksjon.versjon} />
             {arbeidsforholdKomponenter.map((komponent) => {
               if (komponent.visHvis && !komponent.visHvis(formValues)) {
                 return null;
@@ -198,22 +202,21 @@ export function ArbeidsforholdViewV4() {
 
             {harJobbet && (
               <VStack className="mt-16" gap="space-24">
-                {arbeidsforholdForklarendeTekstKomponenter.map((komponent) => {
-                  if (komponent.visHvis && !komponent.visHvis(formValues)) {
-                    return null;
-                  }
-
-                  return (
-                    <Komponent
-                      key={komponent.id}
-                      props={komponent}
-                      formValues={formValues}
-                      formScope={form.scope(komponent.id as keyof ArbeidsforholdSvar)}
-                    />
-                  );
-                })}
+                <VStack gap="space-8">
+                  <Heading size="small" level="3">
+                    {t("arbeidsforhold.overskrift")}
+                  </Heading>
+                  <BodyLong>{t("arbeidsforhold.beskrivelse")}</BodyLong>
+                </VStack>
                 {registrerteArbeidsforhold?.map((arbeidsforhold: Arbeidsforhold) => (
                   <ArbeidsforholdDetaljer key={arbeidsforhold.id} arbeidsforhold={arbeidsforhold} />
+                ))}
+                {områderUtenArbeidsforhold.map((område) => (
+                  <InfoCard key={område} data-color="info">
+                    <InfoCard.Message icon={<InformationSquareIcon aria-hidden />}>
+                      {t(`arbeidsforhold.påminnelse.${område}`)}
+                    </InfoCard.Message>
+                  </InfoCard>
                 ))}
                 <HStack>
                   <Button
@@ -223,15 +226,18 @@ export function ArbeidsforholdViewV4() {
                     onClick={() => {
                       setModalData({
                         operasjon: ModalOperasjon.LeggTil,
-                        form: form,
                       });
                     }}
                   >
                     {t("arbeidsforhold.leggTilArbeidsforholdKnapp")}
                   </Button>
                 </HStack>
-                {visManglerArbeidsforholdFeilmelding && (
-                  <InlineMessage status="error">{t("varsel.manglerArbeidsforhold")}</InlineMessage>
+                {antallAvvisteForsøk > 0 && kanIkkeGåVidere && (
+                  <InlineMessage status="error" ref={feilmeldingRef} tabIndex={-1}>
+                    {arbeidsforholdTilUtfylling.length > 0
+                      ? t("varsel.arbeidsforholdTilUtfylling")
+                      : t("varsel.manglerArbeidsforhold")}
+                  </InlineMessage>
                 )}
               </VStack>
             )}

@@ -1,15 +1,14 @@
 import { RouterContextProvider, type LoaderFunctionArgs } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hentSeksjon } from "~/models/hent-seksjon.server";
-import { unleash } from "~/unleash";
+import { lagreSeksjon } from "~/models/lagre-seksjon.server";
 import { hentSoknadOrkestratorOboToken } from "~/utils/auth.utils.server";
 import { getEnv } from "~/utils/env.utils";
 import { logger } from "~/utils/logger.utils";
-import { loader } from "~/routes/$soknadId.arbeidsforhold";
+import { action, loader } from "~/routes/$soknadId.arbeidsforhold";
 
 vi.mock("~/models/hent-seksjon.server");
 vi.mock("~/models/lagre-seksjon.server");
-vi.mock("~/unleash", () => ({ unleash: { isEnabled: vi.fn() } }));
 vi.mock("~/utils/auth.utils.server");
 vi.mock("~/utils/env.utils");
 vi.mock("~/utils/logger.utils", () => ({
@@ -34,12 +33,15 @@ const arbeidsforholdFraRegister = [
   },
 ];
 
-describe("arbeidsforhold loader", () => {
+describe("arbeidsforhold-ruten", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json(arbeidsforholdFraRegister)));
-    vi.mocked(getEnv).mockReturnValue("http://orkestrator");
-    vi.mocked(unleash.isEnabled).mockReturnValue(false);
+    vi.mocked(getEnv).mockImplementation((key) => {
+      if (key === "APP_ENV") return "dev";
+      if (key === "IS_LOCALHOST") return "";
+      return "http://orkestrator";
+    });
     vi.mocked(hentSoknadOrkestratorOboToken).mockResolvedValue("test-token");
   });
 
@@ -48,7 +50,6 @@ describe("arbeidsforhold loader", () => {
   });
 
   it("henter registerdata med OBO-token og bevarer lagrede svar", async () => {
-    vi.mocked(unleash.isEnabled).mockReturnValue(true);
     const lagretSeksjon = {
       seksjon: {
         seksjonId: "arbeidsforhold",
@@ -62,7 +63,6 @@ describe("arbeidsforhold loader", () => {
     const resultat = await loader(loaderArgs);
 
     expect(resultat).toEqual({ ...lagretSeksjon, arbeidsforholdFraRegister });
-    expect(unleash.isEnabled).not.toHaveBeenCalled();
     expect(hentSoknadOrkestratorOboToken).toHaveBeenCalledWith(request);
     expect(fetch).toHaveBeenCalledWith(
       "http://orkestrator/arbeidsforhold",
@@ -73,24 +73,58 @@ describe("arbeidsforhold loader", () => {
     );
   });
 
+  it("bruker v3 fra seksjonskonfigen når en ny seksjon opprettes i prod", async () => {
+    vi.mocked(getEnv).mockImplementation((key) =>
+      key === "APP_ENV" ? "prod" : "http://orkestrator"
+    );
+    vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
+    const resultat = await loader(loaderArgs);
+
+    expect(resultat.seksjon.versjon).toBe(3);
+    expect(resultat.arbeidsforholdFraRegister).toEqual(arbeidsforholdFraRegister);
+    expect(resultat.seksjon.seksjonsvar).toBeUndefined();
+    expect(resultat.dokumentasjonskrav).toBeNull();
+  });
+
   it.each([
-    { preutfylling: false, versjon: 3 },
-    { preutfylling: true, versjon: 4 },
+    {
+      versjon: 3,
+      seksjonsvar: {
+        harDuJobbetIEtAnnetEøsLandSveitsEllerStorbritanniaILøpetAvDeSiste36Månedene: "ja",
+      },
+    },
+    {
+      versjon: 4,
+      seksjonsvar: { hvorHarDuJobbet: ["norge", "eøsSveitsStorbritannia", "utenforEøs"] },
+    },
   ])(
-    "velger v$versjon for en ny seksjon når Unleash-flagget er $preutfylling",
-    async ({ preutfylling, versjon }) => {
-      vi.mocked(unleash.isEnabled).mockReturnValue(preutfylling);
-      vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
+    "sender v$versjon-svar uendret til orkestrator og går til neste seksjon",
+    async ({ versjon, seksjonsvar }) => {
+      vi.mocked(lagreSeksjon).mockResolvedValue(new Response(null, { status: 200 }));
+      const request = new Request(loaderArgs.url, {
+        method: "POST",
+        body: new URLSearchParams({
+          versjon: String(versjon),
+          seksjonsvar: JSON.stringify(seksjonsvar),
+          handling: "neste",
+          dokumentasjonskrav: "null",
+        }),
+      });
 
-      const resultat = await loader(loaderArgs);
+      const resultat = await action({ ...loaderArgs, request });
 
-      expect(unleash.isEnabled).toHaveBeenCalledWith(
-        "dp-brukerdialog-frontend.preutfylle-arbeidsforhold"
+      expect(lagreSeksjon).toHaveBeenCalledExactlyOnceWith(
+        request,
+        "soknad",
+        "arbeidsforhold",
+        expect.objectContaining({
+          seksjon: JSON.stringify({ seksjonId: "arbeidsforhold", seksjonsvar, versjon }),
+        })
       );
-      expect(resultat.seksjon.versjon).toBe(versjon);
-      expect(resultat.arbeidsforholdFraRegister).toEqual(arbeidsforholdFraRegister);
-      expect(resultat.seksjon.seksjonsvar).toBeUndefined();
-      expect(resultat.dokumentasjonskrav).toBeNull();
+      expect(resultat).toMatchObject({ status: 302 });
+      expect(resultat instanceof Response && resultat.headers.get("Location")).toBe(
+        "/soknad/annen-pengestotte"
+      );
     }
   );
 

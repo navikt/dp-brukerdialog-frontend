@@ -10,12 +10,11 @@ import { useNullstillSkjulteFelter } from "~/hooks/useNullstillSkjulteFelter";
 import { ModalOperasjon, useArbeidsforholdContext } from "../arbeidsforhold.context";
 import { lagDokumentasjonskrav } from "../arbeidsforhold.dokumentasjonskrav.utils";
 import {
+  type Arbeidsforhold,
   ArbeidsforholdModalSvar,
-  ArbeidsforholdSvar,
   harDuJobbetSkiftTurnusEllerRotasjon,
   hvilketLandJobbetDuI,
   hvordanHarDetteArbeidsforholdetEndretSeg,
-  lagArbeidsforholdForklarendeTekstKomponenter,
   lagArbeidsforholdModalKomponenter,
   lagArbeidsforholdModalSkiftTurnusRotasjonKomponenter,
   navnetPåBedriften,
@@ -48,8 +47,6 @@ export function ArbeidsforholdModal({ ref }: IProps) {
   } = useArbeidsforholdContext();
   const { t } = useTranslation("arbeidsforhold/v4");
 
-  const arbeidsforholdForklarendeTekstKomponenter = lagArbeidsforholdForklarendeTekstKomponenter(t);
-
   const alleModalKomponenter = lagArbeidsforholdModalKomponenter(t)
     .concat(lagArbeidsforholdModalArbeidsgiverenMinHarSagtMegOppKomponenter(t))
     .concat(lagArbeidsforholdModalJegHarSagtOppSelvKomponenter(t))
@@ -64,7 +61,9 @@ export function ArbeidsforholdModal({ ref }: IProps) {
   const form = useForm({
     submitSource: "state",
     schema: arbeidsforholdModalSchema,
-    defaultValues: modalData?.arbeidsforhold ?? {},
+    defaultValues: modalData?.arbeidsforhold?.registerperiodeTilUtfylling
+      ? { ...modalData.arbeidsforhold, [hvilketLandJobbetDuI]: "NOR" }
+      : (modalData?.arbeidsforhold ?? {}),
     handleSubmit: (skjemaData) => {
       if (modalData?.operasjon === undefined) {
         console.error("Ugyldig operasjonstype for arbeidsforholdmodal");
@@ -145,10 +144,13 @@ export function ArbeidsforholdModal({ ref }: IProps) {
       landJobbetDuI
     );
 
-    const oppdatertArbeidsforhold = {
+    const oppdatertArbeidsforhold: Arbeidsforhold = {
       ...skjemaData,
       id: gammeltArbeidsforhold.id,
       dokumentasjonskrav: nyeDokumentkrav.map((krav) => krav.id),
+      kilde: gammeltArbeidsforhold.registerperiodeTilUtfylling
+        ? "aa-registeret"
+        : gammeltArbeidsforhold.kilde,
     };
 
     const oppdatertArbeidsforholdListe = registrerteArbeidsforhold.map((arbeidsforhold) =>
@@ -183,23 +185,6 @@ export function ArbeidsforholdModal({ ref }: IProps) {
           </Heading>
         </Modal.Header>
         <Modal.Body>
-          {modalData?.form &&
-            arbeidsforholdForklarendeTekstKomponenter.map((komponent) => {
-              if (komponent.visHvis && !komponent.visHvis(modalData.form?.value())) {
-                return null;
-              }
-
-              if (modalData?.form) {
-                return (
-                  <Komponent
-                    key={komponent.id}
-                    props={komponent}
-                    formValues={formValues}
-                    formScope={modalData.form.scope(komponent.id as keyof ArbeidsforholdSvar)}
-                  />
-                );
-              }
-            })}
           <Form id={formId} action={formAction}>
             <VStack gap="space-24" className="mt-16">
               {alleModalKomponenter.map((komponent) => {
