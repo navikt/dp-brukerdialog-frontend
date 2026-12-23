@@ -56,14 +56,8 @@ export function ArbeidsforholdViewV4({ seksjon }: { seksjon: ArbeidsforholdSeksj
   const { state } = useNavigation();
   const actionData = useActionData<typeof action>();
   const [antallAvvisteForsøk, setAntallAvvisteForsøk] = useState(0);
-  const {
-    registrerteArbeidsforhold,
-    setRegistrerteArbeidsforhold,
-    modalData,
-    setModalData,
-    setDokumentasjonskrav,
-    dokumentasjonskrav,
-  } = useArbeidsforholdContext();
+  const { registrerteArbeidsforhold, modalData, setModalData, dokumentasjonskrav } =
+    useArbeidsforholdContext();
   const { setKomponentIdTilFokus, økeSubmitTeller } = useSoknad();
   const { t } = useTranslation("arbeidsforhold/v4");
 
@@ -78,14 +72,25 @@ export function ArbeidsforholdViewV4({ seksjon }: { seksjon: ArbeidsforholdSeksj
 
   const { formId, action: formAction } = form.formOptions;
   const formValues = form.value();
+  const harIkkeJobbet = formValues[hvordanHarDuJobbet] === harIkkeJobbetDeSiste36Månedene;
   const harJobbet =
     formValues[hvordanHarDuJobbet] &&
-    formValues[hvordanHarDuJobbet] !== harIkkeJobbetDeSiste36Månedene &&
+    !harIkkeJobbet &&
     (formValues[hvorHarDuJobbet]?.length ?? 0) > 0;
+  const arbeidsforholdTilUtfylling = registrerteArbeidsforhold.filter(
+    (forhold) => forhold.registerperiodeTilUtfylling !== undefined
+  );
+  const utfylteArbeidsforhold = harIkkeJobbet
+    ? []
+    : registrerteArbeidsforhold.filter(
+        (forhold) => forhold.registerperiodeTilUtfylling === undefined
+      );
   const områderUtenArbeidsforhold = finnOmråderUtenArbeidsforhold(
     formValues[hvorHarDuJobbet],
     registrerteArbeidsforhold
   );
+  const kanIkkeGåVidere =
+    arbeidsforholdTilUtfylling.length > 0 || områderUtenArbeidsforhold.length > 0;
 
   useNullstillSkjulteFelter<ArbeidsforholdSvar>(form, arbeidsforholdKomponenter);
 
@@ -101,18 +106,17 @@ export function ArbeidsforholdViewV4({ seksjon }: { seksjon: ArbeidsforholdSeksj
     }
   }, [modalData]);
 
-  useEffect(() => {
-    if (form.value(hvordanHarDuJobbet) === harIkkeJobbetDeSiste36Månedene) {
-      setRegistrerteArbeidsforhold([]);
-      setDokumentasjonskrav([]);
-    }
-  }, [form.value(hvordanHarDuJobbet)]);
-
-  function lagArbeidsforholdResponse(): ArbeidsforholdResponse {
+  function lagArbeidsforholdResponse(ønsketHandling: Seksjonshandling): ArbeidsforholdResponse {
     return {
       [hvordanHarDuJobbet]: form.transient.value(hvordanHarDuJobbet),
-      [hvorHarDuJobbet]: form.transient.value(hvorHarDuJobbet),
-      registrerteArbeidsforhold: registrerteArbeidsforhold,
+      [hvorHarDuJobbet]: harIkkeJobbet ? undefined : form.transient.value(hvorHarDuJobbet),
+      registrerteArbeidsforhold: utfylteArbeidsforhold,
+      arbeidsforholdTilUtfylling:
+        !harIkkeJobbet &&
+        ønsketHandling !== Seksjonshandling.neste &&
+        arbeidsforholdTilUtfylling.length > 0
+          ? arbeidsforholdTilUtfylling
+          : undefined,
     };
   }
 
@@ -121,7 +125,7 @@ export function ArbeidsforholdViewV4({ seksjon }: { seksjon: ArbeidsforholdSeksj
       navn: t("side.overskrift"),
       spørsmål: [
         ...lagSeksjonPayload(arbeidsforholdKomponenter, form.transient.value()),
-        ...registrerteArbeidsforhold.map((etArbeidsforhold) =>
+        ...utfylteArbeidsforhold.map((etArbeidsforhold) =>
           lagSeksjonPayload(
             lagArbeidsforholdModalKomponenter(t)
               .concat(lagArbeidsforholdModalArbeidsgiverenMinHarSagtMegOppKomponenter(t))
@@ -143,11 +147,13 @@ export function ArbeidsforholdViewV4({ seksjon }: { seksjon: ArbeidsforholdSeksj
   }
 
   function hentDokumentasjonskrav() {
-    return dokumentasjonskrav.length > 0 ? JSON.stringify(dokumentasjonskrav) : "null";
+    return !harIkkeJobbet && dokumentasjonskrav.length > 0
+      ? JSON.stringify(dokumentasjonskrav)
+      : "null";
   }
 
   function mellomlagreSvar(ønsketHandling: Seksjonshandling) {
-    const arbeidsforholdResponse = lagArbeidsforholdResponse();
+    const arbeidsforholdResponse = lagArbeidsforholdResponse(ønsketHandling);
 
     form.setValue(handling, ønsketHandling);
     form.setValue(pdfGrunnlag, genererPdfGrunnlag());
@@ -159,17 +165,13 @@ export function ArbeidsforholdViewV4({ seksjon }: { seksjon: ArbeidsforholdSeksj
   async function lagreSvar() {
     const klarTilLagring = await validerSvar(form, økeSubmitTeller, setKomponentIdTilFokus);
 
-    if (klarTilLagring && harJobbet && områderUtenArbeidsforhold.length > 0) {
+    if (klarTilLagring && harJobbet && kanIkkeGåVidere) {
       setAntallAvvisteForsøk((antall) => antall + 1);
       return;
     }
 
     if (klarTilLagring) {
-      form.setValue(handling, Seksjonshandling.neste);
-      form.setValue(pdfGrunnlag, genererPdfGrunnlag());
-      form.setValue("dokumentasjonskrav", hentDokumentasjonskrav());
-      form.setValue(seksjonsvar, JSON.stringify(lagArbeidsforholdResponse()));
-      form.submit();
+      mellomlagreSvar(Seksjonshandling.neste);
     }
   }
 
@@ -230,9 +232,11 @@ export function ArbeidsforholdViewV4({ seksjon }: { seksjon: ArbeidsforholdSeksj
                     {t("arbeidsforhold.leggTilArbeidsforholdKnapp")}
                   </Button>
                 </HStack>
-                {antallAvvisteForsøk > 0 && områderUtenArbeidsforhold.length > 0 && (
+                {antallAvvisteForsøk > 0 && kanIkkeGåVidere && (
                   <InlineMessage status="error" ref={feilmeldingRef} tabIndex={-1}>
-                    {t("varsel.manglerArbeidsforhold")}
+                    {arbeidsforholdTilUtfylling.length > 0
+                      ? t("varsel.arbeidsforholdTilUtfylling")
+                      : t("varsel.manglerArbeidsforhold")}
                   </InlineMessage>
                 )}
               </VStack>

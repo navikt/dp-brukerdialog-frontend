@@ -108,10 +108,22 @@ export const oppgiSisteArbeidsperiodeIDenSisteRotasjonenDinFraDto =
 export const oppgiSisteArbeidsperiodeIDenSisteRotasjonenDinTilDato =
   "oppgiSisteArbeidsperiodeIDenSisteRotasjonenDinTilDato";
 
-export type Arbeidsforhold = ArbeidsforholdModalSvar & {
+type ArbeidsforholdMedId = ArbeidsforholdModalSvar & {
   id: string;
   dokumentasjonskrav?: string[];
+  kilde?: "aa-registeret";
 };
+
+type RegistrertArbeidsforhold = ArbeidsforholdMedId & { registerperiodeTilUtfylling?: never };
+
+type ArbeidsforholdTilUtfylling = ArbeidsforholdMedId & {
+  registerperiodeTilUtfylling: {
+    startdato: string;
+    sluttdato: string | null;
+  };
+};
+
+export type Arbeidsforhold = RegistrertArbeidsforhold | ArbeidsforholdTilUtfylling;
 
 export type ArbeidsforholdModalSvar = {
   [navnetPåBedriften]?: string;
@@ -184,16 +196,20 @@ export type ArbeidsforholdSvar = {
 };
 
 export type ArbeidsforholdResponse = ArbeidsforholdSvar & {
-  registrerteArbeidsforhold?: ArbeidsforholdModalSvar[];
+  registrerteArbeidsforhold?: RegistrertArbeidsforhold[];
+  arbeidsforholdTilUtfylling?: ArbeidsforholdTilUtfylling[];
 };
 
 export function finnOmråderUtenArbeidsforhold(
   valgteOmråder: ArbeidsforholdSvar[typeof hvorHarDuJobbet],
-  arbeidsforhold: Pick<ArbeidsforholdModalSvar, typeof hvilketLandJobbetDuI>[]
+  arbeidsforhold: Pick<
+    Arbeidsforhold,
+    typeof hvilketLandJobbetDuI | "registerperiodeTilUtfylling"
+  >[]
 ) {
   const registrerteOmråder = new Set<(typeof hvorHarDuJobbetSvaralternativer)[number]>();
   for (const forhold of arbeidsforhold) {
-    const land = forhold[hvilketLandJobbetDuI];
+    const land = forhold.registerperiodeTilUtfylling ? "NOR" : forhold[hvilketLandJobbetDuI];
     if (land === "NOR") {
       registrerteOmråder.add("norge");
     } else if (land && EØS_LANDKODER.includes(land)) {

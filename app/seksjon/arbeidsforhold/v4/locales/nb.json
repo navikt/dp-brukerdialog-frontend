@@ -15,9 +15,14 @@
 		}
 	},
 	"varsel": {
+		"arbeidsforholdTilUtfylling": "Noen av arbeidsforholdene dine er bare delvis utfylt. Du må fylle ut det som mangler, eller slette arbeidsforhold som ikke skal være med, før du kan gå videre.",
 		"manglerArbeidsforhold": "Basert på hva du har svart på denne siden, mangler det noen arbeidsforhold. Du må legge til disse før du kan gå videre."
 	},
 	"arbeidsforhold": {
+		"utenArbeidsgivernavn": "Arbeidsforhold uten arbeidsgivernavn",
+		"delvisUtfylt": "Delvis utfylt",
+		"hentetFraAaRegisteret": "Hentet fra Aa-registeret",
+		"fyllUt": "Fyll ut",
 		"overskrift": "Dine arbeidsforhold",
 		"beskrivelse": "Legg til alle arbeidsforholdene dine som mangler.",
 		"påminnelse": {
@@ -26,8 +31,8 @@
 			"utenforEøs": "Husk å legge til arbeidsforhold i utlandet utenfor EØS-land, Sveits eller Storbritannia."
 		},
 		"leggTilArbeidsforholdKnapp": "Legg til arbeidsforhold",
-		"endreSvar": "Endre svar",
-		"fjern": "Fjern"
+		"endreSvar": "Endre",
+		"fjern": "Slett"
 	},
 	"modal": {
 		"leggTil": "Legg til arbeidsforhold",

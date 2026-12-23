@@ -18,6 +18,11 @@ Nye arbeidsforhold-seksjoner bruker v4 i dev (`APP_ENV=dev`) og lokalt med
 `IS_LOCALHOST=true`. I prod (`APP_ENV=prod`) bruker nye seksjoner v3.
 Lagrede seksjoner beholder versjonen de ble opprettet med.
 
+I v4 vises hentede arbeidsforhold etter at søkeren har svart på spørsmålene
+om arbeidstid og arbeidssted. De må fylles ut eller fjernes før søkeren kan
+gå videre. Hvis søkeren ikke har jobbet de siste 36 månedene, blir ingen
+arbeidsforhold med i søknaden.
+
 ## Kjøre localhost med dev-backend
 
 1. På `.env`, sett `USE_MSW` til false

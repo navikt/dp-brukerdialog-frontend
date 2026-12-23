@@ -10,6 +10,7 @@ import { useNullstillSkjulteFelter } from "~/hooks/useNullstillSkjulteFelter";
 import { ModalOperasjon, useArbeidsforholdContext } from "../arbeidsforhold.context";
 import { lagDokumentasjonskrav } from "../arbeidsforhold.dokumentasjonskrav.utils";
 import {
+  type Arbeidsforhold,
   ArbeidsforholdModalSvar,
   harDuJobbetSkiftTurnusEllerRotasjon,
   hvilketLandJobbetDuI,
@@ -60,7 +61,9 @@ export function ArbeidsforholdModal({ ref }: IProps) {
   const form = useForm({
     submitSource: "state",
     schema: arbeidsforholdModalSchema,
-    defaultValues: modalData?.arbeidsforhold ?? {},
+    defaultValues: modalData?.arbeidsforhold?.registerperiodeTilUtfylling
+      ? { ...modalData.arbeidsforhold, [hvilketLandJobbetDuI]: "NOR" }
+      : (modalData?.arbeidsforhold ?? {}),
     handleSubmit: (skjemaData) => {
       if (modalData?.operasjon === undefined) {
         console.error("Ugyldig operasjonstype for arbeidsforholdmodal");
@@ -141,10 +144,13 @@ export function ArbeidsforholdModal({ ref }: IProps) {
       landJobbetDuI
     );
 
-    const oppdatertArbeidsforhold = {
+    const oppdatertArbeidsforhold: Arbeidsforhold = {
       ...skjemaData,
       id: gammeltArbeidsforhold.id,
       dokumentasjonskrav: nyeDokumentkrav.map((krav) => krav.id),
+      kilde: gammeltArbeidsforhold.registerperiodeTilUtfylling
+        ? "aa-registeret"
+        : gammeltArbeidsforhold.kilde,
     };
 
     const oppdatertArbeidsforholdListe = registrerteArbeidsforhold.map((arbeidsforhold) =>

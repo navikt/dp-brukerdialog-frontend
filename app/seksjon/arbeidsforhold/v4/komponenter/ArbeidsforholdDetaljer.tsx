@@ -1,5 +1,10 @@
-import { PencilIcon, TrashIcon } from "@navikt/aksel-icons";
-import { BodyShort, Box, Button, HStack } from "@navikt/ds-react";
+import {
+  ExclamationmarkTriangleIcon,
+  InformationSquareIcon,
+  PencilIcon,
+  TrashIcon,
+} from "@navikt/aksel-icons";
+import { BodyShort, Box, Button, Heading, HStack, Tag, VStack } from "@navikt/ds-react";
 import { useTranslation } from "react-i18next";
 import { formaterNorskDato } from "~/utils/formatering.utils";
 import { finnOptionLabel } from "~/utils/seksjon.utils";
@@ -49,6 +54,9 @@ interface IProps {
 export function ArbeidsforholdDetaljer({ arbeidsforhold }: IProps) {
   const { t } = useTranslation("arbeidsforhold/v4");
   const arbeidsforholdModalKomponenter = lagArbeidsforholdModalKomponenter(t);
+  const registerperiode = arbeidsforhold.registerperiodeTilUtfylling;
+  const hentetFraRegister = !!registerperiode || arbeidsforhold.kilde === "aa-registeret";
+  const endring = arbeidsforhold[hvordanHarDetteArbeidsforholdetEndretSeg];
   const {
     registrerteArbeidsforhold,
     setRegistrerteArbeidsforhold,
@@ -69,200 +77,244 @@ export function ArbeidsforholdDetaljer({ arbeidsforhold }: IProps) {
 
   return (
     <Box padding="space-16" background="sunken" borderRadius="16">
-      <h3 style={{ marginTop: "0" }}>{arbeidsforhold[navnetPåBedriften]}</h3>
-      <BodyShort spacing>
-        <>
-          <span>
-            {finnOptionLabel(
-              arbeidsforholdModalKomponenter,
-              hvordanHarDetteArbeidsforholdetEndretSeg,
-              arbeidsforhold[hvordanHarDetteArbeidsforholdetEndretSeg]!
-            )}
-          </span>
-          <br />
-          {arbeidsforhold[jegErOppsagtVarighetPåArbeidsforholdetFraDato] && (
-            <span>
-              {t("detaljer.varteFra", {
-                dato: formaterNorskDato(
-                  new Date(arbeidsforhold[jegErOppsagtVarighetPåArbeidsforholdetFraDato])
-                ),
-              })}
-            </span>
+      <VStack gap="space-12">
+        <HStack gap="space-8" justify="space-between" align="start" wrap>
+          <Heading level="4" size="small">
+            {arbeidsforhold[navnetPåBedriften] ?? t("arbeidsforhold.utenArbeidsgivernavn")}
+          </Heading>
+          {hentetFraRegister && (
+            <HStack gap="space-8" wrap>
+              {registerperiode && (
+                <Tag
+                  size="small"
+                  variant="moderate"
+                  data-color="warning"
+                  icon={<ExclamationmarkTriangleIcon aria-hidden />}
+                >
+                  {t("arbeidsforhold.delvisUtfylt")}
+                </Tag>
+              )}
+              <Tag
+                size="small"
+                variant="moderate"
+                data-color="info"
+                icon={<InformationSquareIcon aria-hidden />}
+              >
+                {t("arbeidsforhold.hentetFraAaRegisteret")}
+              </Tag>
+            </HStack>
           )}
-          {arbeidsforhold[jegErOppsagtVarighetPåArbeidsforholdetTilDato] && (
-            <span>
-              {t("detaljer.til", {
-                dato: formaterNorskDato(
-                  new Date(arbeidsforhold[jegErOppsagtVarighetPåArbeidsforholdetTilDato])
-                ),
-              })}
-            </span>
-          )}
-
-          {arbeidsforhold[jegHarSagtOppSelvVarighetPåArbeidsforholdetFraDato] && (
-            <span>
-              {t("detaljer.varteFra", {
-                dato: formaterNorskDato(
-                  new Date(arbeidsforhold[jegHarSagtOppSelvVarighetPåArbeidsforholdetFraDato])
-                ),
-              })}
-            </span>
-          )}
-          {arbeidsforhold[jegHarSagtOppSelvVarighetPåArbeidsforholdetTilDato] && (
-            <span>
-              {t("detaljer.til", {
-                dato: formaterNorskDato(
-                  new Date(arbeidsforhold[jegHarSagtOppSelvVarighetPåArbeidsforholdetTilDato])
-                ),
-              })}
-            </span>
-          )}
-
-          {arbeidsforhold[jegHarFåttAvskjedVarighetPåArbeidsforholdetFraDato] && (
-            <span>
-              {t("detaljer.varteFra", {
-                dato: formaterNorskDato(
-                  new Date(arbeidsforhold[jegHarFåttAvskjedVarighetPåArbeidsforholdetFraDato])
-                ),
-              })}
-            </span>
-          )}
-          {arbeidsforhold[jegHarFåttAvskjedVarighetPåArbeidsforholdetTilDato] && (
-            <span>
-              {t("detaljer.til", {
-                dato: formaterNorskDato(
-                  new Date(arbeidsforhold[jegHarFåttAvskjedVarighetPåArbeidsforholdetTilDato])
-                ),
-              })}
-            </span>
-          )}
-
-          {arbeidsforhold[kontraktenErUtgåttVarighetPåArbeidsforholdetFraDato] && (
-            <span>
-              {t("detaljer.varteFra", {
-                dato: formaterNorskDato(
-                  new Date(arbeidsforhold[kontraktenErUtgåttVarighetPåArbeidsforholdetFraDato])
-                ),
-              })}
-            </span>
-          )}
-          {arbeidsforhold[kontraktenErUtgåttVarighetPåArbeidsforholdetTilDato] && (
-            <span>
-              {t("detaljer.til", {
-                dato: formaterNorskDato(
-                  new Date(arbeidsforhold[kontraktenErUtgåttVarighetPåArbeidsforholdetTilDato])
-                ),
-              })}
-            </span>
-          )}
-
-          {arbeidsforhold[arbeidstidenErRedusertHvilkenDatoStartetArbeidsforholdet] && (
-            <span>
-              {t("detaljer.startet", {
-                dato: formaterNorskDato(
-                  new Date(arbeidsforhold[arbeidstidenErRedusertHvilkenDatoStartetArbeidsforholdet])
-                ),
-              })}
-            </span>
-          )}
-          {arbeidsforhold[arbeidstidenErRedusertFraHvilkenDatoErArbeidstidenRedusert] && (
-            <span>
-              {t("detaljer.arbeidstidenBleRedusert", {
-                dato: formaterNorskDato(
-                  new Date(
-                    arbeidsforhold[arbeidstidenErRedusertFraHvilkenDatoErArbeidstidenRedusert]
-                  )
-                ),
-              })}
-            </span>
-          )}
-
-          {arbeidsforhold[konkursVarighetPåArbeidsforholdetFraDato] && (
-            <span>
-              {t("detaljer.varteFra", {
-                dato: formaterNorskDato(
-                  new Date(arbeidsforhold[konkursVarighetPåArbeidsforholdetFraDato])
-                ),
-              })}
-            </span>
-          )}
-          {arbeidsforhold[konkursVarighetPåArbeidsforholdetTilDato] && (
-            <span>
-              {t("detaljer.til", {
-                dato: formaterNorskDato(
-                  new Date(arbeidsforhold[konkursVarighetPåArbeidsforholdetTilDato])
-                ),
-              })}
-            </span>
-          )}
-
-          {arbeidsforhold[permittertVarighetPåArbeidsforholdetFraOgMedDato] && (
-            <span>
-              {t("detaljer.startet", {
-                dato: formaterNorskDato(
-                  new Date(arbeidsforhold[permittertVarighetPåArbeidsforholdetFraOgMedDato])
-                ),
-              })}
-            </span>
-          )}
-          {arbeidsforhold[permittertNårErDuPermittertFraOgMedDato] && (
-            <>
-              <br />
-              <span>
-                {t("detaljer.permittertFra", {
-                  prosent: arbeidsforhold[permittertHvorMangeProsentErDuPermittert],
-                  dato: formaterNorskDato(
-                    new Date(arbeidsforhold[permittertNårErDuPermittertFraOgMedDato])
-                  ),
-                })}{" "}
-                {arbeidsforhold[permittertNårErDuPermittertTilOgMedDato] && (
-                  <span>
-                    {t("detaljer.permittertTil", {
-                      dato: formaterNorskDato(
-                        new Date(arbeidsforhold[permittertNårErDuPermittertTilOgMedDato])
-                      ),
-                    })}
-                  </span>
+        </HStack>
+        <BodyShort>
+          <>
+            {!registerperiode && endring && (
+              <>
+                {finnOptionLabel(
+                  arbeidsforholdModalKomponenter,
+                  hvordanHarDetteArbeidsforholdetEndretSeg,
+                  endring
                 )}
+                <br />
+              </>
+            )}
+            {registerperiode && (
+              <span>
+                {t(registerperiode.sluttdato ? "detaljer.varteFra" : "detaljer.startet", {
+                  dato: formaterNorskDato(new Date(registerperiode.startdato)),
+                })}{" "}
+                {registerperiode.sluttdato &&
+                  t("detaljer.til", {
+                    dato: formaterNorskDato(new Date(registerperiode.sluttdato)),
+                  })}
               </span>
-            </>
-          )}
+            )}
+            {arbeidsforhold[jegErOppsagtVarighetPåArbeidsforholdetFraDato] && (
+              <span>
+                {t("detaljer.varteFra", {
+                  dato: formaterNorskDato(
+                    new Date(arbeidsforhold[jegErOppsagtVarighetPåArbeidsforholdetFraDato])
+                  ),
+                })}
+              </span>
+            )}
+            {arbeidsforhold[jegErOppsagtVarighetPåArbeidsforholdetTilDato] && (
+              <span>
+                {t("detaljer.til", {
+                  dato: formaterNorskDato(
+                    new Date(arbeidsforhold[jegErOppsagtVarighetPåArbeidsforholdetTilDato])
+                  ),
+                })}
+              </span>
+            )}
 
-          {arbeidsforhold[ikkeEndretVarighetPåArbeidsforholdetFraOgMedDato] && (
-            <span>
-              {t("detaljer.startet", {
-                dato: formaterNorskDato(
-                  new Date(arbeidsforhold[ikkeEndretVarighetPåArbeidsforholdetFraOgMedDato])
-                ),
-              })}
-            </span>
-          )}
-        </>
-      </BodyShort>
-      <HStack gap="space-16">
-        <Button
-          type="button"
-          variant="secondary"
-          size="small"
-          icon={<PencilIcon aria-hidden />}
-          onClick={() => {
-            setModalData({
-              operasjon: ModalOperasjon.Rediger,
-              arbeidsforhold,
-            });
-          }}
-        >
-          {t("arbeidsforhold.endreSvar")}
-        </Button>
-        <Button
-          variant="tertiary"
-          size="small"
-          onClick={fjernArbeidsforhold}
-          icon={<TrashIcon aria-hidden />}
-        >
-          {t("arbeidsforhold.fjern")}
-        </Button>
-      </HStack>
+            {arbeidsforhold[jegHarSagtOppSelvVarighetPåArbeidsforholdetFraDato] && (
+              <span>
+                {t("detaljer.varteFra", {
+                  dato: formaterNorskDato(
+                    new Date(arbeidsforhold[jegHarSagtOppSelvVarighetPåArbeidsforholdetFraDato])
+                  ),
+                })}
+              </span>
+            )}
+            {arbeidsforhold[jegHarSagtOppSelvVarighetPåArbeidsforholdetTilDato] && (
+              <span>
+                {t("detaljer.til", {
+                  dato: formaterNorskDato(
+                    new Date(arbeidsforhold[jegHarSagtOppSelvVarighetPåArbeidsforholdetTilDato])
+                  ),
+                })}
+              </span>
+            )}
+
+            {arbeidsforhold[jegHarFåttAvskjedVarighetPåArbeidsforholdetFraDato] && (
+              <span>
+                {t("detaljer.varteFra", {
+                  dato: formaterNorskDato(
+                    new Date(arbeidsforhold[jegHarFåttAvskjedVarighetPåArbeidsforholdetFraDato])
+                  ),
+                })}
+              </span>
+            )}
+            {arbeidsforhold[jegHarFåttAvskjedVarighetPåArbeidsforholdetTilDato] && (
+              <span>
+                {t("detaljer.til", {
+                  dato: formaterNorskDato(
+                    new Date(arbeidsforhold[jegHarFåttAvskjedVarighetPåArbeidsforholdetTilDato])
+                  ),
+                })}
+              </span>
+            )}
+
+            {arbeidsforhold[kontraktenErUtgåttVarighetPåArbeidsforholdetFraDato] && (
+              <span>
+                {t("detaljer.varteFra", {
+                  dato: formaterNorskDato(
+                    new Date(arbeidsforhold[kontraktenErUtgåttVarighetPåArbeidsforholdetFraDato])
+                  ),
+                })}
+              </span>
+            )}
+            {arbeidsforhold[kontraktenErUtgåttVarighetPåArbeidsforholdetTilDato] && (
+              <span>
+                {t("detaljer.til", {
+                  dato: formaterNorskDato(
+                    new Date(arbeidsforhold[kontraktenErUtgåttVarighetPåArbeidsforholdetTilDato])
+                  ),
+                })}
+              </span>
+            )}
+
+            {arbeidsforhold[arbeidstidenErRedusertHvilkenDatoStartetArbeidsforholdet] && (
+              <span>
+                {t("detaljer.startet", {
+                  dato: formaterNorskDato(
+                    new Date(
+                      arbeidsforhold[arbeidstidenErRedusertHvilkenDatoStartetArbeidsforholdet]
+                    )
+                  ),
+                })}
+              </span>
+            )}
+            {arbeidsforhold[arbeidstidenErRedusertFraHvilkenDatoErArbeidstidenRedusert] && (
+              <span>
+                {t("detaljer.arbeidstidenBleRedusert", {
+                  dato: formaterNorskDato(
+                    new Date(
+                      arbeidsforhold[arbeidstidenErRedusertFraHvilkenDatoErArbeidstidenRedusert]
+                    )
+                  ),
+                })}
+              </span>
+            )}
+
+            {arbeidsforhold[konkursVarighetPåArbeidsforholdetFraDato] && (
+              <span>
+                {t("detaljer.varteFra", {
+                  dato: formaterNorskDato(
+                    new Date(arbeidsforhold[konkursVarighetPåArbeidsforholdetFraDato])
+                  ),
+                })}
+              </span>
+            )}
+            {arbeidsforhold[konkursVarighetPåArbeidsforholdetTilDato] && (
+              <span>
+                {t("detaljer.til", {
+                  dato: formaterNorskDato(
+                    new Date(arbeidsforhold[konkursVarighetPåArbeidsforholdetTilDato])
+                  ),
+                })}
+              </span>
+            )}
+
+            {arbeidsforhold[permittertVarighetPåArbeidsforholdetFraOgMedDato] && (
+              <span>
+                {t("detaljer.startet", {
+                  dato: formaterNorskDato(
+                    new Date(arbeidsforhold[permittertVarighetPåArbeidsforholdetFraOgMedDato])
+                  ),
+                })}
+              </span>
+            )}
+            {arbeidsforhold[permittertNårErDuPermittertFraOgMedDato] && (
+              <>
+                <br />
+                <span>
+                  {t("detaljer.permittertFra", {
+                    prosent: arbeidsforhold[permittertHvorMangeProsentErDuPermittert],
+                    dato: formaterNorskDato(
+                      new Date(arbeidsforhold[permittertNårErDuPermittertFraOgMedDato])
+                    ),
+                  })}{" "}
+                  {arbeidsforhold[permittertNårErDuPermittertTilOgMedDato] && (
+                    <span>
+                      {t("detaljer.permittertTil", {
+                        dato: formaterNorskDato(
+                          new Date(arbeidsforhold[permittertNårErDuPermittertTilOgMedDato])
+                        ),
+                      })}
+                    </span>
+                  )}
+                </span>
+              </>
+            )}
+
+            {arbeidsforhold[ikkeEndretVarighetPåArbeidsforholdetFraOgMedDato] && (
+              <span>
+                {t("detaljer.startet", {
+                  dato: formaterNorskDato(
+                    new Date(arbeidsforhold[ikkeEndretVarighetPåArbeidsforholdetFraOgMedDato])
+                  ),
+                })}
+              </span>
+            )}
+          </>
+        </BodyShort>
+        <HStack gap="space-8" wrap>
+          <Button
+            type="button"
+            variant="secondary"
+            size="small"
+            icon={<PencilIcon aria-hidden />}
+            onClick={() => {
+              setModalData({
+                operasjon: ModalOperasjon.Rediger,
+                arbeidsforhold,
+              });
+            }}
+          >
+            {t(registerperiode ? "arbeidsforhold.fyllUt" : "arbeidsforhold.endreSvar")}
+          </Button>
+          <Button
+            type="button"
+            variant="tertiary"
+            size="small"
+            onClick={fjernArbeidsforhold}
+            icon={<TrashIcon aria-hidden />}
+          >
+            {t("arbeidsforhold.fjern")}
+          </Button>
+        </HStack>
+      </VStack>
     </Box>
   );
 }

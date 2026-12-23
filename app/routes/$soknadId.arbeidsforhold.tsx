@@ -17,9 +17,9 @@ import { ArbeidsforholdViewV2 } from "~/seksjon/arbeidsforhold/v2/Arbeidsforhold
 import { ArbeidsforholdProviderV3 } from "~/seksjon/arbeidsforhold/v3/arbeidsforhold.context";
 import { ArbeidsforholdViewV3 } from "~/seksjon/arbeidsforhold/v3/ArbeidsforholdViewV3";
 import { ArbeidsforholdProviderV4 } from "~/seksjon/arbeidsforhold/v4/arbeidsforhold.context";
-import type {
-  Arbeidsforhold as ArbeidsforholdV4,
-  ArbeidsforholdSvar as ArbeidsforholdSvarV4,
+import {
+  type ArbeidsforholdResponse,
+  navnetPåBedriften,
 } from "~/seksjon/arbeidsforhold/v4/arbeidsforhold.komponenter";
 import { ArbeidsforholdViewV4 } from "~/seksjon/arbeidsforhold/v4/ArbeidsforholdViewV4";
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
@@ -34,7 +34,7 @@ export type SeksjonSvar = ArbeidsforholdSvar & {
 export type ArbeidsforholdSeksjonV4 = {
   seksjonId: string;
   versjon: 4;
-  seksjonsvar?: ArbeidsforholdSvarV4 & { registrerteArbeidsforhold?: ArbeidsforholdV4[] };
+  seksjonsvar?: ArbeidsforholdResponse;
 };
 
 export type ArbeidsforholdSeksjon = {
@@ -157,7 +157,20 @@ export default function ArbeidsforholdSeksjon() {
     case 4:
       return (
         <ArbeidsforholdProviderV4
-          registrerteArbeidsforhold={seksjon?.seksjonsvar?.registrerteArbeidsforhold ?? []}
+          registrerteArbeidsforhold={
+            seksjon.seksjonsvar
+              ? [
+                  ...(seksjon.seksjonsvar.registrerteArbeidsforhold ?? []),
+                  ...(seksjon.seksjonsvar.arbeidsforholdTilUtfylling ?? []),
+                ]
+              : (loaderData.arbeidsforholdFraRegister ?? []).map(
+                  ({ id, arbeidsgiverNavn, startdato, sluttdato }) => ({
+                    id,
+                    [navnetPåBedriften]: arbeidsgiverNavn ?? undefined,
+                    registerperiodeTilUtfylling: { startdato, sluttdato },
+                  })
+                )
+          }
           dokumentasjonskrav={loaderData.dokumentasjonskrav ?? []}
         >
           <ArbeidsforholdViewV4 seksjon={seksjon} />

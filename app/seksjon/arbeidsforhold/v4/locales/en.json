@@ -15,9 +15,14 @@
 		}
 	},
 	"varsel": {
+		"arbeidsforholdTilUtfylling": "Some of your employment records are only partially completed. You must fill in the missing information or delete records that should not be included before you can continue.",
 		"manglerArbeidsforhold": "Based on your answers on this page, some employment details are missing. You must add them before you can continue."
 	},
 	"arbeidsforhold": {
+		"utenArbeidsgivernavn": "Employment without an employer name",
+		"delvisUtfylt": "Partially completed",
+		"hentetFraAaRegisteret": "Retrieved from the Aa Register",
+		"fyllUt": "Complete",
 		"overskrift": "Your employment",
 		"beskrivelse": "Add all your missing employment details.",
 		"påminnelse": {

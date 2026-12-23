@@ -1,5 +1,11 @@
 {
 	"arbeidsforhold": {
+		"utenArbeidsgivernavn": "Arbeidsforhold utan arbeidsgivarnamn",
+		"delvisUtfylt": "Delvis utfylt",
+		"hentetFraAaRegisteret": "Henta frå Aa-registeret",
+		"fyllUt": "Fyll ut",
+		"endreSvar": "Endre",
+		"fjern": "Slett",
 		"overskrift": "Arbeidsforholda dine",
 		"beskrivelse": "Legg til alle arbeidsforholda dine som manglar.",
 		"påminnelse": {
@@ -9,6 +15,7 @@
 		}
 	},
 	"varsel": {
+		"arbeidsforholdTilUtfylling": "Nokre av arbeidsforholda dine er berre delvis utfylte. Du må fylle ut det som manglar, eller slette arbeidsforhold som ikkje skal vere med, før du kan gå vidare.",
 		"manglerArbeidsforhold": "Ut frå det du har svart på denne sida, manglar det nokre arbeidsforhold. Du må leggje til desse før du kan gå vidare."
 	},
 	"hvorHarDuJobbet": {
