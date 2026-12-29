@@ -20,10 +20,15 @@ For å starte utviklingsserveren, kjør `pnpm run dev`
 2. Kjør `pnpm run token` for å generere en token
 3. Kjør `pnpm run dev` for å starte appen
 
-Token-scriptet bruker Playwright for token med ID-porten som issuer. Installer Chromium med
-`pnpm exec playwright install chromium` første gang. Scriptet velger «TestID på nivå høyt»,
-fyller inn valgt ident og autentiserer automatisk uten synlig nettleservindu. Tokenet lagres i `.env`.
-Andre token hentes som før uten nettleser.
+Installer Chromium med `pnpm exec playwright install chromium` før du kjører `pnpm run token`
+første gang. Scriptet henter `DP_SOKNAD_ORKESTRATOR_TOKEN` via ID-porten med Chromium i
+bakgrunnen. De andre tokenene hentes fra TokenX uten nettleser. Scriptet lagrer tokenene i `.env`.
+
+For å kjøre som saksbehandler, bruk `pnpm run token:saksbehandler`. Scriptet åpner Chromium med en
+egen lokal nettleserprofil. Logg inn selv hvis du blir bedt om det. Når tokenet er hentet, setter
+scriptet `APP_MODUS=saksbehandler` i `.env`.
+`pnpm run token` tømmer `APP_MODUS` når innbyggertokenene er hentet. Start utviklingsserveren på
+nytt hvis den allerede kjører.
 
 ## IntelliJ Prettier and Eslint configuration
 

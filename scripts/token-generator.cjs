@@ -1,74 +1,73 @@
 const { rawlist } = require("@inquirer/prompts");
 const { chromium } = require("@playwright/test");
-const fs = require("node:fs");
-const path = require("node:path");
-
-const envPath = path.resolve(__dirname, "..", ".env");
-let envText = fs.readFileSync(envPath, "utf-8");
+const { setEnvValues } = require("./token-env.cjs");
 
 const TOKENX_BASE_URL = "https://tokenx-token-generator.intern.dev.nav.no/api/public/obo";
 const TOKENX_IDPORTEN_URL = "https://tokenx-token-generator.intern.dev.nav.no/api/obo";
-
-const ISSUER = {
-  tokenX: "tokenX",
-  tokenXIdPorten: "tokenXIdPorten",
-};
 
 const TOKEN_LIST = [
   {
     env: "DP_SOKNAD_ORKESTRATOR_TOKEN",
     aud: "dev-gcp:teamdagpenger:dp-soknad-orkestrator",
-    issuer: ISSUER.tokenXIdPorten,
+    idPorten: true,
   },
   {
     env: "DP_MELLOMLAGRING_TOKEN",
     aud: "dev-gcp:teamdagpenger:dp-mellomlagring",
-    issuer: ISSUER.tokenX,
+    idPorten: false,
   },
   {
     env: "ARBEIDSSOKERREGISTERET_TOKEN",
     aud: "dev-gcp:paw:paw-arbeidssoekerregisteret-api-oppslag-v2",
-    issuer: ISSUER.tokenX,
+    idPorten: false,
   },
 ];
 
-const IDENT_LIST = [
-  { name: "arbe: 27527939998", value: "27527939998" },
-  { name: "Top Sure: 21857998666", value: "21857998666" },
-  { name: "Hes Påske: 17477146473", value: "17477146473" },
-  { name: "Komplett Sol: 07447534341", value: "07447534341" },
-  { name: "Dynamisk Røyskatt: 07430195322", value: "07430195322" },
+const TESTBRUKER_LIST = [
   {
-    name: "Ängslig Innestemme (folkeregistrert i Sverige, 67+): 11439813689",
+    name: "Rektangulær Servitrise",
+    description: "47 år, arbeidsforhold",
+    value: "27527939998",
+  },
+  { name: "Top Sure", description: "47 år, kvinne, gift, barn", value: "21857998666" },
+  { name: "Hes Påske", description: "47 år, kvinne, ugift, uten barn", value: "17477146473" },
+  { name: "Komplett Sol", description: "51 år, mann, ugift", value: "07447534341" },
+  { name: "Dynamisk Røyskatt", value: "07430195322" },
+  {
+    name: "Ängslig Innestemme",
+    description: "folkeregistrert i Sverige, 67+",
     value: "11439813689",
   },
   {
-    name: "Idiotsikker Distingvert Porto (uten folkeregistrert adresse): 30848997419",
+    name: "Idiotsikker Distingvert Porto",
+    description: "uten folkeregistrert adresse",
     value: "30848997419",
   },
-  { name: "Veik Bly: 19897299162", value: "19897299162" },
+  { name: "Veik Bly", value: "19897299162" },
 ];
 
 init();
 
 async function init() {
   try {
-    const ident = await rawlist({
-      message: "👤 Velg ident:",
-      choices: IDENT_LIST,
+    const testbruker = await rawlist({
+      message: "👤 Velg testbruker:",
+      choices: TESTBRUKER_LIST,
     });
 
-    for (const { env, aud, issuer } of TOKEN_LIST) {
-      const token =
-        issuer === ISSUER.tokenXIdPorten
-          ? await getIdPortenToken(ident, aud)
-          : await getToken(ident, aud);
-
+    const tokens = {};
+    for (const { env, aud, idPorten } of TOKEN_LIST) {
+      const fetchToken = idPorten ? getIdPortenToken : getToken;
+      const token = await fetchToken(testbruker, aud);
       if (!token) {
-        throw new Error(`Token ble ikke funnet for ${env}`);
+        throw new Error(`Token ble ikke funnet for ${env}.`);
       }
+      tokens[env] = token;
+    }
 
-      setEnvValue(env, token);
+    setEnvValues({ ...tokens, APP_MODUS: "" });
+    for (const { env } of TOKEN_LIST) {
+      console.info(`✅ ${env}`);
     }
   } catch (err) {
     console.error("❌ Feil:", err.message);
@@ -78,20 +77,11 @@ async function init() {
 
 async function getToken(ident, aud) {
   const formData = new URLSearchParams({ pid: ident, aud });
-
-  try {
-    const response = await fetch(TOKENX_BASE_URL, {
-      method: "POST",
-      body: formData,
-    });
-    if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status}`);
-    }
-    return response.text();
-  } catch (err) {
-    console.error("❌ Feil ved henting av token fra TokenX:", err.message);
-    return null;
+  const response = await fetch(TOKENX_BASE_URL, { method: "POST", body: formData });
+  if (!response.ok) {
+    throw new Error(`TokenX svarte med HTTP ${response.status}.`);
   }
+  return response.text();
 }
 
 // Token basert på ekte ID-porten-innlogging krever nettleserflyten via TestID.
@@ -101,7 +91,6 @@ async function getIdPortenToken(ident, aud) {
   const url = new URL(TOKENX_IDPORTEN_URL);
   url.searchParams.set("aud", aud);
 
-  // Sett headless til false for å vise nettleseren ved feilsøking.
   const browser = await chromium.launch({ headless: true });
 
   try {
@@ -138,15 +127,3 @@ async function getIdPortenToken(ident, aud) {
   }
 }
 
-function setEnvValue(key, value) {
-  const regex = new RegExp(`^${key}=.*$`, "m");
-  if (envText.match(regex)) {
-    envText = envText.replace(regex, `${key}=${value}`);
-  } else {
-    envText += `\n${key}=${value}`;
-  }
-
-  fs.writeFileSync(envPath, envText, "utf-8");
-
-  console.info(`✅ ${key}`);
-}
