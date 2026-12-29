@@ -13,7 +13,7 @@ import { useTranslation } from "react-i18next";
 import { Form, useActionData, useLoaderData, useNavigate, useNavigation } from "react-router";
 import { z } from "zod";
 import { useTypedRouteLoaderData } from "~/hooks/useTypedRouteLoaderData";
-import { stegISøknaden } from "~/routes/$soknadId";
+import { stegISøknaden } from "~/utils/søknadssteg.utils";
 import { action, loader } from "~/routes/$soknadId.oppsummering";
 import { DokumentasjonOppsummering } from "~/seksjon/dokumentasjon/v1/DokumentasjonOppsummering";
 import { Oppsummering } from "~/seksjon/oppsummering/Oppsummering";

@@ -24,8 +24,15 @@ import { TekniskFeil } from "./components/errorBoundary/TekniskFeil";
 import { UkjentFeil } from "./components/errorBoundary/UkjentFeil";
 import { OversettingNøklerKnapp } from "./components/oversetting-nøkler-knapp/OversettingNøklerKnapp";
 import { useInjectDecoratorScript } from "./hooks/useInjectDecoratorScript";
-import { getDekoratorHTML, getDekoratorLanguage } from "./models/dekorator.server";
-import { hentArbeidssøkerStatus } from "./models/hent-arbeidssøkerStatus.server";
+import {
+  getDekoratorHTML,
+  getDekoratorLanguage,
+  type DecoratorLocale,
+} from "./models/dekorator.server";
+import {
+  hentArbeidssøkerStatus,
+  type ArbeidssøkerStatus,
+} from "./models/hent-arbeidssøkerStatus.server";
 import { SoknadProvider } from "./seksjon/soknad.context";
 import { getEnv } from "./utils/env.utils";
 import { logger } from "./utils/logger.utils";
@@ -49,28 +56,28 @@ const TOMME_DEKORATØR_FRAGMENTER = {
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const saksbehandlermodus = erSaksbehandlermodus();
-  const dekoratorLanguage = await getDekoratorLanguage(request);
-  // Saksbehandlerflaten er intern og rendres uten privatperson-dekoratøren.
-  // Arbeidssøkerstatus hentes for innlogget innbygger og er ikke relevant (og ikke tilgjengelig) for saksbehandler.
-  const decoratorFragments = saksbehandlermodus
-    ? TOMME_DEKORATØR_FRAGMENTER
-    : await getDekoratorHTML(dekoratorLanguage);
-  const arbeidssøkerStatus = saksbehandlermodus ? null : await hentArbeidssøkerStatus(request);
+  let decoratorFragments = TOMME_DEKORATØR_FRAGMENTER;
+  let dekoratorLanguage: DecoratorLocale | undefined;
+  let arbeidssøkerStatus: ArbeidssøkerStatus | null = null;
 
-  // Trigge deploy 1
-  // TODO: Fjerne denne linjen før merge
+  if (!saksbehandlermodus) {
+    dekoratorLanguage = await getDekoratorLanguage(request);
+    decoratorFragments = await getDekoratorHTML(dekoratorLanguage);
+    arbeidssøkerStatus = await hentArbeidssøkerStatus(request);
 
-  if (!decoratorFragments) {
-    logger.error("Kunne ikke hente dekoratør");
-  }
+    if (!decoratorFragments) {
+      logger.error("Kunne ikke hente dekoratør");
+    }
 
-  if (!dekoratorLanguage) {
-    logger.error("Kunne ikke hente dekoratør språk");
+    if (!dekoratorLanguage) {
+      logger.error("Kunne ikke hente dekoratør språk");
+    }
   }
 
   return data({
     decoratorFragments,
     language: dekoratorLanguage,
+    arbeidssøkerStatus,
     env: {
       IS_LOCALHOST: getEnv("IS_LOCALHOST"),
       APP_ENV: getEnv("APP_ENV"),
@@ -82,7 +89,6 @@ export async function loader({ request }: LoaderFunctionArgs) {
       FARO_URL: getEnv("FARO_URL"),
       APP_MODUS: getEnv("APP_MODUS"),
     },
-    arbeidssøkerStatus,
   });
 }
 

@@ -11,65 +11,17 @@ import { Søknad } from "~/models/hent-søknader-for-ident";
 import { hentPapirsøknad, Papirsøknad } from "~/models/saksbehandler-soknad.server";
 import { erSaksbehandlermodus } from "~/utils/modus.utils";
 import { validerSøknadId } from "~/utils/seksjon.utils";
-
-type Steg = {
-  tittel: string;
-  path: string;
-};
-
-type FremgangSteg = Steg & {
-  fullført?: boolean;
-};
+import {
+  erFullført,
+  finnAktivSteg,
+  fyllTommeSteger,
+  hentStegForModus,
+  type FremgangSteg,
+} from "~/utils/søknadssteg.utils";
 
 type StegResponse = {
   seksjoner: string[];
 };
-
-export const stegISøknaden: Steg[] = [
-  { tittel: "stegISøknaden.personalia", path: "personalia" },
-  { tittel: "stegISøknaden.din-situasjon", path: "din-situasjon" },
-  { tittel: "stegISøknaden.arbeidsforhold", path: "arbeidsforhold" },
-  { tittel: "stegISøknaden.annen-pengestotte", path: "annen-pengestotte" },
-  { tittel: "stegISøknaden.egen-naring", path: "egen-naring" },
-  { tittel: "stegISøknaden.verneplikt", path: "verneplikt" },
-  { tittel: "stegISøknaden.utdanning", path: "utdanning" },
-  { tittel: "stegISøknaden.barnetillegg", path: "barnetillegg" },
-  { tittel: "stegISøknaden.reell-arbeidssoker", path: "reell-arbeidssoker" },
-  { tittel: "stegISøknaden.tilleggsopplysninger", path: "tilleggsopplysninger" },
-  { tittel: "stegISøknaden.dokumentasjon", path: "dokumentasjon" },
-  { tittel: "stegISøknaden.oppsummering", path: "oppsummering" },
-  { tittel: "stegISøknaden.kvittering", path: "kvittering" },
-];
-
-function fyllTommeSteger(steg: Steg[]): FremgangSteg[] {
-  return steg.map((step) => {
-    return { ...step, fullført: false };
-  });
-}
-
-// I saksbehandlermodus registreres ikke dokumentasjon, så det steget er skjult.
-function hentStegForModus(saksbehandlermodus: boolean): Steg[] {
-  return saksbehandlermodus
-    ? stegISøknaden.filter((steg) => steg.path !== "dokumentasjon")
-    : stegISøknaden;
-}
-
-function erFullført(status?: string) {
-  return status === "INNSENDT" || status === "JOURNALFØRT";
-}
-
-function finnAktivSteg(seksjoner: FremgangSteg[], urlPath: string) {
-  const url = new URL(urlPath);
-  const pathParts = url.pathname.split("/");
-  const seksjonsIdFraUrl = pathParts[pathParts.length - 1];
-
-  const seksjonIndeks = seksjoner.findIndex((seksjon) => seksjon.path === seksjonsIdFraUrl);
-
-  if (seksjonIndeks === -1) {
-    return seksjoner.findIndex((data) => data.fullført === false);
-  }
-  return seksjonIndeks;
-}
 
 export type SoknadIdRoute = {
   søknadProgress: FremgangSteg[];
@@ -93,16 +45,24 @@ export async function loader({
   const saksbehandlermodus = erSaksbehandlermodus();
   const steg = hentStegForModus(saksbehandlermodus);
 
+  let søknaderPromise: Promise<Response> | null = null;
+  let papirsøknadPromise: Promise<Response> | null = null;
+  let søknadFullført: boolean | undefined;
+  let papirsøknad: PapirsøknadBannerInfo | null = null;
+
+  if (saksbehandlermodus) {
+    papirsøknadPromise = hentPapirsøknad(request, params.soknadId);
+  } else {
+    søknaderPromise = hentSøknader(request);
+  }
+
   const [progressResponse, sistOppdatertResponse, søknaderResponse, papirsøknadResponse] =
     await Promise.all([
       hentSøknadFremgangInfo(request, params.soknadId),
       hentSøknadSistOppdatert(request, params.soknadId),
-      saksbehandlermodus ? null : hentSøknader(request),
-      saksbehandlermodus ? hentPapirsøknad(request, params.soknadId) : null,
+      søknaderPromise,
+      papirsøknadPromise,
     ]);
-
-  let søknadFullført: boolean | undefined;
-  let papirsøknad: PapirsøknadBannerInfo | null = null;
 
   if (søknaderResponse?.ok) {
     const søknader: Søknad[] = await søknaderResponse.json();
@@ -110,15 +70,14 @@ export async function loader({
     søknadFullført = erFullført(søknad?.status);
   }
 
-  if (papirsøknadResponse) {
-    if (!papirsøknadResponse.ok) {
-      // 403: tilgangskontrollen avviste tilgang til personen søknaden gjelder.
-      const status = [403, 404].includes(papirsøknadResponse.status)
-        ? papirsøknadResponse.status
-        : 500;
-      throw new Response("Klarte ikke å hente papirsøknaden", { status });
-    }
+  if (papirsøknadResponse && !papirsøknadResponse.ok) {
+    const { status } = papirsøknadResponse;
+    throw new Response("Klarte ikke å hente papirsøknaden", {
+      status: status === 403 || status === 404 ? status : 500,
+    });
+  }
 
+  if (papirsøknadResponse?.ok) {
     const { ident, mottattDato, fagsakId, tilstand }: Papirsøknad =
       await papirsøknadResponse.json();
     papirsøknad = { ident, mottattDato, fagsakId };
