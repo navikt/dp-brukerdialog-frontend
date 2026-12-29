@@ -1,0 +1,83 @@
+apiVersion: "nais.io/v1alpha1"
+kind: "Application"
+metadata:
+  name: dp-brukerdialog-saksbehandler
+  namespace: teamdagpenger
+  labels:
+    team: teamdagpenger
+    app: dp-brukerdialog-saksbehandler
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "64M"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+spec:
+  # Samme image som dp-brukerdialog-frontend, kjørt i saksbehandlermodus (APP_MODUS=saksbehandler).
+  image: "{{image}}"
+  port: 3000
+  liveness:
+    path: "{{base_path}}/api/internal/isalive"
+    initialDelay: 15
+    timeout: 1
+    periodSeconds: 5
+    failureThreshold: 5
+  readiness:
+    path: "{{base_path}}/api/internal/isready"
+    initialDelay: 15
+    timeout: 1
+  prometheus:
+    path: "{{base_path}}/api/internal/isready"
+    enabled: true
+  replicas:
+    min: {{replicas.min}}
+    max: {{replicas.max}}
+    cpuThresholdPercentage: 80
+  resources:
+    limits:
+      memory: {{resources.limits.memory}}
+    requests:
+      cpu: {{resources.requests.cpu}}
+      memory: {{resources.requests.memory}}
+  env:
+    - name: APP_MODUS
+      value: "saksbehandler"
+    - name: SELF_URL
+      value: "{{ingress}}"
+    - name: BASE_PATH
+      value: "{{base_path}}"
+    - name: APP_ENV
+      value: "{{app_env}}"
+    - name: UNLEASH_SERVER_API_URL
+      value: "{{unleash.server_api_url}}"
+    - name: DP_SOKNAD_ORKESTRATOR_URL
+      value: "{{dp_soknad_orkestrator_url}}"
+    - name: DP_MINE_DAGPENGER_URL
+      value: "{{dp_mine_dagpenger_url}}"
+  ingresses:
+    {{#each ingresses as |url|}}
+    - {{url}}
+    {{/each}}
+  accessPolicy:
+    outbound:
+      external:
+        - host: teamdagpenger-unleash-api.nav.cloud.nais.io
+      rules:
+        - application: dp-soknad-orkestrator
+  azure:
+    application:
+      enabled: true
+      allowAllUsers: false
+      claims:
+        groups:
+          {{#each saksbehandler_grupper as |gruppe|}}
+          - id: "{{gruppe}}"
+          {{/each}}
+    sidecar:
+      enabled: true
+      autoLogin: true
+  observability:
+    autoInstrumentation:
+      enabled: true
+      runtime: nodejs
+    logging:
+      destinations:
+        - id: loki
+        - id: elastic

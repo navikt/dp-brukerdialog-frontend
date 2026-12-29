@@ -31,6 +31,7 @@ import {
 } from "~/seksjon/personalia/v1/personalia.komponenter";
 import { PersonaliaViewV1 } from "~/seksjon/personalia/v1/PersonaliaViewV1";
 import { filtrerSeksjonsvar, normaliserFormData } from "~/utils/action.utils.server";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 import { Seksjonshandling, seksjonshandlingSchema } from "~/utils/Seksjonshandling";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 
@@ -75,7 +76,7 @@ export type PersonaliaSeksjon = {
 export async function loader({ params, request }: LoaderFunctionArgs): Promise<PersonaliaSeksjon> {
   invariant(params.soknadId, "Søknad ID er påkrevd");
 
-  const personaliaResponse = await hentPersonalia(request);
+  const personaliaResponse = await hentPersonalia(request, params.soknadId);
   const seksjonResponse = await hentSeksjon(request, params.soknadId, seksjonId);
 
   if (!personaliaResponse.ok) {
@@ -114,6 +115,10 @@ export async function action({ request, params }: ActionFunctionArgs) {
 
   const formData = await request.formData();
   const seksjonsvar = filtrerSeksjonsvar(formData);
+  if (erSaksbehandlermodus()) {
+    // Kontonummer registreres ikke i papirsøknader, uansett hva som kommer fra klienten.
+    seksjonsvar[kontonummerFraKontoregister] = "";
+  }
   const pdfGrunnlag = formData.get("pdfGrunnlag");
   const versjon = formData.get("versjon");
   const handling = seksjonshandlingSchema.parse(formData.get("handling"));
@@ -153,7 +158,10 @@ export async function action({ request, params }: ActionFunctionArgs) {
     poststed: formData.get(poststedFraPdl)?.toString(),
     landkode: formData.get(landkodeFraPdl)?.toString(),
     land: formData.get(landFraPdl)?.toString(),
-    kontonummer: formData.get(kontonummerFraKontoregister)?.toString(),
+    // Kontonummer registreres ikke i papirsøknader.
+    kontonummer: erSaksbehandlermodus()
+      ? ""
+      : formData.get(kontonummerFraKontoregister)?.toString(),
   };
 
   const lagreSøknadPersonaliaResponse = await lagreSøknadPersonalia(

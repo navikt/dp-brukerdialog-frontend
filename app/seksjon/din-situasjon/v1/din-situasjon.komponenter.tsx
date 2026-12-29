@@ -18,7 +18,12 @@ export type DinSituasjonSvar = {
   [hvilkenDatoSøkerDuGjenopptakFra]?: string;
 };
 
-export function lagDinSituasjonKomponenter(t: TFunction): KomponentType[] {
+// referansedato styrer hvilke datoer som kan velges (6 måneder tilbake og 3 måneder frem).
+// Innbygger: dagens dato. Saksbehandler: datoen papirsøknaden ble mottatt.
+export function lagDinSituasjonKomponenter(
+  t: TFunction,
+  referansedato: Date = new Date()
+): KomponentType[] {
   return [
     {
       id: harDuMottattDagpengerFraNavILøpetAvDeSiste52Ukene,
@@ -44,8 +49,8 @@ export function lagDinSituasjonKomponenter(t: TFunction): KomponentType[] {
       type: "dato",
       label: t("gjenopptakFraDato.label"),
       description: t("gjenopptakFraDato.description"),
-      fraOgMed: startOfDay(subMonths(new Date(), 6)),
-      tilOgMed: endOfDay(addMonths(new Date(), 3)),
+      fraOgMed: startOfDay(subMonths(referansedato, 6)),
+      tilOgMed: endOfDay(addMonths(referansedato, 3)),
       visHvis: (svar: DinSituasjonSvar) =>
         svar[harDuMottattDagpengerFraNavILøpetAvDeSiste52Ukene] === "ja",
     },
@@ -62,8 +67,8 @@ export function lagDinSituasjonKomponenter(t: TFunction): KomponentType[] {
       type: "dato",
       label: t("dagpengerFraDato.label"),
       description: t("dagpengerFraDato.description"),
-      fraOgMed: startOfDay(subMonths(new Date(), 6)),
-      tilOgMed: endOfDay(addMonths(new Date(), 3)),
+      fraOgMed: startOfDay(subMonths(referansedato, 6)),
+      tilOgMed: endOfDay(addMonths(referansedato, 3)),
       visHvis: (svar: DinSituasjonSvar) =>
         svar[harDuMottattDagpengerFraNavILøpetAvDeSiste52Ukene] === "nei" ||
         svar[harDuMottattDagpengerFraNavILøpetAvDeSiste52Ukene] === "vetikke",

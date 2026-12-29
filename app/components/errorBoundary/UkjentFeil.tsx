@@ -1,7 +1,6 @@
 import { ArrowLeftIcon } from "@navikt/aksel-icons";
 import { BodyLong, Button, Heading, HStack, Theme, VStack } from "@navikt/ds-react";
-import { getEnv } from "~/utils/env.utils";
-import { EksterneLenke } from "../EksterneLenke";
+import { TilStartsidenKnapp } from "./TilStartsidenKnapp";
 
 export function UkjentFeil() {
   return (
@@ -26,7 +25,7 @@ export function UkjentFeil() {
             >
               Gå tilbake
             </Button>
-            <EksterneLenke asButton href={getEnv("DP_MINE_DAGPENGER_URL")} tekst="Mine dagpenger" />
+            <TilStartsidenKnapp />
           </HStack>
         </div>
       </main>

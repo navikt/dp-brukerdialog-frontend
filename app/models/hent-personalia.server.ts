@@ -1,8 +1,9 @@
 import { hentSoknadOrkestratorOboToken } from "~/utils/auth.utils.server";
-import { getEnv } from "~/utils/env.utils";
+import { lagPersonoppslagUrl } from "~/utils/orkestrator-url.utils.server";
 
-export async function hentPersonalia(request: Request) {
-  const url = `${getEnv("DP_SOKNAD_ORKESTRATOR_URL")}/personalia`;
+// søknadId er påkrevd i saksbehandlermodus (personen søknaden gjelder), ignoreres i innbyggermodus.
+export async function hentPersonalia(request: Request, søknadId?: string) {
+  const url = lagPersonoppslagUrl("personalia", søknadId);
   const onBehalfOfToken = await hentSoknadOrkestratorOboToken(request);
 
   return await fetch(url, {

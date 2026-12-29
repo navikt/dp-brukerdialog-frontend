@@ -2,6 +2,7 @@ import { redirect } from "react-router";
 import { hentSøknader, parseSøknaderResponse } from "~/models/hent-søknader";
 import { PåBegynteSøknad, Søknad } from "~/models/hent-søknader-for-ident";
 import { SøknadOversikt } from "~/seksjon/oversikt/SøknadOversikt";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 import { Route } from "./+types/_index";
 
 export type SøknadOversiktType = {
@@ -16,6 +17,10 @@ export type SøknadOversiktType = {
 export async function loader({
   request,
 }: Route.LoaderArgs): Promise<Response | SøknadOversiktType> {
+  if (erSaksbehandlermodus()) {
+    return redirect("/saksbehandler");
+  }
+
   const søknaderResponse = await hentSøknader(request);
   const { søknader, påbegyntSøknad } = await parseSøknaderResponse(søknaderResponse);
 

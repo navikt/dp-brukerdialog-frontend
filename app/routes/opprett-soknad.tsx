@@ -7,6 +7,7 @@ import { pdfGrunnlag } from "../seksjon/opprett-søknad/opprett-søknad.komponen
 import { Personalia } from "./$soknadId.personalia";
 import { Route } from "./+types/opprett-soknad";
 import { hentSøknader, parseSøknaderResponse } from "~/models/hent-søknader";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 
 const SEKSJON_ID = "startside";
 const NESTE_SEKSJON_ID = "personalia";
@@ -18,6 +19,10 @@ export type OpprettSøknadSide = {
 export async function loader({
   request,
 }: LoaderFunctionArgs): Promise<OpprettSøknadSide | Response> {
+  if (erSaksbehandlermodus()) {
+    return redirect("/saksbehandler");
+  }
+
   const [personaliaResponse, søknaderResponse] = await Promise.all([
     hentPersonalia(request),
     hentSøknader(request),
@@ -35,6 +40,10 @@ export async function loader({
 }
 
 export async function action({ request }: Route.ActionArgs) {
+  if (erSaksbehandlermodus()) {
+    return redirect("/saksbehandler");
+  }
+
   const opprettSøknadResponse = await opprettSoknad(request);
 
   if (!opprettSøknadResponse.ok) {

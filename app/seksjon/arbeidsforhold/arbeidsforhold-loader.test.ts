@@ -102,6 +102,19 @@ describe("arbeidsforhold loader", () => {
     );
   });
 
+  it("returnerer tom liste uten å kalle orkestrator i saksbehandlermodus", async () => {
+    vi.mocked(getEnv).mockImplementation((key) =>
+      key === "APP_MODUS" ? "saksbehandler" : "http://orkestrator"
+    );
+    vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
+
+    const resultat = await loader(loaderArgs);
+
+    expect(resultat.arbeidsforholdFraRegister).toEqual([]);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(hentSoknadOrkestratorOboToken).not.toHaveBeenCalled();
+  });
+
   it("returnerer null når kallet mot orkestrator kaster", async () => {
     vi.mocked(hentSeksjon).mockResolvedValue(new Response(null, { status: 404 }));
     vi.mocked(fetch).mockRejectedValue(new TypeError("fetch failed"));

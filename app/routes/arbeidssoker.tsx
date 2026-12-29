@@ -1,7 +1,16 @@
 import { useEffect } from "react";
-import { useNavigate } from "react-router";
+import { redirect, useNavigate } from "react-router";
 import { useTypedRouteLoaderData } from "~/hooks/useTypedRouteLoaderData";
 import { ArbeidssøkerView } from "~/seksjon/arbeidssøker/ArbeidssøkerView";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
+
+export function loader() {
+  if (erSaksbehandlermodus()) {
+    return redirect("/saksbehandler");
+  }
+
+  return null;
+}
 
 export default function ArbeidssokerSide() {
   const navigate = useNavigate();

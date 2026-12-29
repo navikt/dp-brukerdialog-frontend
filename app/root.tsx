@@ -19,15 +19,24 @@ import {
 } from "react-router";
 import { Route } from "./+types/root";
 import { IkkeFunnetFeil } from "./components/errorBoundary/IkkeFunnetFeil";
+import { IkkeTilgangFeil } from "./components/errorBoundary/IkkeTilgangFeil";
 import { TekniskFeil } from "./components/errorBoundary/TekniskFeil";
 import { UkjentFeil } from "./components/errorBoundary/UkjentFeil";
 import { OversettingNøklerKnapp } from "./components/oversetting-nøkler-knapp/OversettingNøklerKnapp";
 import { useInjectDecoratorScript } from "./hooks/useInjectDecoratorScript";
-import { getDekoratorHTML, getDekoratorLanguage } from "./models/dekorator.server";
-import { hentArbeidssøkerStatus } from "./models/hent-arbeidssøkerStatus.server";
+import {
+  getDekoratorHTML,
+  getDekoratorLanguage,
+  type DecoratorLocale,
+} from "./models/dekorator.server";
+import {
+  hentArbeidssøkerStatus,
+  type ArbeidssøkerStatus,
+} from "./models/hent-arbeidssøkerStatus.server";
 import { SoknadProvider } from "./seksjon/soknad.context";
 import { getEnv } from "./utils/env.utils";
 import { logger } from "./utils/logger.utils";
+import { erSaksbehandlermodus } from "./utils/modus.utils";
 
 import akselStyles from "@navikt/ds-css/dist/index.css?url";
 import i18n from "./i18n";
@@ -38,22 +47,37 @@ export const links: LinksFunction = () => [
   { rel: "stylesheet", href: indexStyles },
 ];
 
+const TOMME_DEKORATØR_FRAGMENTER = {
+  DECORATOR_HEAD_ASSETS: "",
+  DECORATOR_SCRIPTS: "",
+  DECORATOR_HEADER: "",
+  DECORATOR_FOOTER: "",
+};
+
 export async function loader({ request }: LoaderFunctionArgs) {
-  const dekoratorLanguage = await getDekoratorLanguage(request);
-  const decoratorFragments = await getDekoratorHTML(dekoratorLanguage);
-  const arbeidssøkerStatus = await hentArbeidssøkerStatus(request);
+  const saksbehandlermodus = erSaksbehandlermodus();
+  let decoratorFragments = TOMME_DEKORATØR_FRAGMENTER;
+  let dekoratorLanguage: DecoratorLocale | undefined;
+  let arbeidssøkerStatus: ArbeidssøkerStatus | null = null;
 
-  if (!decoratorFragments) {
-    logger.error("Kunne ikke hente dekoratør");
-  }
+  if (!saksbehandlermodus) {
+    dekoratorLanguage = await getDekoratorLanguage(request);
+    decoratorFragments = await getDekoratorHTML(dekoratorLanguage);
+    arbeidssøkerStatus = await hentArbeidssøkerStatus(request);
 
-  if (!dekoratorLanguage) {
-    logger.error("Kunne ikke hente dekoratør språk");
+    if (!decoratorFragments) {
+      logger.error("Kunne ikke hente dekoratør");
+    }
+
+    if (!dekoratorLanguage) {
+      logger.error("Kunne ikke hente dekoratør språk");
+    }
   }
 
   return data({
     decoratorFragments,
     language: dekoratorLanguage,
+    arbeidssøkerStatus,
     env: {
       IS_LOCALHOST: getEnv("IS_LOCALHOST"),
       APP_ENV: getEnv("APP_ENV"),
@@ -63,8 +87,8 @@ export async function loader({ request }: LoaderFunctionArgs) {
       GENERELL_INNSENDING_URL: getEnv("GENERELL_INNSENDING_URL"),
       ARBEIDSSOKERREGISTRERING_URL: getEnv("ARBEIDSSOKERREGISTRERING_URL"),
       FARO_URL: getEnv("FARO_URL"),
+      APP_MODUS: getEnv("APP_MODUS"),
     },
-    arbeidssøkerStatus,
   });
 }
 
@@ -131,6 +155,9 @@ export default function App() {
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
   if (isRouteErrorResponse(error) && error.status === 404) return <IkkeFunnetFeil />;
+  if (isRouteErrorResponse(error) && error.status === 403 && erSaksbehandlermodus()) {
+    return <IkkeTilgangFeil />;
+  }
   if (isRouteErrorResponse(error) || error instanceof Error) return <TekniskFeil error={error} />;
   return <UkjentFeil />;
 }

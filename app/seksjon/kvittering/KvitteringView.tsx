@@ -19,7 +19,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { Link, useLoaderData, useParams } from "react-router";
 import { EksterneLenke } from "~/components/EksterneLenke";
-import { stegISøknaden } from "~/routes/$soknadId";
+import { stegISøknaden } from "~/utils/søknadssteg.utils";
 import { loader } from "~/routes/$soknadId.kvittering";
 import { DokumentasjonskravSomErSendtAvDeg } from "~/seksjon/kvittering/DokumentasjonSomErSendtAvDeg";
 import { DokumentasjonSomIkkeSkalSendes } from "~/seksjon/kvittering/DokumentasjonSomIkkeSkalSendes";

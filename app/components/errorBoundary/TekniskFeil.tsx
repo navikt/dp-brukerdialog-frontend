@@ -1,7 +1,7 @@
 import { BodyShort, Button, Heading, HStack, Label, Theme, VStack } from "@navikt/ds-react";
 import { isRouteErrorResponse } from "react-router";
 import { getEnv } from "~/utils/env.utils";
-import { EksterneLenke } from "../EksterneLenke";
+import { TilStartsidenKnapp } from "./TilStartsidenKnapp";
 
 export function TekniskFeil({ error }: { error?: unknown }) {
   return (
@@ -21,11 +21,7 @@ export function TekniskFeil({ error }: { error?: unknown }) {
               <Button variant="secondary" iconPosition="left" onClick={() => window.history.back()}>
                 Tilbake til forrige side
               </Button>
-              <EksterneLenke
-                asButton
-                href={getEnv("DP_MINE_DAGPENGER_URL")}
-                tekst="Mine dagpenger"
-              />
+              <TilStartsidenKnapp />
             </HStack>
           </VStack>
 

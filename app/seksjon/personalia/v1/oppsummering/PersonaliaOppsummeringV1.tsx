@@ -12,12 +12,14 @@ import {
   fornavnFraPdl,
   fødselsnummerFraPdl,
   kontonummerFraKontoregister,
+  kontonummerRegistreresIkkeTekst,
   landFraPdl,
   mellomnavnFraPdl,
   lagPersonaliaBostedslandKomponenter,
   postnummerFraPdl,
   poststedFraPdl,
 } from "../personalia.komponenter";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 import { erInformasjonsFelt } from "~/utils/oppsummering.utils";
 
 export function PersonaliaOppsummeringV1({
@@ -75,8 +77,10 @@ export function PersonaliaOppsummeringV1({
         <FormSummary.Answer>
           <FormSummary.Label>{t("oppsummering.kontonummer")}</FormSummary.Label>
           <FormSummary.Value>
-            {finnRegisterverdi(kontonummerFraKontoregister, seksjonSvar) ||
-              t("oppsummering.manglerKontonummer")}
+            {erSaksbehandlermodus()
+              ? kontonummerRegistreresIkkeTekst
+              : finnRegisterverdi(kontonummerFraKontoregister, seksjonSvar) ||
+                t("oppsummering.manglerKontonummer")}
           </FormSummary.Value>
         </FormSummary.Answer>
         {!seksjonSvar.length && <div>{t("oppsummering.ingenSvar")}</div>}

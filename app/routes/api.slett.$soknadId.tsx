@@ -1,6 +1,6 @@
 import { ActionFunctionArgs } from "react-router";
 import invariant from "tiny-invariant";
-import { getEnv } from "~/utils/env.utils";
+import { lagOrkestratorUrl } from "~/utils/orkestrator-url.utils.server";
 import { hentSoknadOrkestratorOboToken } from "~/utils/auth.utils.server";
 
 export async function action({ params, request }: ActionFunctionArgs) {
@@ -8,7 +8,7 @@ export async function action({ params, request }: ActionFunctionArgs) {
 
   try {
     const soknadId = params.soknadId;
-    const url = `${getEnv("DP_SOKNAD_ORKESTRATOR_URL")}/soknad/${soknadId}`;
+    const url = lagOrkestratorUrl(`/soknad/${soknadId}`);
     const onBehalfOfToken = await hentSoknadOrkestratorOboToken(request);
 
     return await fetch(url, {

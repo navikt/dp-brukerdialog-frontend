@@ -1,8 +1,8 @@
 import { hentSoknadOrkestratorOboToken } from "~/utils/auth.utils.server";
-import { getEnv } from "~/utils/env.utils";
+import { lagOrkestratorUrl } from "~/utils/orkestrator-url.utils.server";
 
 export async function hentSeksjon(request: Request, soknadId: string, seksjonId: string) {
-  const url = `${getEnv("DP_SOKNAD_ORKESTRATOR_URL")}/seksjon/${soknadId}/${seksjonId}`;
+  const url = lagOrkestratorUrl(`/seksjon/${soknadId}/${seksjonId}`);
   const onBehalfOfToken = await hentSoknadOrkestratorOboToken(request);
 
   return await fetch(url, {

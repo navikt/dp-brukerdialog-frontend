@@ -44,7 +44,7 @@ export async function loader({
     return await seksjonResponse.json();
   }
 
-  const barnFraPdlResponse = await hentBarnFraPdl(request);
+  const barnFraPdlResponse = await hentBarnFraPdl(request, params.soknadId);
 
   if (!barnFraPdlResponse.ok) {
     return {

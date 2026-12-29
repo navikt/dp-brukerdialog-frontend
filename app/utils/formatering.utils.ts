@@ -32,6 +32,11 @@ export function formaterNorskDatoMedTall(dato: Date) {
   return format(dato, "dd.MM.yyyy", { locale: nb });
 }
 
+// 12345678901 -> 123456 78901
+export function formaterFødselsnummer(fødselsnummer: string) {
+  return fødselsnummer.replace(/^(\d{6})(\d{5})$/, "$1 $2");
+}
+
 export const formaterDatoSvar = (spørsmål: SpørsmålBase, svar: string) => {
   if (
     (spørsmål.type == "dato" || spørsmål.type == "periodeFra" || spørsmål.type == "periodeTil") &&

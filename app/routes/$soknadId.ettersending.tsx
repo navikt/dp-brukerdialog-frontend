@@ -5,6 +5,7 @@ import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types"
 import { dokumentkravSvarSenderSenere } from "~/seksjon/dokumentasjon/v1/dokumentasjonskrav.komponenter";
 import { EttersendingProvider } from "~/seksjon/ettersending/ettersending.context";
 import { EttersendingView } from "~/seksjon/ettersending/EttersendingView";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 
 export type Ettersending = {
   søknadId: string;
@@ -14,6 +15,14 @@ export type Ettersending = {
 
 export async function loader({ request, params }: LoaderFunctionArgs<Ettersending>) {
   invariant(params.soknadId, "Søknad ID er påkrevd");
+
+  // Ettersending gjøres av innbygger, ikke via saksbehandlerflaten.
+  if (erSaksbehandlermodus()) {
+    throw new Response("Siden du leter etter finnes ikke.", {
+      status: 404,
+      statusText: "Beklager, vi fant ikke siden",
+    });
+  }
 
   const response = await hentDokumentasjonskravene(request, params.soknadId);
 

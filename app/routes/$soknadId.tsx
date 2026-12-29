@@ -2,66 +2,33 @@ import { FormProgress, Heading } from "@navikt/ds-react";
 import { useTranslation } from "react-i18next";
 import { LoaderFunctionArgs, Outlet, redirect, useLoaderData, useLocation } from "react-router";
 import invariant from "tiny-invariant";
+import { PapirsøknadBanner, PapirsøknadBannerInfo } from "~/components/PapirsøknadBanner";
 import { SøknadIkon } from "~/components/SøknadIkon";
 import { hentSøknadFremgangInfo } from "~/models/hent-søknad-fremgrang-info.server";
 import { hentSøknadSistOppdatert } from "~/models/hent-søknad-sist-oppdatert";
 import { hentSøknader } from "~/models/hent-søknader";
 import { Søknad } from "~/models/hent-søknader-for-ident";
+import { hentPapirsøknad, Papirsøknad } from "~/models/saksbehandler-soknad.server";
+import { erSaksbehandlermodus } from "~/utils/modus.utils";
 import { validerSøknadId } from "~/utils/seksjon.utils";
-
-type Steg = {
-  tittel: string;
-  path: string;
-};
-
-type FremgangSteg = Steg & {
-  fullført?: boolean;
-};
+import {
+  erFullført,
+  finnAktivSteg,
+  fyllTommeSteger,
+  hentStegForModus,
+  type FremgangSteg,
+} from "~/utils/søknadssteg.utils";
 
 type StegResponse = {
   seksjoner: string[];
 };
-
-export const stegISøknaden: Steg[] = [
-  { tittel: "stegISøknaden.personalia", path: "personalia" },
-  { tittel: "stegISøknaden.din-situasjon", path: "din-situasjon" },
-  { tittel: "stegISøknaden.arbeidsforhold", path: "arbeidsforhold" },
-  { tittel: "stegISøknaden.annen-pengestotte", path: "annen-pengestotte" },
-  { tittel: "stegISøknaden.egen-naring", path: "egen-naring" },
-  { tittel: "stegISøknaden.verneplikt", path: "verneplikt" },
-  { tittel: "stegISøknaden.utdanning", path: "utdanning" },
-  { tittel: "stegISøknaden.barnetillegg", path: "barnetillegg" },
-  { tittel: "stegISøknaden.reell-arbeidssoker", path: "reell-arbeidssoker" },
-  { tittel: "stegISøknaden.tilleggsopplysninger", path: "tilleggsopplysninger" },
-  { tittel: "stegISøknaden.dokumentasjon", path: "dokumentasjon" },
-  { tittel: "stegISøknaden.oppsummering", path: "oppsummering" },
-  { tittel: "stegISøknaden.kvittering", path: "kvittering" },
-];
-
-function fyllTommeSteger(): FremgangSteg[] {
-  return stegISøknaden.map((step) => {
-    return { ...step, fullført: false };
-  });
-}
-
-function finnAktivSteg(seksjoner: FremgangSteg[], urlPath: string) {
-  const url = new URL(urlPath);
-  const pathParts = url.pathname.split("/");
-  const seksjonsIdFraUrl = pathParts[pathParts.length - 1];
-
-  const seksjonIndeks = seksjoner.findIndex((seksjon) => seksjon.path === seksjonsIdFraUrl);
-
-  if (seksjonIndeks === -1) {
-    return seksjoner.findIndex((data) => data.fullført === false);
-  }
-  return seksjonIndeks;
-}
 
 export type SoknadIdRoute = {
   søknadProgress: FremgangSteg[];
   aktivSteg: number;
   sistOppdatert?: Date;
   søknadId: string;
+  papirsøknad: PapirsøknadBannerInfo | null;
 };
 
 const SIDER_TILGJENGELIG_ETTER_INNSENDING = ["kvittering", "ettersending"];
@@ -75,17 +42,49 @@ export async function loader({
   validerSøknadId(params.soknadId);
 
   const seksjonId = url.pathname.split("/").at(-1)!;
+  const saksbehandlermodus = erSaksbehandlermodus();
+  const steg = hentStegForModus(saksbehandlermodus);
 
-  const [progressResponse, sistOppdatertResponse, søknaderResponse] = await Promise.all([
-    hentSøknadFremgangInfo(request, params.soknadId),
-    hentSøknadSistOppdatert(request, params.soknadId),
-    hentSøknader(request),
-  ]);
+  let søknaderPromise: Promise<Response> | null = null;
+  let papirsøknadPromise: Promise<Response> | null = null;
+  let søknadFullført: boolean | undefined;
+  let papirsøknad: PapirsøknadBannerInfo | null = null;
 
-  if (søknaderResponse.ok) {
+  if (saksbehandlermodus) {
+    papirsøknadPromise = hentPapirsøknad(request, params.soknadId);
+  } else {
+    søknaderPromise = hentSøknader(request);
+  }
+
+  const [progressResponse, sistOppdatertResponse, søknaderResponse, papirsøknadResponse] =
+    await Promise.all([
+      hentSøknadFremgangInfo(request, params.soknadId),
+      hentSøknadSistOppdatert(request, params.soknadId),
+      søknaderPromise,
+      papirsøknadPromise,
+    ]);
+
+  if (søknaderResponse?.ok) {
     const søknader: Søknad[] = await søknaderResponse.json();
     const søknad = søknader.find((s) => s.søknadId === params.soknadId);
-    const søknadFullført = søknad?.status === "INNSENDT" || søknad?.status === "JOURNALFØRT";
+    søknadFullført = erFullført(søknad?.status);
+  }
+
+  if (papirsøknadResponse && !papirsøknadResponse.ok) {
+    const { status } = papirsøknadResponse;
+    throw new Response("Klarte ikke å hente papirsøknaden", {
+      status: status === 403 || status === 404 ? status : 500,
+    });
+  }
+
+  if (papirsøknadResponse?.ok) {
+    const { ident, mottattDato, fagsakId, tilstand }: Papirsøknad =
+      await papirsøknadResponse.json();
+    papirsøknad = { ident, mottattDato, fagsakId };
+    søknadFullført = erFullført(tilstand);
+  }
+
+  if (søknadFullført !== undefined) {
     const erPåKvitteringEllerEttersending = SIDER_TILGJENGELIG_ETTER_INNSENDING.includes(seksjonId);
 
     if (!erPåKvitteringEllerEttersending && søknadFullført) {
@@ -103,10 +102,11 @@ export async function loader({
 
   if (!progressResponse.ok) {
     return {
-      søknadProgress: fyllTommeSteger(),
+      søknadProgress: fyllTommeSteger(steg),
       aktivSteg: 1,
       sistOppdatert: sistOppdatert,
       søknadId: params.soknadId,
+      papirsøknad,
     };
   }
 
@@ -117,7 +117,7 @@ export async function loader({
     return redirect(`/${params.soknadId}/kvittering`);
   }
 
-  const søknadSeksjoner: FremgangSteg[] = stegISøknaden.map((step) => ({
+  const søknadSeksjoner: FremgangSteg[] = steg.map((step) => ({
     ...step,
     fullført:
       seksjoner.includes(step.path) ||
@@ -129,6 +129,7 @@ export async function loader({
     aktivSteg: finnAktivSteg(søknadSeksjoner, url.href) + 1,
     sistOppdatert: sistOppdatert,
     søknadId: params.soknadId,
+    papirsøknad,
   };
 }
 
@@ -141,6 +142,7 @@ export default function SoknadIdLayoutSide() {
 
   return (
     <main id="maincontent" tabIndex={-1}>
+      {loaderData?.papirsøknad && <PapirsøknadBanner {...loaderData.papirsøknad} />}
       <div className="søknad-header">
         <SøknadIkon />
         <Heading size="large" level="1">
@@ -149,7 +151,7 @@ export default function SoknadIdLayoutSide() {
       </div>
       {!erEttersending && (
         <div className="progressbar">
-          <FormProgress totalSteps={stegISøknaden.length} activeStep={loaderData?.aktivSteg || 1}>
+          <FormProgress totalSteps={progressData.length} activeStep={loaderData?.aktivSteg || 1}>
             {progressData.map((steg) => (
               <FormProgress.Step href={steg.path} completed={steg.fullført} interactive={false}>
                 {t(steg.tittel)}
