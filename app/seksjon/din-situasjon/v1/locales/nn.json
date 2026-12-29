@@ -36,7 +36,7 @@
 			"description": {
 				"beregning": "Vi reknar ut kor mykje du kan få i dagpengar basert på inntekta di de siste 12 eller 36 månadane. Ønsker du å få med inntekt frå den siste månaden, må du søke om dagpengar tidlegast frå den 6. i månaden etter. Grunnen er at vi får melding om inntekta di frå Skatteetaten den 5. i månaden. Viss den 5. er i helga eller ein heilagdag, får vi melding om inntekta di den neste virkedag.",
 				"eksempelTittel": "Døme:",
-				"eksempel": "Viss du søker om dagpengar frå 1. til 5. mars, vil januar bli siste månad med inntekt som blir teken med i utrekninga av dagpengane dine. Søkjar du om dagpengar frå 6. mars, vil februar bli siste månad med inntekt som blir teken med i utrekninga.",
+				"eksempel": "Viss du søker om dagpengar frå 1. til 5. mars, vil januar bli siste månad med inntekt som blir tatt med i utrekninga av dagpengane dine. Søker du om dagpengar frå 6. mars, vil februar bli siste månad med inntekt som blir teken med i utrekninga.",
 				"helg": "Viss 5. mars er ein laurdag, får vi inn inntekta di måndag 7. mars. Då må du søkja om dagpengar frå tysdag 8. mars, viss du vil ha med inntekta di frå februar i utrekninga."
 			}
 		}

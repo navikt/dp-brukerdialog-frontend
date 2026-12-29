@@ -122,15 +122,15 @@
 				}
 			},
 			"varSykepengeneSvangerskapsrelatert": {
-				"label": "Var sykepengene svangerskaps-relaterte?",
+				"label": "Var sykepengene svangerskapsrelaterte?",
 				"options": {
-					"ja": "Ja, jeg mottok svangerskaps-relaterte sykepenger",
+					"ja": "Ja, jeg mottok svangerskapsrelaterte sykepenger",
 					"nei": "Nei, sykepengene var ikke svangerskaps-relaterte"
 				}
 			},
 			"informasjonskort": {
 				"label": "Informasjon",
-				"description": "Du må dokumentere hvilken periode du har hatt eller mottatt en pengestøtte fra et EØS-land, Sveits eller Storbritannia.<br/><br/> Har du søkt om en pengestøtte fra et annet EØS-land, men ikke fått søknaden behandlet ferdig, må du informere oss så snart du har fått svar fra utenlandske myndigheter."
+				"description": "Du må dokumentere periodene du har mottatt pengestøtte fra andre EØS-\nland Sveits eller Storbritannia. <br/><br/>\nfra et annet EØS-land, men ikke fått søknaden behandlet ferdig, må du\ninformere oss så snart du har fått svar fra utenlandske myndigheter. <br/><br/>"
 			},
 			"dokumentasjonskrav": {
 				"label": "Dokumentasjon av pengestøtte fra et annet EØS-land"

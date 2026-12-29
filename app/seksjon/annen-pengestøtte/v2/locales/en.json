@@ -155,6 +155,7 @@
 	"oppsummering": {
 		"ubesvart": "Not answered",
 		"tidligereArbeidsgiverNr": "Payments or other financial benefits from your previous employer {{nr}}",
-		"norgeNr": "Financial support from Norway {{nr}}"
+		"norgeNr": "Financial support from Norway {{nr}}",
+		"eøsNr": "Financial support from other EEA countries{{nr}}"
 	}
 }

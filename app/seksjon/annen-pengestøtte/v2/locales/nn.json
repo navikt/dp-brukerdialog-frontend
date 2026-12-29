@@ -1,16 +1,80 @@
 {
 	"modal": {
 		"leggTil": "Legg til",
-		"rediger": "Rediger"
+		"rediger": "Rediger",
+		"lagreOgLukk": "Lagre og lukk"
 	},
 	"tidligereArbeidsgiver": {
-		"manglerFeilmelding": "Du må leggje til utbetalingar eller økonomiske gode",
+		"manglerFeilmelding": "Du må legge til utbetalingar eller økonomiske godar",
 		"modal": {
-			"heading": "utbetalingar eller økonomiske gode frå tidlegare arbeidsgivar"
-		}
+			"heading": "utbetalingar eller økonomiske godar frå tidlegare arbeidsgivar",
+			"lesMer": {
+				"description": "<p><strong>Utbetalinger</strong><br/>Med utbetalinger meiner vi for eksempel:</p><p><ul><li>Sluttvederlag</li><li>Etterløn</li><li>Andre utbetalingar som erstatter løn</li></ul></p><p>Du skal ikkje oppgi utbetalingar som er løn i oppsigelsestida eller feriepengar.</p><p><strong>Økonomiske godar</strong><br/>Med økonomiske godar meiner vi for eksempel:</p><p><ul><li>Bil</li><li>Abonnement</li><li>Andre godar med stor verdi</li></ul></p><p>Du skal kun oppgi økonomiske godar du beheld etter at arbeidsforholdet er avslutta.</p>",
+				"label": "Dette meiner vi med utbetalingar og godar"
+			},
+			"hvemMottar": {
+				"label": "Kven mottek du utbetalingar eller økonomiske godar frå?"
+			},
+			"dokumentasjonskrav": {
+				"label": "Avtalen om suttvederlag etterløn eller andre økonomiske godar"
+			},
+			"hvaFår": {
+				"label": "Skriv inn kva du får eller beheld"
+			}
+		},
+		"mottar": {
+			"lesMer": {
+				"label": "Grunnen til at vi spør om dette",
+				"description": "Viss du mottek utbetalingar eller økonomiske godar frå ein tidlegare arbeidsgier, kan det påverker retten din til dagpengar. "
+			},
+			"description": "Du må gi oss beskjed viss du får løn, etterløn, sluttvederlag, eller tilsvarande økonomiske godar frå arbeidsgivaren. Du treng ikkje å opplyse om løn i oppseingstida eller feriepengar. ",
+			"forklarendeTekst": "<strong>Dine utbetalingar og økonomiske godar frå den tidlegare arbeidsgivaren</strong><br/>Du må legge til utbetalingar og økonomiske godar du har fått frå den tidlegare arbeidsgiveren din.",
+			"label": "Mottek du andre utbetalingar eller økonomiske godar enn vanleg løn frå den tidlegare arbeidsgivaren din?"
+		},
+		"dokumentasjonskravTittel": "Dokumentasjon av sluttvederlag, etterløn eller andre økonomiske godar frå arbeidsgivaren{{navn}}",
+		"leggTilKnapp": "Legg til utbetalingar eller godar"
 	},
 	"norge": {
-		"manglerFeilmelding": "Du må leggje til pengestøtte frå Noreg"
+		"manglerFeilmelding": "Du må leggje til pengestønad frå Noreg",
+		"mottar": {
+			"forklarendeTekst": "<strong>Dine pengestøtter frå Noreg</strong> <br/> Du må legge til alle pengestøttene du mottek som ikkje er frå Nav.",
+			"description": "<p><ul><li>Pensjon frå andre enn Nav </li> <li> Dagpengar for fiskarar eller garantilott fra Garantikassen for fiskere (GFF)</li></p>",
+			"lesMer": {
+				"description": "Viss du mottek pengestøtte frå andre enn Nav, kan det påverke retten din til dagpengar.",
+				"label": "Grunnen til at vi spør om dette"
+			},
+			"label": "Mottek du pengestøtte frå andre enn Nav?"
+		},
+		"modal": {
+			"informasjonskort": {
+				"description": "Viss du har søkt om ein pengestønad, men ikkje fått søknaden behandla ferdig, må du informere oss så snart du har fått svar. ",
+				"label": "Informasjon"
+			},
+			"hvilken": {
+				"label": "Kva pengestønad frå andre enn Nav mottek du?",
+				"options": {
+					"dagpenger": "Dagpengar under arbeidsløyse eller garantilott frå Garantikassen for fiskere (GFF)",
+					"pensjon": "Pensjon frå andre enn Nav"
+				}
+			},
+			"hvemUtbetaler": {
+				"label": "Kven utbetaler pengestønaden?"
+			},
+			"heading": "Pengestøtte frå Noreg",
+			"periode": {
+				"fraDato": "Frå dato",
+				"tilDatoDescription": "Viss du ikkje veit kor lenge du skal motta pengestøtta, legg du ikkje til ein dato her",
+				"periodeLabel": "I kva periode har du motteke pengestøtta?",
+				"tilDato": "Til dato"
+			},
+			"dokumentasjonskrav": {
+				"pensjon": "Dokumentasjon av pensjon frå andre enn Nav",
+				"gff": "Dokumentasjon av pengestøtte frå Garantikassen for fiskere"
+			}
+		},
+		"heading": "Pengestønad frå Noreg",
+		"dokumentasjonskravTittel": "Pengestønad frå Noreg{{støtteType}}{{hvem}}",
+		"leggTilKnapp": "Legg til pengestønad frå Noreg"
 	},
 	"eøs": {
 		"heading": "Pengestøtte frå andre EØS-land",
@@ -32,9 +96,40 @@
 			},
 			"fraNår": {
 				"label": "Frå kva dato har du motteke pengestøtta?"
+			},
+			"land": {
+				"label": "Kva land har du motteke eller søkt om pengestøtte frå i løpet av dei siste 36 månadane?"
+			},
+			"informasjonskort": {
+				"description": "Du må dokumentere periodane du har motteke pengestøtte frå andre\nEØS-land, Sveits eller Storbritannia. <br/> <br/> Har du søkt om ein pengestøtte frå eit anna EØS-land, men ikkje fått søknaden behandla\nferdig, må du informere oss så snart du har fått svar frå dei utanlandske\nmyndigheitne. <br/><br/>",
+				"label": "Informasjon"
+			},
+			"varSykepengeneSvangerskapsrelatert": {
+				"label": "Var sjukepengane relaterte til svangerskap?",
+				"options": {
+					"ja": "Ja, eg mottok sjukepengar relatert til svangerskap",
+					"nei": "Nei sjukepengane var ikkje relaterte til svangerskap"
+				}
+			},
+			"mottarFortsatt": {
+				"label": "Mottek du framleis pengestøtta?"
+			},
+			"periode": {
+				"fraDato": "Frå dato",
+				"periodeLabel": "I kva periode mottok du pengestønaden?",
+				"tilDato": "Til dato"
 			}
 		},
-		"dokumentasjonskravTittel": "Pengestøtte frå andre EØS-land - {{støtteType}} ({{land}})"
+		"dokumentasjonskravTittel": "Pengestøtte frå andre EØS-land - {{støtteType}} ({{land}})",
+		"mottar": {
+			"forklarendeTekst": "Du må legge til alle pengestønadane <br/> <strong>Dine pengestønadar fra andre EØS-land</strong> du har motteke frå andre EØS-land, Sveits eller Storbritannia dei siset 36 månadane <br/>",
+			"lesMer": {
+				"description": "Viss du mottek desse pengestønadane frå utlandet, kan det påverke retten din til dagpengar. ",
+				"label": "Grunnen til at vi spør om dette"
+			},
+			"description": "<p><ul><li>Sjukepengarr</li><li>Foreldrepengar eller svangerskapspengar</li><li>Dagpenger / arbeidsløysetrygd</li><li>Pleiepengar, omsorgspengar eller opplæringspengar</li></ul></p>",
+			"label": "Har du dei siste 36 månadane motteke eller søkt om pengestønad frå EØS-land, Sveits eller Storbritannia som liknar på:"
+		}
 	},
 	"detaljer": {
 		"endreSvar": "Endre svar",
@@ -49,5 +144,18 @@
 			"ja": "Ja",
 			"nei": "Nei"
 		}
+	},
+	"oppsummering": {
+		"ubesvart": "Ikkje svart",
+		"tidligereArbeidsgiverNr": "Utbetalingar eller økonomiske godar frå tidlegare arbeidsgivar{{nr}}",
+		"eøsNr": "Pengesøtte frå EØS-land{{nr}}",
+		"norgeNr": "Pengestøtte frå Norgeg{{nr}}"
+	},
+	"side": {
+		"overskrift": "Annan pengestøtte",
+		"tittel": "Sønnad om dagpengar: Annan pengestøtte"
+	},
+	"tekniskFeil": {
+		"tittel": "Det har oppstått ein teknisk feil"
 	}
 }
