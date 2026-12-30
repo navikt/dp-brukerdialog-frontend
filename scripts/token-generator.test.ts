@@ -7,6 +7,7 @@ const source = readFileSync(new URL("./token-generator.cjs", import.meta.url), "
   "init();",
   ""
 );
+const envSource = readFileSync(new URL("./token-env.cjs", import.meta.url), "utf8");
 
 function setup(payload: unknown = { access_token: "idporten-token" }) {
   const response = {
@@ -40,7 +41,7 @@ function setup(payload: unknown = { access_token: "idporten-token" }) {
   const modules = new Map<string, unknown>([
     ["@inquirer/prompts", { rawlist: async () => "test-ident" }],
     ["@playwright/test", { chromium: { launch } }],
-    ["node:fs", { readFileSync: () => "", writeFileSync }],
+    ["node:fs", { readFileSync: () => "APP_MODUS=saksbehandler\n", writeFileSync }],
     ["node:path", path],
   ]);
   const context = createContext({
@@ -55,6 +56,11 @@ function setup(payload: unknown = { access_token: "idporten-token" }) {
     process,
     fetch,
   });
+  const loadEnvModule = runInContext(
+    `(function (module) { ${envSource}\nreturn module.exports; })`,
+    context
+  );
+  modules.set("./token-env.cjs", loadEnvModule({ exports: {} }));
   runInContext(source, context);
 
   return {
@@ -116,7 +122,8 @@ describe("token-generator", () => {
       expect(options.body.get("pid")).toBe("test-ident");
       expect(options.body.get("aud")).toBe(audiences[index]);
     });
-    expect(writeFileSync).toHaveBeenCalledTimes(3);
+    expect(writeFileSync).toHaveBeenCalledOnce();
+    expect(writeFileSync.mock.lastCall?.[1]).toMatch(/^APP_MODUS=$/m);
     expect(writeFileSync.mock.lastCall?.[1]).toContain(
       "DP_SOKNAD_ORKESTRATOR_TOKEN=idporten-token"
     );
