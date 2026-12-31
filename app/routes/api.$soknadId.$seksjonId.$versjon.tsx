@@ -2,6 +2,7 @@ import { parseFormData } from "@remix-run/form-data-parser";
 import { ActionFunctionArgs } from "react-router";
 import invariant from "tiny-invariant";
 import { lagreSeksjon } from "~/models/lagre-seksjon.server";
+import { hentSeksjonsspråk } from "~/utils/action.utils.server";
 
 export async function action({ request, params }: ActionFunctionArgs) {
   invariant(params.soknadId, "Søknad ID er påkrevd");
@@ -15,6 +16,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
     seksjon: JSON.stringify({
       seksjonId: params.seksjonId,
       versjon: params.versjon,
+      språk: hentSeksjonsspråk(formData),
     }),
     pdfGrunnlag: pdfGrunnlag,
   };

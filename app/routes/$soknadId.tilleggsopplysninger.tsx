@@ -7,6 +7,7 @@ import { TilleggsopplysningerSvar } from "~/seksjon/tilleggsopplysninger/v1/till
 import { TilleggsopplysningerViewV1 } from "~/seksjon/tilleggsopplysninger/v1/TilleggsopplysningerViewV1";
 import {
   filtrerSeksjonsvar,
+  hentSeksjonsspråk,
   navigerEtterLagring,
   normaliserFormData,
 } from "~/utils/action.utils.server";
@@ -60,6 +61,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
       seksjonId,
       seksjonsvar: normaliserFormData(seksjonsvar),
       versjon: Number(versjon),
+      språk: hentSeksjonsspråk(formData),
     }),
     dokumentasjonskrav: null,
     pdfGrunnlag: pdfGrunnlag,

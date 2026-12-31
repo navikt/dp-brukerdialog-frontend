@@ -12,7 +12,11 @@ import {
   Næringsvirksomhet,
   næringsvirksomheter,
 } from "~/seksjon/egen-næring/v1/egen-næring.komponenter";
-import { navigerEtterLagring, normaliserFormData } from "~/utils/action.utils.server";
+import {
+  hentSeksjonsspråk,
+  navigerEtterLagring,
+  normaliserFormData,
+} from "~/utils/action.utils.server";
 import { seksjonshandlingSchema } from "~/utils/Seksjonshandling";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 
@@ -65,6 +69,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
       seksjonId: seksjonId,
       seksjonsvar: normaliserFormData(JSON.parse(seksjonsvar as string)),
       versjon: Number(versjon),
+      språk: hentSeksjonsspråk(formData),
     }),
     dokumentasjonskrav: null,
     pdfGrunnlag: pdfGrunnlag,

@@ -42,7 +42,8 @@ export function EgenNæringViewV1() {
   const loaderData = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
   const { setKomponentIdTilFokus, økeSubmitTeller } = useSoknad();
-  const { t } = useTranslation("egen-næring/v1");
+  const { t, i18n } = useTranslation("egen-næring/v1");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
 
   const egenNæringEgenNæringsvirksomhetKomponenter =
     lagEgenNæringEgenNæringsvirksomhetKomponenter(t);
@@ -134,6 +135,7 @@ export function EgenNæringViewV1() {
 
     form.setValue(pdfGrunnlag, genererPdfGrunnlag());
     form.setValue(seksjonsvar, JSON.stringify(egenNæringResponse));
+    form.setValue("språk", språk);
     form.submit();
   }
 
@@ -174,6 +176,7 @@ export function EgenNæringViewV1() {
       form.setValue(handling, Seksjonshandling.neste);
       form.setValue(pdfGrunnlag, genererPdfGrunnlag());
       form.setValue(seksjonsvar, JSON.stringify(egenNæringResponse));
+      form.setValue("språk", språk);
       form.submit();
     }
   }

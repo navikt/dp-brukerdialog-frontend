@@ -140,6 +140,7 @@ export const arbeidsforholdSchema = z
       .optional(),
     dokumentasjonskrav: z.string().optional(),
     versjon: z.number().optional(),
+    språk: z.string().optional(),
   })
   .superRefine((data, context) => {
     if (data.handling === "tilbakenavigering" || data.handling === "fortsettSenere") {

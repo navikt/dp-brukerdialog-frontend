@@ -55,6 +55,7 @@ export const annenPengestøtteSchema = z
       .enum(["ja", "nei"])
       .optional(),
     versjon: z.number().optional(),
+    språk: z.string().optional(),
     dokumentasjonskrav: z.string().optional(),
   })
   .superRefine((data, context) => {

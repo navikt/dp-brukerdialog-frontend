@@ -8,6 +8,7 @@ import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types"
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 import {
   filtrerSeksjonsvar,
+  hentSeksjonsspråk,
   navigerEtterLagring,
   normaliserFormData,
 } from "~/utils/action.utils.server";
@@ -60,6 +61,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
       seksjonId: seksjonId,
       seksjonsvar: normaliserFormData(seksjonsvar),
       versjon: Number(versjon),
+      språk: hentSeksjonsspråk(formData),
     }),
     dokumentasjonskrav: null,
     pdfGrunnlag: pdfGrunnlag,

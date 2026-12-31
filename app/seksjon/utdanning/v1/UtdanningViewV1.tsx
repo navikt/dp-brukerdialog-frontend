@@ -30,7 +30,8 @@ export function UtdanningViewV1() {
   const actionData = useActionData<typeof action>();
   const { state } = useNavigation();
   const { setKomponentIdTilFokus, økeSubmitTeller } = useSoknad();
-  const { t } = useTranslation("utdanning/v1");
+  const { t, i18n } = useTranslation("utdanning/v1");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
   const utdanningKomponenter = lagUtdanningKomponenter(t);
 
   const form = useForm({
@@ -73,6 +74,7 @@ export function UtdanningViewV1() {
     form.setValue(pdfGrunnlag, genererPdfGrunnlag());
     form.setValue(handling, ønsketHandling);
     form.setValue("dokumentasjonskrav", hentDokumentasjonskrav());
+    form.setValue("språk", språk);
     form.submit();
   }
 
@@ -83,6 +85,7 @@ export function UtdanningViewV1() {
       form.setValue(handling, Seksjonshandling.neste);
       form.setValue(pdfGrunnlag, genererPdfGrunnlag());
       form.setValue("dokumentasjonskrav", hentDokumentasjonskrav());
+      form.setValue("språk", språk);
       form.submit();
     }
   }

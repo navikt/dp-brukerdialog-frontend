@@ -7,6 +7,7 @@ import { UtdanningSvar } from "~/seksjon/utdanning/v1/utdanning.komponenter";
 import { UtdanningViewV1 } from "~/seksjon/utdanning/v1/UtdanningViewV1";
 import {
   filtrerSeksjonsvar,
+  hentSeksjonsspråk,
   navigerEtterLagring,
   normaliserFormData,
 } from "~/utils/action.utils.server";
@@ -58,6 +59,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
       seksjonId,
       seksjonsvar: normaliserFormData(seksjonsvar),
       versjon: Number(versjon),
+      språk: hentSeksjonsspråk(formData),
     }),
     dokumentasjonskrav: dokumentasjonskrav === "null" ? null : dokumentasjonskrav,
     pdfGrunnlag: pdfGrunnlag,

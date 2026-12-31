@@ -12,7 +12,11 @@ import { AnnenPengestøtteProviderV2 } from "~/seksjon/annen-pengestøtte/v2/ann
 import { AnnenPengestøtteViewV2 } from "~/seksjon/annen-pengestøtte/v2/AnnenPengestøtteViewV2";
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
-import { navigerEtterLagring, normaliserFormData } from "~/utils/action.utils.server";
+import {
+  hentSeksjonsspråk,
+  navigerEtterLagring,
+  normaliserFormData,
+} from "~/utils/action.utils.server";
 import { seksjonshandlingSchema } from "~/utils/Seksjonshandling";
 
 const { seksjonId, nyesteVersjon, nesteSeksjonId, forrigeSeksjonId } =
@@ -69,6 +73,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
       seksjonId,
       seksjonsvar: normaliserFormData(JSON.parse(seksjonsvar as string)),
       versjon: Number(versjon),
+      språk: hentSeksjonsspråk(formData),
     }),
     dokumentasjonskrav: dokumentasjonskrav === "null" ? null : dokumentasjonskrav,
     pdfGrunnlag: pdfGrunnlag,

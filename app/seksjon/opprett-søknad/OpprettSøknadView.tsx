@@ -25,7 +25,7 @@ import {
 } from "./opprett-søknad.komponenter";
 
 export function OpprettSøknadView() {
-  const { t } = useTranslation("opprett-søknad");
+  const { t, i18n } = useTranslation("opprett-søknad");
   const { t: arbeidssøkerT } = useTranslation("arbeidssøker");
   const { personalia } = useLoaderData<typeof loader>();
   const { arbeidssøkerStatus } = useTypedRouteLoaderData("root");
@@ -48,6 +48,7 @@ export function OpprettSøknadView() {
         message: t("vilkår.validering"),
       }),
       [pdfGrunnlag]: z.string().optional(),
+      språk: z.string().optional(),
     }),
     defaultValues: {
       [bekreftVilkår]: false,
@@ -93,6 +94,7 @@ export function OpprettSøknadView() {
 
   function opprettSøknad() {
     form.setValue(pdfGrunnlag, genererPdfGrunnlag());
+    form.setValue("språk", i18n.resolvedLanguage ?? i18n.language);
     form.submit();
   }
 

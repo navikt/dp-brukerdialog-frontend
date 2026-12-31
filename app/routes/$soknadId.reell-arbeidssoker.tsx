@@ -7,6 +7,7 @@ import { ReellArbeidssøkerSvar } from "~/seksjon/reell-arbeidssøker/v1/reell-a
 import { ReellArbeidssøkerViewV1 } from "~/seksjon/reell-arbeidssøker/v1/ReellArbeidssøkerViewV1";
 import {
   filtrerSeksjonsvar,
+  hentSeksjonsspråk,
   navigerEtterLagring,
   normaliserFormData,
 } from "~/utils/action.utils.server";
@@ -61,6 +62,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
       seksjonId: seksjonId,
       seksjonsvar: normaliserFormData(seksjonsvar),
       versjon: Number(versjon),
+      språk: hentSeksjonsspråk(formData),
     }),
     dokumentasjonskrav: dokumentasjonskrav === "null" ? null : dokumentasjonskrav,
     pdfGrunnlag: pdfGrunnlag,

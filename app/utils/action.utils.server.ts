@@ -19,13 +19,21 @@ export function navigerEtterLagring(
 }
 
 export function filtrerSeksjonsvar(formData: FormData): Record<string, FormDataEntryValue> {
-  const IKKE_SEKSJONSSVAR = ["versjon", "pdfGrunnlag", "handling"];
+  const IKKE_SEKSJONSSVAR = ["versjon", "pdfGrunnlag", "handling", "språk"];
   const entries = Array.from(formData.entries());
   const filtrert = entries.filter(
     ([key, value]) => value !== "undefined" && !IKKE_SEKSJONSSVAR.includes(key)
   );
 
   return Object.fromEntries(filtrert);
+}
+
+export function hentSeksjonsspråk(formData: FormData) {
+  const språk = formData.get("språk");
+
+  if (typeof språk === "string") {
+    return språk;
+  }
 }
 
 // Dette er funksjon som samler opp flervalg-svar fra formdata som kommer inn fra action-funksjoner i react-router
