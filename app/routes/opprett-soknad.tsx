@@ -8,6 +8,7 @@ import { Personalia } from "./$soknadId.personalia";
 import { Route } from "./+types/opprett-soknad";
 import { hentSøknader, parseSøknaderResponse } from "~/models/hent-søknader";
 import { erSaksbehandlermodus } from "~/utils/modus.utils";
+import { hentSeksjonsspråk } from "~/utils/action.utils.server";
 
 const SEKSJON_ID = "startside";
 const NESTE_SEKSJON_ID = "personalia";
@@ -60,6 +61,7 @@ export async function action({ request }: Route.ActionArgs) {
     seksjon: JSON.stringify({
       seksjonId: SEKSJON_ID,
       versjon: 1,
+      språk: hentSeksjonsspråk(formData),
     }),
     pdfGrunnlag: pdfGrunnlagVerdi,
   };

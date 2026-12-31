@@ -7,6 +7,7 @@ import { VernepliktSvar } from "~/seksjon/verneplikt/v1/verneplikt.komponenter";
 import VernepliktViewV1 from "~/seksjon/verneplikt/v1/VernepliktViewV1";
 import {
   filtrerSeksjonsvar,
+  hentSeksjonsspråk,
   navigerEtterLagring,
   normaliserFormData,
 } from "~/utils/action.utils.server";
@@ -58,6 +59,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
       seksjonId,
       seksjonsvar: normaliserFormData(seksjonsvar),
       versjon: Number(versjon),
+      språk: hentSeksjonsspråk(formData),
     }),
     dokumentasjonskrav: dokumentasjonskrav === "null" ? null : dokumentasjonskrav,
     pdfGrunnlag: pdfGrunnlag,

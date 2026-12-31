@@ -24,6 +24,7 @@ export const dinSituasjonSchema = z
     [hvilkenDatoSøkerDuGjenopptakFra]: z.string().optional(),
     versjon: z.number().optional(),
     [handling]: z.string().optional(),
+    språk: z.string().optional(),
   })
   .superRefine((data, context) => {
     if (

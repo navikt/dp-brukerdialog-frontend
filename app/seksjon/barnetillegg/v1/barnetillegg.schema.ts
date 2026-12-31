@@ -22,6 +22,7 @@ export const barnetilleggSchema = z
   .object({
     dokumentasjonskrav: z.string().optional(),
     versjon: z.number().optional(),
+    språk: z.string().optional(),
     [seksjonsvar]: z.string().optional(),
     [pdfGrunnlag]: z.string().optional(),
     [forsørgerDuBarnSomIkkeVisesHer]: z.enum(["ja", "nei"]).optional(),

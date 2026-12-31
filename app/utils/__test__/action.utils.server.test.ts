@@ -1,5 +1,20 @@
 import { expect, test } from "vitest";
-import { normaliserFormData } from "../action.utils.server";
+import { filtrerSeksjonsvar, hentSeksjonsspråk, normaliserFormData } from "../action.utils.server";
+
+test("språk lagres som metadata, ikke som seksjonssvar", () => {
+  const formData = new FormData();
+  formData.set("språk", "nn");
+  formData.set("svar", "ja");
+
+  expect(filtrerSeksjonsvar(formData)).toEqual({ svar: "ja" });
+  expect(hentSeksjonsspråk(formData)).toBe("nn");
+});
+
+test("språk utelates fra payloaden når skjemaet ikke sender det", () => {
+  const formData = new FormData();
+
+  expect(JSON.stringify({ språk: hentSeksjonsspråk(formData) })).toBe("{}");
+});
 
 test("normaliserFormData håndterer mockReellArbeidssøker riktig", () => {
   const råFormData = {

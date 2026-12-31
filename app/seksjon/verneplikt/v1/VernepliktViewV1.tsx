@@ -29,7 +29,8 @@ export default function VernepliktViewV1() {
   const actionData = useActionData<typeof action>();
   const loaderData = useLoaderData<typeof loader>();
   const { state } = useNavigation();
-  const { t } = useTranslation("verneplikt/v1");
+  const { t, i18n } = useTranslation("verneplikt/v1");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
   const { setKomponentIdTilFokus, økeSubmitTeller } = useSoknad();
   const vernepliktKomponenter = lagVernepliktKomponenter(t);
 
@@ -73,6 +74,7 @@ export default function VernepliktViewV1() {
     form.setValue(pdfGrunnlag, genererPdfGrunnlag());
     form.setValue(handling, ønsketHandling);
     form.setValue("dokumentasjonskrav", hentDokumentasjonskrav());
+    form.setValue("språk", språk);
     form.submit();
   }
 
@@ -83,6 +85,7 @@ export default function VernepliktViewV1() {
       form.setValue(handling, Seksjonshandling.neste);
       form.setValue(pdfGrunnlag, genererPdfGrunnlag());
       form.setValue("dokumentasjonskrav", hentDokumentasjonskrav());
+      form.setValue("språk", språk);
       form.submit();
     }
   }

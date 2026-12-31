@@ -28,6 +28,7 @@ export const utdanningSchema = z
     [planleggerÅStarteEllerFullføreStudierSamtidig]: z.enum(["ja", "nei"]).optional(),
     dokumentasjonskrav: z.string().optional(),
     versjon: z.number().optional(),
+    språk: z.string().optional(),
     [handling]: z.string().optional(),
   })
   .superRefine((data, context) => {

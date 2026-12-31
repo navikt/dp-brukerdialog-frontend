@@ -25,7 +25,8 @@ export function TilleggsopplysningerViewV1() {
   const actionData = useActionData<typeof action>();
   const { state } = useNavigation();
   const { setKomponentIdTilFokus, økeSubmitTeller } = useSoknad();
-  const { t } = useTranslation("tilleggsopplysninger/v1");
+  const { t, i18n } = useTranslation("tilleggsopplysninger/v1");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
   const tilleggsopplysningerKomponenter = lagTilleggsopplysningerKomponenter(t);
 
   const form = useForm({
@@ -52,6 +53,7 @@ export function TilleggsopplysningerViewV1() {
   function mellomlagreSvar(ønsketHandling: Seksjonshandling) {
     form.setValue(pdfGrunnlag, genererPdfGrunnlag());
     form.setValue(handling, ønsketHandling);
+    form.setValue("språk", språk);
     form.submit();
   }
 
@@ -61,6 +63,7 @@ export function TilleggsopplysningerViewV1() {
     if (klarTilLagring) {
       form.setValue(handling, Seksjonshandling.neste);
       form.setValue(pdfGrunnlag, genererPdfGrunnlag());
+      form.setValue("språk", språk);
       form.submit();
     }
   }

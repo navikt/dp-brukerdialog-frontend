@@ -45,7 +45,8 @@ export function ReellArbeidssøkerViewV1() {
   const actionData = useActionData<typeof action>();
   const { state } = useNavigation();
   const { setKomponentIdTilFokus, økeSubmitTeller } = useSoknad();
-  const { t } = useTranslation("reell-arbeidssøker/v1");
+  const { t, i18n } = useTranslation("reell-arbeidssøker/v1");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
   const reellArbeidssøkerKomponenter = lagReellArbeidssøkerKomponenter(t);
 
   const form = useForm({
@@ -69,6 +70,7 @@ export function ReellArbeidssøkerViewV1() {
       "dokumentasjonskrav",
       dokumentasjonskrav.length > 0 ? JSON.stringify(dokumentasjonskrav) : "null"
     );
+    form.setValue("språk", språk);
     form.submit();
   }
 
@@ -83,6 +85,7 @@ export function ReellArbeidssøkerViewV1() {
         "dokumentasjonskrav",
         dokumentasjonskrav.length > 0 ? JSON.stringify(dokumentasjonskrav) : "null"
       );
+      form.setValue("språk", språk);
       form.submit();
     }
   }

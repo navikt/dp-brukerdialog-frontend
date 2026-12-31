@@ -11,7 +11,7 @@ import {
 } from "~/seksjon/barnetillegg/v1/barnetillegg.komponenter";
 import { BarnetilleggViewV1 } from "~/seksjon/barnetillegg/v1/BarnetilleggViewV1";
 import { Dokumentasjonskrav } from "~/seksjon/dokumentasjon/dokumentasjon.types";
-import { navigerEtterLagring } from "~/utils/action.utils.server";
+import { hentSeksjonsspråk, navigerEtterLagring } from "~/utils/action.utils.server";
 import { seksjonshandlingSchema } from "~/utils/Seksjonshandling";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 
@@ -84,6 +84,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
     seksjon: JSON.stringify({
       seksjonId,
       versjon: Number(versjon),
+      språk: hentSeksjonsspråk(formData),
       seksjonsvar: JSON.parse(seksjonsvar),
     }),
     dokumentasjonskrav: dokumentasjonskrav === "null" ? null : dokumentasjonskrav,

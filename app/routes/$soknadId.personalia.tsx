@@ -30,7 +30,11 @@ import {
   poststedFraPdl,
 } from "~/seksjon/personalia/v1/personalia.komponenter";
 import { PersonaliaViewV1 } from "~/seksjon/personalia/v1/PersonaliaViewV1";
-import { filtrerSeksjonsvar, normaliserFormData } from "~/utils/action.utils.server";
+import {
+  filtrerSeksjonsvar,
+  hentSeksjonsspråk,
+  normaliserFormData,
+} from "~/utils/action.utils.server";
 import { erSaksbehandlermodus } from "~/utils/modus.utils";
 import { Seksjonshandling, seksjonshandlingSchema } from "~/utils/Seksjonshandling";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
@@ -128,6 +132,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
       seksjonId: seksjonId,
       seksjonsvar: normaliserFormData(seksjonsvar),
       versjon: Number(versjon),
+      språk: hentSeksjonsspråk(formData),
     }),
     dokumentasjonskrav: null,
     pdfGrunnlag: pdfGrunnlag,

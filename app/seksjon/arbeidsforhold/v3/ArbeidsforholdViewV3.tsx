@@ -58,7 +58,8 @@ export function ArbeidsforholdViewV3() {
     dokumentasjonskrav,
   } = useArbeidsforholdContext();
   const { setKomponentIdTilFokus, økeSubmitTeller } = useSoknad();
-  const { t } = useTranslation("arbeidsforhold/v3");
+  const { t, i18n } = useTranslation("arbeidsforhold/v3");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
 
   const arbeidsforholdKomponenter = lagArbeidsforholdKomponenter(t);
   const arbeidsforholdForklarendeTekstKomponenter = lagArbeidsforholdForklarendeTekstKomponenter(t);
@@ -141,6 +142,7 @@ export function ArbeidsforholdViewV3() {
     form.setValue(pdfGrunnlag, genererPdfGrunnlag());
     form.setValue("dokumentasjonskrav", hentDokumentasjonskrav());
     form.setValue(seksjonsvar, JSON.stringify(arbeidsforholdResponse));
+    form.setValue("språk", språk);
     form.submit();
   }
 
@@ -162,6 +164,7 @@ export function ArbeidsforholdViewV3() {
       form.setValue(pdfGrunnlag, genererPdfGrunnlag());
       form.setValue("dokumentasjonskrav", hentDokumentasjonskrav());
       form.setValue(seksjonsvar, JSON.stringify(lagArbeidsforholdResponse()));
+      form.setValue("språk", språk);
       form.submit();
     }
   }

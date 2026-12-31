@@ -40,7 +40,8 @@ import {
 export function PersonaliaViewV1() {
   const { state } = useNavigation();
   const loaderData = useLoaderData<typeof loader>();
-  const { t } = useTranslation("personalia/v1");
+  const { t, i18n } = useTranslation("personalia/v1");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
   const { setKomponentIdTilFokus, økeSubmitTeller } = useSoknad();
   const { seksjon, personalia } = loaderData;
   const actionData = useActionData<typeof action>();
@@ -120,6 +121,7 @@ export function PersonaliaViewV1() {
       };
       form.setValue(handling, Seksjonshandling.neste);
       form.setValue(pdfGrunnlag, JSON.stringify(pdfPayload));
+      form.setValue("språk", språk);
       form.submit();
     }
   }
@@ -135,6 +137,7 @@ export function PersonaliaViewV1() {
 
     form.setValue(pdfGrunnlag, JSON.stringify(pdfPayload));
     form.setValue(handling, Seksjonshandling.fortsettSenere);
+    form.setValue("språk", språk);
     form.submit();
   }
 

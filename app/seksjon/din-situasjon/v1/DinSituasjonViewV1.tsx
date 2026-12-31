@@ -23,7 +23,8 @@ export function DinSituasjonViewV1() {
   const loaderData = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
   const { setKomponentIdTilFokus, økeSubmitTeller } = useSoknad();
-  const { t } = useTranslation("din-situasjon/v1");
+  const { t, i18n } = useTranslation("din-situasjon/v1");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
   // papirsøknad finnes bare i saksbehandlermodus. Da regnes gyldige datoer fra mottatt dato.
   const { papirsøknad } = useTypedRouteLoaderData("routes/$soknadId");
   const referansedato = papirsøknad ? parseISO(papirsøknad.mottattDato) : new Date();
@@ -53,6 +54,7 @@ export function DinSituasjonViewV1() {
   function mellomlagreSvar(ønsketHandling: Seksjonshandling) {
     form.setValue(pdfGrunnlag, genererPdfGrunnlag());
     form.setValue(handling, ønsketHandling);
+    form.setValue("språk", språk);
     form.submit();
   }
 
@@ -62,6 +64,7 @@ export function DinSituasjonViewV1() {
     if (klarTilLagring) {
       form.setValue(handling, Seksjonshandling.neste);
       form.setValue(pdfGrunnlag, genererPdfGrunnlag());
+      form.setValue("språk", språk);
       form.submit();
     }
   }

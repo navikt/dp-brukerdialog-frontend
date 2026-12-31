@@ -42,7 +42,8 @@ export function BarnetilleggViewV1() {
   const loaderData = useLoaderData<typeof loader>();
   const actionData = useActionData<typeof action>();
   const { state } = useNavigation();
-  const { t } = useTranslation("barnetillegg/v1");
+  const { t, i18n } = useTranslation("barnetillegg/v1");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
   const { setKomponentIdTilFokus, økeSubmitTeller } = useSoknad();
   const [visLeggTilBarnFeilmelding, setVisLeggTilBarnFeilmelding] = useState(false);
   const {
@@ -99,6 +100,7 @@ export function BarnetilleggViewV1() {
       "dokumentasjonskrav",
       JSON.stringify(dokumentasjonskrav.length > 0 ? dokumentasjonskrav : null)
     );
+    form.setValue("språk", språk);
     form.submit();
   }
 
@@ -126,6 +128,7 @@ export function BarnetilleggViewV1() {
         JSON.stringify(dokumentasjonskrav.length > 0 ? dokumentasjonskrav : null)
       );
 
+      form.setValue("språk", språk);
       form.submit();
     }
   }

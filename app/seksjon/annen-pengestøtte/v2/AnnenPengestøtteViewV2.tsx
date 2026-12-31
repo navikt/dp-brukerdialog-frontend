@@ -60,7 +60,8 @@ export function AnnenPengestøtteViewV2() {
   const pengestøtteFraNorgeModalRef = useRef<HTMLDialogElement>(null);
   const { state } = useNavigation();
   const { setKomponentIdTilFokus, økeSubmitTeller } = useSoknad();
-  const { t } = useTranslation("annen-pengestøtte/v2");
+  const { t, i18n } = useTranslation("annen-pengestøtte/v2");
+  const språk = i18n.resolvedLanguage ?? i18n.language;
 
   const mottarDuAndreUtbetalingerEllerØkonomiskeGoderFraTidligereArbeidsgiverKomponenter =
     lagMottarDuAndreUtbetalingerEllerØkonomiskeGoderFraTidligereArbeidsgiverKomponenter(t);
@@ -250,6 +251,7 @@ export function AnnenPengestøtteViewV2() {
     form.setValue(pdfGrunnlag, genererPdfGrunnlag());
     form.setValue(seksjonsvar, JSON.stringify(annenPengestøtteResponse));
     form.setValue("dokumentasjonskrav", hentDokumentasjonskrav());
+    form.setValue("språk", språk);
     form.submit();
   }
 
@@ -300,6 +302,7 @@ export function AnnenPengestøtteViewV2() {
       form.setValue(pdfGrunnlag, genererPdfGrunnlag());
       form.setValue(seksjonsvar, JSON.stringify(annenPengestøtteResponse));
       form.setValue("dokumentasjonskrav", hentDokumentasjonskrav());
+      form.setValue("språk", språk);
       form.submit();
     }
   }

@@ -7,6 +7,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
 import { hentSeksjonKonfig } from "~/seksjon/seksjoner.konfig";
 import {
@@ -75,6 +76,7 @@ function DokumentasjonskravProvider({
   dokumentasjonskrav: dokumentasjonskravProps,
   children,
 }: DokumentasjonskravProviderProps) {
+  const { i18n } = useTranslation("dokumentasjon");
   const navigate = useNavigate();
   const { soknadId } = useParams();
   const [dokumentasjonskrav, setDokumentasjonskrav] = useState(dokumentasjonskravProps);
@@ -275,6 +277,7 @@ function DokumentasjonskravProvider({
     try {
       const formData = new FormData();
       formData.append("pdfGrunnlag", pdfGrunnlag);
+      formData.append("språk", i18n.resolvedLanguage ?? i18n.language);
 
       const response = await fetch(
         `${getEnv("BASE_PATH")}/api/${soknadId}/${seksjonId}/${nyesteVersjon}`,
